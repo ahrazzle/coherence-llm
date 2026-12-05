@@ -1,0 +1,58 @@
+{
+  "commitment": {
+    "algorithm": "HMAC-SHA256",
+    "minimum_secret_bytes": 32,
+    "payload_fields": [
+      "evaluator_contract_sha256",
+      "master_seed",
+      "normalized_prompt_sha256",
+      "partition_id",
+      "prompt_id",
+      "raw_prompt_sha256",
+      "roster_projection_sha256",
+      "rubric_sha256",
+      "seed_derivation",
+      "seed_replicates",
+      "settings_sha256",
+      "stratum"
+    ],
+    "secret_location": "independent_custodian_only"
+  },
+  "materialized": false,
+  "materialized_bank_schema": "video-compression-materialized-heldout-bank/v1",
+  "master_seed": 890735,
+  "minimum_prompt_groups": 16,
+  "required_strata": [
+    "identity_persistence",
+    "articulated_motion",
+    "camera_parallax",
+    "multi_agent_occlusion",
+    "fine_prompt_detail",
+    "long_temporal_dependence",
+    "material_physics",
+    "moving_high_frequency_texture"
+  ],
+  "schema_version": "video-compression-heldout-materialization/v1",
+  "seed_derivation": "sha256(master_seed,prompt_id,replicate_index)-63bit",
+  "seed_replicates_per_group": 2,
+  "slots": [
+    {"prompt_id": "held-identity-01", "stratum": "identity_persistence"},
+    {"prompt_id": "held-identity-02", "stratum": "identity_persistence"},
+    {"prompt_id": "held-motion-01", "stratum": "articulated_motion"},
+    {"prompt_id": "held-motion-02", "stratum": "articulated_motion"},
+    {"prompt_id": "held-camera-01", "stratum": "camera_parallax"},
+    {"prompt_id": "held-camera-02", "stratum": "camera_parallax"},
+    {"prompt_id": "held-occlusion-01", "stratum": "multi_agent_occlusion"},
+    {"prompt_id": "held-occlusion-02", "stratum": "multi_agent_occlusion"},
+    {"prompt_id": "held-detail-01", "stratum": "fine_prompt_detail"},
+    {"prompt_id": "held-detail-02", "stratum": "fine_prompt_detail"},
+    {"prompt_id": "held-long-01", "stratum": "long_temporal_dependence"},
+    {"prompt_id": "held-long-02", "stratum": "long_temporal_dependence"},
+    {"prompt_id": "held-physics-01", "stratum": "material_physics"},
+    {"prompt_id": "held-physics-02", "stratum": "material_physics"},
+    {"prompt_id": "held-texture-01", "stratum": "moving_high_frequency_texture"},
+    {"prompt_id": "held-texture-02", "stratum": "moving_high_frequency_texture"}
+  ],
+  "roster_projection_status": "PENDING_SETTINGS_EVALUATOR_RUBRIC_SEAL",
+  "status": "BLOCKED_PENDING_INDEPENDENT_CUSTODIAN"
+}

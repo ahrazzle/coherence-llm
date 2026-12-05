@@ -1,0 +1,140 @@
+{
+  "baseline_contract": "B0-candidate-v2",
+  "master_seed": 890735,
+  "partitions": {
+    "calibration_a": [
+      {
+        "prompt": "A young bicycle mechanic with a crescent-shaped birthmark below her left eye turns from a workbench toward the camera, wipes grease from both hands, and smiles; her face, denim jacket, and birthmark remain unchanged.",
+        "prompt_id": "cala-identity-01",
+        "stratum": "identity_persistence"
+      },
+      {
+        "prompt": "A potter braces a spinning clay bowl with one hand while the other hand pulls its rim upward, then pinches a clean spiral around the wet vessel; wrist, finger, and wheel motion remain continuous.",
+        "prompt_id": "cala-motion-01",
+        "stratum": "articulated_motion"
+      },
+      {
+        "prompt": "The camera glides sideways through a pine forest past close dark trunks, middle-distance ferns, and a sunlit cabin far behind them, producing strong layered parallax without bending the trees.",
+        "prompt_id": "cala-camera-01",
+        "stratum": "camera_parallax"
+      },
+      {
+        "prompt": "Two border collies run around opposite sides of a red park bench, disappear behind it at different times, cross paths, and emerge with their original black-and-white markings intact.",
+        "prompt_id": "cala-occlusion-01",
+        "stratum": "multi_agent_occlusion"
+      },
+      {
+        "prompt": "A small brass robot opens a walnut toolbox containing six blue-handled screwdrivers, selects the shortest one, and tightens the upper-left screw on a copper panel; every tool and screw stays distinct.",
+        "prompt_id": "cala-detail-01",
+        "stratum": "fine_prompt_detail"
+      },
+      {
+        "prompt": "A cyclist in a yellow raincoat enters a dark stone tunnel, vanishes into shadow, and exits into daylight several seconds later with the same bicycle, coat, helmet, and direction of travel.",
+        "prompt_id": "cala-long-01",
+        "stratum": "long_temporal_dependence"
+      },
+      {
+        "prompt": "Thick amber honey pours from a wooden dipper, coils onto a white ceramic plate, slowly spreads under gravity, and forms a continuous glossy strand without splashing like water.",
+        "prompt_id": "cala-physics-01",
+        "stratum": "material_physics"
+      },
+      {
+        "prompt": "A speckled guinea fowl shakes out hundreds of fine black-and-white feathers while walking through tall grass in wind; feather pattern and grass blades remain crisp as both move.",
+        "prompt_id": "cala-texture-01",
+        "stratum": "moving_high_frequency_texture"
+      },
+      {
+        "prompt": "A beekeeper with a square green patch on the left knee of a white suit lifts one honeycomb frame, turns it toward the camera, and returns it to the third slot; the patch, frame order, bees, and suit remain consistent.",
+        "prompt_id": "cala-identity-02",
+        "stratum": "identity_persistence"
+      }
+    ],
+    "calibration_b": [
+      {
+        "prompt": "A chef with a blue swallow tattoo on her right forearm carries a copper pan across a busy kitchen, turns, and plates food; her tattoo, apron, face, and pan remain the same throughout.",
+        "prompt_id": "calb-identity-01",
+        "stratum": "identity_persistence"
+      },
+      {
+        "prompt": "A rhythmic gymnast leaps, twists once, catches a long red ribbon, and lands into a low turn while the ribbon traces one continuous curve with no broken segments.",
+        "prompt_id": "calb-motion-01",
+        "stratum": "articulated_motion"
+      },
+      {
+        "prompt": "The camera makes a slow half-orbit around a tower crane while close scaffolding, the crane cabin, distant apartment blocks, and clouds move at visibly different parallax rates.",
+        "prompt_id": "calb-camera-01",
+        "stratum": "camera_parallax"
+      },
+      {
+        "prompt": "Three children pass a green ball across a playground as one child repeatedly crosses in front of the others; each child and the single ball remain identifiable through the occlusions.",
+        "prompt_id": "calb-occlusion-01",
+        "stratum": "multi_agent_occlusion"
+      },
+      {
+        "prompt": "A traveler rotates a navy suitcase bearing exactly five stickers: a red crab, white mountain, yellow tram, green leaf, and purple moon; the sticker count, colors, and positions remain fixed.",
+        "prompt_id": "calb-detail-01",
+        "stratum": "fine_prompt_detail"
+      },
+      {
+        "prompt": "A small white sailboat dips completely behind a rolling foreground wave, then rises back into view farther right with the same blue sail stripe and two passengers.",
+        "prompt_id": "calb-long-01",
+        "stratum": "long_temporal_dependence"
+      },
+      {
+        "prompt": "Heavy rain fills a striped canvas awning until one corner sags, releases a sheet of water, rebounds, and continues fluttering with cloth-like weight and elasticity.",
+        "prompt_id": "calb-physics-01",
+        "stratum": "material_physics"
+      },
+      {
+        "prompt": "A horse wearing fine silver chainmail trots through slanting sunlight; thousands of interlocking rings shimmer without melting together while its braided mane bounces beside them.",
+        "prompt_id": "calb-texture-01",
+        "stratum": "moving_high_frequency_texture"
+      }
+    ],
+    "development": [
+      {
+        "prompt": "An elderly violinist with round amber glasses and a silver braid plays beside an open window, lowers the bow, and looks toward the camera; her face, glasses, braid, and brown violin remain consistent.",
+        "prompt_id": "dev-identity-01",
+        "stratum": "identity_persistence"
+      },
+      {
+        "prompt": "A red fox sprints across fresh snow, plants its front paws, pivots sharply, and bounds over a fallen branch while its legs, spine, tail, and footprints move continuously.",
+        "prompt_id": "dev-motion-01",
+        "stratum": "articulated_motion"
+      },
+      {
+        "prompt": "The camera tracks forward down a narrow market alley past close hanging lanterns, middle-distance fruit stalls, and a distant stone arch, with stable depth and strong natural parallax.",
+        "prompt_id": "dev-camera-01",
+        "stratum": "camera_parallax"
+      },
+      {
+        "prompt": "Two dancers in blue and orange coats circle each other, cross behind a marble column, exchange positions, and reappear with their colors, faces, and motions correctly preserved.",
+        "prompt_id": "dev-occlusion-01",
+        "stratum": "multi_agent_occlusion"
+      },
+      {
+        "prompt": "A clockwork bird with three emerald tail feathers, a brass key on its left side, and four tiny red gems along each wing hops twice and unfolds both wings without losing any detail.",
+        "prompt_id": "dev-detail-01",
+        "stratum": "fine_prompt_detail"
+      },
+      {
+        "prompt": "A glossy red ball rolls behind the first of four white columns, appears in each gap, disappears behind every column, and exits after the fourth with the same size, color, and speed.",
+        "prompt_id": "dev-long-01",
+        "stratum": "long_temporal_dependence"
+      },
+      {
+        "prompt": "A clear glass tips slowly on a wooden table, water climbs the rim, spills in one continuous sheet, breaks into droplets, and spreads around the glass with believable gravity and volume.",
+        "prompt_id": "dev-physics-01",
+        "stratum": "material_physics"
+      },
+      {
+        "prompt": "A person runs across a windy footbridge wearing a black-and-white herringbone scarf; the fine woven pattern stays sharp while the long scarf twists, snaps, and ripples behind them.",
+        "prompt_id": "dev-texture-01",
+        "stratum": "moving_high_frequency_texture"
+      }
+    ]
+  },
+  "schema_version": "video-compression-public-prompt-bank/v1",
+  "seed_replicates_per_group": 2,
+  "settings_status": "B0_candidate_requires_sampler_receipt"
+}

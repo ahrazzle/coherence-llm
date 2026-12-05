@@ -1,0 +1,158 @@
+{
+  "model_id": "Qwen/Qwen3-8B",
+  "gpu": "NVIDIA L4",
+  "elapsed_sec": 972.2,
+  "sciq_sha256": "64e8285c09cb155e",
+  "n_sciq_matched": 300,
+  "arms": {
+    "pristine": {
+      "active_weight_pct": 100.0,
+      "sciq_closed_acc": 0.9167,
+      "sciq_closed_margin": 5.87943,
+      "sciq_open_acc": 0.9567,
+      "sciq_open_margin": 7.762,
+      "needle_2k_acc": 1.0,
+      "needle_2k_nll": 5e-05,
+      "gsm_ce": 1.74296,
+      "wt_ce": 3.03218
+    },
+    "wiki_mlp_30pct": {
+      "active_weight_pct": 76.5,
+      "sciq_closed_acc": 0.7,
+      "sciq_closed_margin": 2.99723,
+      "sciq_open_acc": 0.9367,
+      "sciq_open_margin": 6.27975,
+      "needle_2k_acc": 1.0,
+      "needle_2k_nll": 0.00081,
+      "gsm_ce": 2.39132,
+      "wt_ce": 3.4996
+    },
+    "reason_mlp_30pct": {
+      "active_weight_pct": 76.5,
+      "sciq_closed_acc": 0.8467,
+      "sciq_closed_margin": 5.11807,
+      "sciq_open_acc": 0.9633,
+      "sciq_open_margin": 7.16867,
+      "needle_2k_acc": 1.0,
+      "needle_2k_nll": 0.0002,
+      "gsm_ce": 1.83621,
+      "wt_ce": 3.78035
+    },
+    "reason_mlp_40pct": {
+      "active_weight_pct": 68.7,
+      "sciq_closed_acc": 0.7833,
+      "sciq_closed_margin": 4.30063,
+      "sciq_open_acc": 0.9567,
+      "sciq_open_margin": 6.94896,
+      "needle_2k_acc": 1.0,
+      "needle_2k_nll": 0.00059,
+      "gsm_ce": 2.0412,
+      "wt_ce": 4.07475
+    },
+    "geo_core_30pct_full": {
+      "active_weight_pct": 69.7,
+      "sciq_closed_acc": 0.7667,
+      "sciq_closed_margin": 2.98166,
+      "sciq_open_acc": 0.93,
+      "sciq_open_margin": 4.78269,
+      "needle_2k_acc": 0.75,
+      "needle_2k_nll": 0.50544,
+      "gsm_ce": 1.95847,
+      "wt_ce": 4.2353
+    },
+    "geo_core_40pct_full": {
+      "active_weight_pct": 61.9,
+      "sciq_closed_acc": 0.75,
+      "sciq_closed_margin": 2.56297,
+      "sciq_open_acc": 0.9267,
+      "sciq_open_margin": 4.53707,
+      "needle_2k_acc": 0.8125,
+      "needle_2k_nll": 0.49344,
+      "gsm_ce": 2.13636,
+      "wt_ce": 4.60622
+    },
+    "geo_core_40pct_plus_ir_radar": {
+      "active_weight_pct": 61.9,
+      "sciq_closed_acc": 0.75,
+      "sciq_closed_margin": 2.56297,
+      "sciq_open_acc": 0.9267,
+      "sciq_open_margin": 4.53707,
+      "needle_2k_acc": 0.5,
+      "needle_2k_nll": 0.728,
+      "gsm_ce": 2.13636,
+      "wt_ce": 4.60622
+    }
+  },
+  "dissociation_bootstrap": {
+    "wiki_mlp_30pct": {
+      "closed_acc_drop_pp": 21.67,
+      "open_acc_drop_pp": 2.0,
+      "dissociation_closed_minus_open_pp": 19.67,
+      "dissociation_ci95_pp": [
+        14.33,
+        25.0
+      ],
+      "margin_dissociation": 1.4,
+      "margin_dissociation_ci95": [
+        0.8413,
+        1.9715
+      ]
+    },
+    "reason_mlp_30pct": {
+      "closed_acc_drop_pp": 7.0,
+      "open_acc_drop_pp": -0.67,
+      "dissociation_closed_minus_open_pp": 7.67,
+      "dissociation_ci95_pp": [
+        3.33,
+        12.0
+      ],
+      "margin_dissociation": 0.168,
+      "margin_dissociation_ci95": [
+        -0.2669,
+        0.6181
+      ]
+    },
+    "reason_mlp_40pct": {
+      "closed_acc_drop_pp": 13.33,
+      "open_acc_drop_pp": 0.0,
+      "dissociation_closed_minus_open_pp": 13.33,
+      "dissociation_ci95_pp": [
+        8.67,
+        18.0
+      ],
+      "margin_dissociation": 0.7658,
+      "margin_dissociation_ci95": [
+        0.3381,
+        1.2022
+      ]
+    },
+    "geo_core_30pct_full": {
+      "closed_acc_drop_pp": 15.0,
+      "open_acc_drop_pp": 2.67,
+      "dissociation_closed_minus_open_pp": 12.33,
+      "dissociation_ci95_pp": [
+        7.67,
+        17.0
+      ],
+      "margin_dissociation": -0.0815,
+      "margin_dissociation_ci95": [
+        -0.5265,
+        0.3586
+      ]
+    },
+    "geo_core_40pct_full": {
+      "closed_acc_drop_pp": 16.67,
+      "open_acc_drop_pp": 3.0,
+      "dissociation_closed_minus_open_pp": 13.67,
+      "dissociation_ci95_pp": [
+        8.67,
+        18.67
+      ],
+      "margin_dissociation": 0.0915,
+      "margin_dissociation_ci95": [
+        -0.3665,
+        0.5319
+      ]
+    }
+  }
+}

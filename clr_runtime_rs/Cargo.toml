@@ -1,0 +1,59 @@
+[package]
+name = "clr-runtime"
+version = "0.1.0"
+edition = "2021"
+description = "Native runtime for CLR-optimized transformer models"
+license = "Apache-2.0"
+
+[[bin]]
+name = "clr-run"
+path = "src/main.rs"
+
+[[bin]]
+name = "clr-run-candle"
+path = "src/candle_main.rs"
+
+[[bin]]
+name = "clr-pack"
+path = "src/pack_main.rs"
+
+[[bin]]
+name = "clr-serve"
+path = "src/serve_main.rs"
+
+[[bin]]
+name = "clr-codebook-probe"
+path = "src/codebook_probe.rs"
+
+[dependencies]
+candle-core = "0.8"
+candle-nn = "0.8"
+candle-transformers = "0.8"
+safetensors = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokenizers = "0.20"
+rayon = "1.10"
+anyhow = "1"
+half = { version = "2", features = ["num-traits"] }
+memmap2 = "0.9"
+byteorder = "1"
+rand = "0.8"
+candle-metal-kernels = { version = "0.8", optional = true }
+metal = { version = "0.27", optional = true }
+tiny_http = "0.12"
+
+[dev-dependencies]
+approx = "0.5"
+
+[features]
+default = ["metal", "accelerate"]
+cpu-only = []  # build without GPU support
+cuda = ["candle-core/cuda", "candle-nn/cuda", "candle-transformers/cuda"]
+metal = ["candle-core/metal", "candle-nn/metal", "candle-transformers/metal", "dep:candle-metal-kernels", "dep:metal"]
+accelerate = ["candle-core/accelerate", "candle-nn/accelerate", "candle-transformers/accelerate"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

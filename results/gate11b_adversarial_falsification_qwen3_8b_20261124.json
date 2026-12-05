@@ -1,0 +1,100 @@
+{
+  "model_id": "Qwen/Qwen3-8B",
+  "gpu": "NVIDIA L4",
+  "elapsed_sec": 1551.9,
+  "arms": {
+    "pristine": {
+      "boolq_250_acc": 0.86,
+      "boolq_diff_vs_prist": null,
+      "gsm8k_50_gen_em": 0.9,
+      "gsm8k_diff_vs_prist": null,
+      "needle_8k_full_kv": 1.0,
+      "needle_8k_content_ir_box_k4": 0.8125,
+      "elapsed_sec": 284.6
+    },
+    "uv_only_qk_svd_keep100_ir": {
+      "boolq_250_acc": 0.816,
+      "boolq_diff_vs_prist": {
+        "diff_pp": -4.4,
+        "ci95_pp": [
+          -8.4,
+          -0.8
+        ]
+      },
+      "gsm8k_50_gen_em": 0.72,
+      "gsm8k_diff_vs_prist": {
+        "diff_pp": -18.0,
+        "ci95_pp": [
+          -32.0,
+          -4.0
+        ]
+      },
+      "needle_8k_full_kv": 1.0,
+      "needle_8k_content_ir_box_k4": 0.5625,
+      "elapsed_sec": 285.1
+    },
+    "reason_mlp_30pct": {
+      "boolq_250_acc": 0.704,
+      "boolq_diff_vs_prist": {
+        "diff_pp": -15.6,
+        "ci95_pp": [
+          -22.41,
+          -9.2
+        ]
+      },
+      "gsm8k_50_gen_em": 0.78,
+      "gsm8k_diff_vs_prist": {
+        "diff_pp": -12.0,
+        "ci95_pp": [
+          -22.0,
+          -2.0
+        ]
+      },
+      "needle_8k_full_kv": 1.0,
+      "needle_8k_content_ir_box_k4": 1.0,
+      "elapsed_sec": 284.6
+    },
+    "reason_mlp_40pct": {
+      "boolq_250_acc": 0.676,
+      "boolq_diff_vs_prist": {
+        "diff_pp": -18.4,
+        "ci95_pp": [
+          -25.6,
+          -11.6
+        ]
+      },
+      "gsm8k_50_gen_em": 0.58,
+      "gsm8k_diff_vs_prist": {
+        "diff_pp": -32.0,
+        "ci95_pp": [
+          -46.0,
+          -20.0
+        ]
+      },
+      "needle_8k_full_kv": 1.0,
+      "needle_8k_content_ir_box_k4": 1.0,
+      "elapsed_sec": 284.5
+    },
+    "reason_mlp_40pct_plus_uvqk_keep100_ir": {
+      "boolq_250_acc": 0.74,
+      "boolq_diff_vs_prist": {
+        "diff_pp": -12.0,
+        "ci95_pp": [
+          -18.8,
+          -5.6
+        ]
+      },
+      "gsm8k_50_gen_em": 0.32,
+      "gsm8k_diff_vs_prist": {
+        "diff_pp": -58.0,
+        "ci95_pp": [
+          -72.0,
+          -44.0
+        ]
+      },
+      "needle_8k_full_kv": 1.0,
+      "needle_8k_content_ir_box_k4": 0.875,
+      "elapsed_sec": 284.5
+    }
+  }
+}

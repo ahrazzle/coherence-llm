@@ -1,0 +1,227 @@
+{
+  "gpu": "NVIDIA L4",
+  "part_a_mla": {
+    "model_id": "deepseek-ai/DeepSeek-V2-Lite",
+    "exact_absorbed_kl": 0.000696,
+    "mla_ir_dims": 554,
+    "mla_total_dims": 576,
+    "arms": {
+      "exact_full_kv": {
+        "strict_1n_n30": {
+          "hits": 30,
+          "n": 30,
+          "acc": 1.0,
+          "wilson95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "strict_decoy10_n20": {
+          "hits": 20,
+          "n": 20,
+          "acc": 1.0,
+          "wilson95": [
+            0.8389,
+            1.0
+          ]
+        },
+        "wt_nll": 1.44616,
+        "wt_delta_nll": 0.0,
+        "elapsed_sec": 286.9
+      },
+      "kivi3_latent_full": {
+        "strict_1n_n30": {
+          "hits": 30,
+          "n": 30,
+          "acc": 1.0,
+          "wilson95": [
+            0.8865,
+            1.0
+          ]
+        },
+        "strict_decoy10_n20": {
+          "hits": 19,
+          "n": 20,
+          "acc": 0.95,
+          "wilson95": [
+            0.7639,
+            0.9911
+          ]
+        },
+        "wt_delta_nll": 0.00968,
+        "wt_kl": 0.00494,
+        "elapsed_sec": 301.7
+      },
+      "window_only_k0": {
+        "strict_1n_n30": {
+          "hits": 0,
+          "n": 30,
+          "acc": 0.0,
+          "wilson95": [
+            0.0,
+            0.1135
+          ]
+        },
+        "strict_decoy10_n20": {
+          "hits": 0,
+          "n": 20,
+          "acc": 0.0,
+          "wilson95": [
+            0.0,
+            0.1611
+          ]
+        },
+        "wt_delta_nll": 0.54054,
+        "wt_kl": 0.48083,
+        "elapsed_sec": 293.6
+      },
+      "quest_latent_box_k4_kivi3": {
+        "strict_1n_n30": {
+          "hits": 1,
+          "n": 30,
+          "acc": 0.0333,
+          "wilson95": [
+            0.0059,
+            0.1667
+          ]
+        },
+        "strict_decoy10_n20": {
+          "hits": 0,
+          "n": 20,
+          "acc": 0.0,
+          "wilson95": [
+            0.0,
+            0.1611
+          ]
+        },
+        "wt_delta_nll": 0.30929,
+        "wt_kl": 0.28949,
+        "elapsed_sec": 297.6
+      },
+      "quest_latent_box_k8_kivi3": {
+        "strict_1n_n30": {
+          "hits": 2,
+          "n": 30,
+          "acc": 0.0667,
+          "wilson95": [
+            0.0185,
+            0.2132
+          ]
+        },
+        "strict_decoy10_n20": {
+          "hits": 0,
+          "n": 20,
+          "acc": 0.0,
+          "wilson95": [
+            0.0,
+            0.1611
+          ]
+        },
+        "wt_delta_nll": 0.23269,
+        "wt_kl": 0.2179,
+        "elapsed_sec": 298.0
+      },
+      "mla_ir_centroid_clean_k4_kivi3": {
+        "strict_1n_n30": {
+          "hits": 23,
+          "n": 30,
+          "acc": 0.7667,
+          "wilson95": [
+            0.5907,
+            0.8821
+          ]
+        },
+        "strict_decoy10_n20": {
+          "hits": 2,
+          "n": 20,
+          "acc": 0.1,
+          "wilson95": [
+            0.0279,
+            0.301
+          ]
+        },
+        "wt_delta_nll": 0.21975,
+        "wt_kl": 0.18158,
+        "elapsed_sec": 297.4
+      },
+      "mla_ir_centroid_clean_k8_kivi3": {
+        "strict_1n_n30": {
+          "hits": 23,
+          "n": 30,
+          "acc": 0.7667,
+          "wilson95": [
+            0.5907,
+            0.8821
+          ]
+        },
+        "strict_decoy10_n20": {
+          "hits": 7,
+          "n": 20,
+          "acc": 0.35,
+          "wilson95": [
+            0.1812,
+            0.5671
+          ]
+        },
+        "wt_delta_nll": 0.1305,
+        "wt_kl": 0.12151,
+        "elapsed_sec": 297.7
+      },
+      "mla_ir_centroid_clean_k16_kivi3": {
+        "strict_1n_n30": {
+          "hits": 28,
+          "n": 30,
+          "acc": 0.9333,
+          "wilson95": [
+            0.7868,
+            0.9815
+          ]
+        },
+        "strict_decoy10_n20": {
+          "hits": 11,
+          "n": 20,
+          "acc": 0.55,
+          "wilson95": [
+            0.3421,
+            0.7418
+          ]
+        },
+        "wt_delta_nll": 0.07625,
+        "wt_kl": 0.08049,
+        "elapsed_sec": 298.7
+      }
+    },
+    "mcnemar": {
+      "mla_ir_k4_vs_quest_k4_s1n": {
+        "a_only": 22,
+        "b_only": 0,
+        "p_value": 4.7683715820312495e-07,
+        "log10_p": -6.322
+      },
+      "mla_ir_k4_vs_quest_k4_sdec": {
+        "a_only": 2,
+        "b_only": 0,
+        "p_value": 0.5,
+        "log10_p": -0.301
+      },
+      "mla_ir_k8_vs_quest_k8_s1n": {
+        "a_only": 21,
+        "b_only": 0,
+        "p_value": 9.5367431640625e-07,
+        "log10_p": -6.021
+      },
+      "mla_ir_k8_vs_quest_k8_sdec": {
+        "a_only": 7,
+        "b_only": 0,
+        "p_value": 0.015625000000000007,
+        "log10_p": -1.806
+      },
+      "mla_ir_k8_vs_window_s1n": {
+        "a_only": 23,
+        "b_only": 0,
+        "p_value": 2.3841857910156247e-07,
+        "log10_p": -6.623
+      }
+    }
+  }
+}

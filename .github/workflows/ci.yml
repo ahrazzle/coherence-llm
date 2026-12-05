@@ -1,0 +1,33 @@
+name: coherence-llm CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install CPU PyTorch & coherence-llm
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu torch
+          pip install -e ".[dev]"
+          pip install -e ./modalities/video_dit
+      - name: Run coherence-llm tests & built-in self-check
+        run: |
+          pytest tests modalities/video_dit/tests
+          coherence-llm verify
+
+  rust-kernels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test clr_runtime_rs (CPU-only)
+        run: cargo test --manifest-path clr_runtime_rs/Cargo.toml --no-default-features --features cpu-only

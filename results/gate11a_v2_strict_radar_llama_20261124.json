@@ -1,0 +1,130 @@
+{
+  "model_id": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+  "arch": "llama",
+  "bos_id": 128000,
+  "T_hist": 16388,
+  "ir_dims": 98,
+  "kivi_group_size": 64,
+  "outward_box_rounding": true,
+  "exact_check_max_logit_diff": 0.71875,
+  "elapsed_sec": 3281.0,
+  "arms": {
+    "exact_full_kv": {
+      "quest_1n": 1.0,
+      "strict_1n": 1.0,
+      "strict_3n": 1.0,
+      "strict_decoy10": 1.0,
+      "wt_delta_nll": 0.0,
+      "wt_kl": 0.0,
+      "exact_check_max_logit_diff": 0.71875
+    },
+    "window_only_k0": {
+      "hot_vram_x": 63.03,
+      "active_tok_x": 63.03,
+      "radar_bytes_per_block": 0.0,
+      "quest_1n": 0.0,
+      "strict_1n": 0.0,
+      "strict_3n": 0.0,
+      "strict_decoy10": 0.0,
+      "wt_delta_nll": 0.42825,
+      "wt_kl": 0.54923,
+      "elapsed_sec": 308.2
+    },
+    "random_blocks_k4": {
+      "hot_vram_x": 55.55,
+      "active_tok_x": 42.24,
+      "radar_bytes_per_block": 0.0,
+      "quest_1n": 0.0,
+      "strict_1n": 0.0,
+      "strict_3n": 0.0,
+      "strict_decoy10": 0.0,
+      "wt_delta_nll": 0.38743,
+      "wt_kl": 0.50852,
+      "elapsed_sec": 321.3
+    },
+    "quest_lab_full_box_k4": {
+      "hot_vram_x": 38.21,
+      "active_tok_x": 42.24,
+      "radar_bytes_per_block": 136.0,
+      "quest_1n": 1.0,
+      "strict_1n": 0.8,
+      "strict_3n": 0.1667,
+      "strict_decoy10": 0.2,
+      "wt_delta_nll": 0.13394,
+      "wt_kl": 0.20263,
+      "elapsed_sec": 322.6
+    },
+    "lab_ir_only_box_k4": {
+      "hot_vram_x": 41.04,
+      "active_tok_x": 42.24,
+      "radar_bytes_per_block": 106.0,
+      "quest_1n": 1.0,
+      "strict_1n": 0.8,
+      "strict_3n": 0.0833,
+      "strict_decoy10": 0.2,
+      "wt_delta_nll": 0.15432,
+      "wt_kl": 0.224,
+      "elapsed_sec": 323.2
+    },
+    "content_ir_only_box_k4": {
+      "hot_vram_x": 41.04,
+      "active_tok_x": 42.24,
+      "radar_bytes_per_block": 106.0,
+      "quest_1n": 1.0,
+      "strict_1n": 0.9,
+      "strict_3n": 0.25,
+      "strict_decoy10": 0.1,
+      "wt_delta_nll": 0.14747,
+      "wt_kl": 0.21351,
+      "elapsed_sec": 349.0
+    },
+    "ir_centroid_norm_k4": {
+      "hot_vram_x": 47.2,
+      "active_tok_x": 42.24,
+      "radar_bytes_per_block": 53.0,
+      "quest_1n": 0.7,
+      "strict_1n": 0.6,
+      "strict_3n": 0.25,
+      "strict_decoy10": 0.0,
+      "wt_delta_nll": 0.02892,
+      "wt_kl": 0.16212,
+      "elapsed_sec": 324.3
+    },
+    "ir_centroid_raw_k4": {
+      "hot_vram_x": 47.2,
+      "active_tok_x": 42.24,
+      "radar_bytes_per_block": 53.0,
+      "quest_1n": 0.6,
+      "strict_1n": 0.6,
+      "strict_3n": 0.1667,
+      "strict_decoy10": 0.0,
+      "wt_delta_nll": 0.02908,
+      "wt_kl": 0.16477,
+      "elapsed_sec": 322.0
+    },
+    "ir_centroid_norm_k8": {
+      "hot_vram_x": 42.88,
+      "active_tok_x": 31.76,
+      "radar_bytes_per_block": 53.0,
+      "quest_1n": 0.7,
+      "strict_1n": 0.7,
+      "strict_3n": 0.3333,
+      "strict_decoy10": 0.1,
+      "wt_delta_nll": 0.01327,
+      "wt_kl": 0.12867,
+      "elapsed_sec": 324.7
+    },
+    "content_ir_only_box_k8": {
+      "hot_vram_x": 37.73,
+      "active_tok_x": 31.76,
+      "radar_bytes_per_block": 106.0,
+      "quest_1n": 1.0,
+      "strict_1n": 1.0,
+      "strict_3n": 0.5833,
+      "strict_decoy10": 0.3,
+      "wt_delta_nll": 0.10121,
+      "wt_kl": 0.16733,
+      "elapsed_sec": 349.3
+    }
+  }
+}

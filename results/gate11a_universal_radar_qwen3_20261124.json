@@ -1,0 +1,82 @@
+{
+  "model_id": "Qwen/Qwen3-8B",
+  "arch": "qwen3",
+  "T_hist": 16388,
+  "ir_dims": 100,
+  "elapsed_sec": 1944.4,
+  "arms": {
+    "exact_full_kv": {
+      "one_needle": 1.0,
+      "three_needle": 1.0,
+      "decoy10_needle": 1.0,
+      "wt_delta_nll": 0.0,
+      "wt_kl": 0.0
+    },
+    "quest_lab_full_box_k4": {
+      "hot_vram_x": 38.48,
+      "active_tok_x": 42.24,
+      "radar_bytes_per_block": 136.0,
+      "one_needle": 0.4,
+      "three_needle": 0.75,
+      "decoy10_needle": 0.375,
+      "wt_delta_nll": 0.42517,
+      "wt_kl": 0.40139,
+      "elapsed_sec": 272.3
+    },
+    "lab_ir_only_box_k4": {
+      "hot_vram_x": 41.14,
+      "active_tok_x": 42.24,
+      "radar_bytes_per_block": 108.0,
+      "one_needle": 0.6,
+      "three_needle": 0.4167,
+      "decoy10_needle": 0.5,
+      "wt_delta_nll": 0.38909,
+      "wt_kl": 0.3751,
+      "elapsed_sec": 272.7
+    },
+    "content_ir_only_box_k4": {
+      "hot_vram_x": 41.14,
+      "active_tok_x": 42.24,
+      "radar_bytes_per_block": 108.0,
+      "one_needle": 0.4,
+      "three_needle": 0.6667,
+      "decoy10_needle": 0.375,
+      "wt_delta_nll": 0.41039,
+      "wt_kl": 0.39805,
+      "elapsed_sec": 288.6
+    },
+    "content_ir_only_box_k8": {
+      "hot_vram_x": 38.08,
+      "active_tok_x": 31.76,
+      "radar_bytes_per_block": 108.0,
+      "one_needle": 1.0,
+      "three_needle": 0.9167,
+      "decoy10_needle": 0.875,
+      "wt_delta_nll": 0.35629,
+      "wt_kl": 0.29114,
+      "elapsed_sec": 289.0
+    },
+    "ir_centroid_norm_k4": {
+      "hot_vram_x": 47.48,
+      "active_tok_x": 42.24,
+      "radar_bytes_per_block": 54.0,
+      "one_needle": 0.8,
+      "three_needle": 0.5833,
+      "decoy10_needle": 0.75,
+      "wt_delta_nll": 0.13384,
+      "wt_kl": 0.18277,
+      "elapsed_sec": 273.7
+    },
+    "ir_centroid_raw_k4": {
+      "hot_vram_x": 47.48,
+      "active_tok_x": 42.24,
+      "radar_bytes_per_block": 54.0,
+      "one_needle": 0.8,
+      "three_needle": 0.5833,
+      "decoy10_needle": 0.75,
+      "wt_delta_nll": 0.16,
+      "wt_kl": 0.20045,
+      "elapsed_sec": 271.5
+    }
+  }
+}

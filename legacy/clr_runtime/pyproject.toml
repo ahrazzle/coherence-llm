@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clr-runtime"
+version = "0.2.0"
+description = "Lightweight runtime for CLR-optimized models and pure-physics FoldCoreArchive (Protocol 5)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.0",
+    "transformers>=4.35",
+    "click",
+]
+
+[project.optional-dependencies]
+serve = ["fastapi", "uvicorn[standard]"]
+
+[project.scripts]
+clr-serve = "clr_runtime.cli:serve_cmd"
+clr-chat = "clr_runtime.cli:chat_cmd"
+
+[tool.setuptools]
+packages = [
+    "clr_runtime",
+    "clr_runtime.foldcore_archive",
+    "clr_runtime.fold_kv",
+    "clr_runtime.living_cache",
+    "clr_runtime.sparse_mlp",
+]
+
+[tool.setuptools.package-dir]
+"clr_runtime" = "clr_runtime"
+"clr_runtime.foldcore_archive" = "foldcore_archive"
+"clr_runtime.fold_kv" = "fold_kv"
+"clr_runtime.living_cache" = "living_cache"
+"clr_runtime.sparse_mlp" = "sparse_mlp"

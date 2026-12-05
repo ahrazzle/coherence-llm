@@ -1,0 +1,88 @@
+{
+  "model_id": "Qwen/Qwen3-30B-A3B",
+  "gpu": "NVIDIA L4",
+  "total_params_B": 30.53,
+  "moe_expert_params_B": 28.99,
+  "loaded_vram_gib": 18.06,
+  "base_wt16k_ppl": 5.56,
+  "exact_kl": 0.00157,
+  "test1_radar_16k": {
+    "exact_full_kv": {
+      "strict_1n": 1.0,
+      "strict_decoy10": 1.0,
+      "wt16k_delta_nll": 0.0,
+      "wt16k_kl": 0.0,
+      "elapsed_sec": 495.0
+    },
+    "window_only_k0": {
+      "strict_1n": 0.0,
+      "strict_decoy10": 0.0,
+      "wt16k_delta_nll": 0.31256,
+      "wt16k_kl": 0.37995,
+      "elapsed_sec": 500.0
+    },
+    "quest_box_k4_kivi3": {
+      "strict_1n": 0.6,
+      "strict_decoy10": 0.4,
+      "wt16k_delta_nll": 0.155,
+      "wt16k_kl": 0.22364,
+      "elapsed_sec": 505.3
+    },
+    "ir_centroid_norm_k4_kivi3": {
+      "strict_1n": 1.0,
+      "strict_decoy10": 0.8,
+      "wt16k_delta_nll": 0.07243,
+      "wt16k_kl": 0.13911,
+      "elapsed_sec": 504.7
+    },
+    "ir_centroid_norm_k8_kivi3": {
+      "strict_1n": 1.0,
+      "strict_decoy10": 0.8,
+      "wt16k_delta_nll": 0.0194,
+      "wt16k_kl": 0.08853,
+      "elapsed_sec": 506.6
+    },
+    "ir_centroid_norm_k16_kivi3": {
+      "strict_1n": 1.0,
+      "strict_decoy10": 1.0,
+      "wt16k_delta_nll": 0.02229,
+      "wt16k_kl": 0.06951,
+      "elapsed_sec": 508.0
+    }
+  },
+  "test2_pure_moe_carving": {
+    "pristine_30p5b": {
+      "est_total_params_B": 30.53,
+      "sciq_closed": 0.93,
+      "sciq_open": 0.9067,
+      "boolq_250": 0.852,
+      "strict_16k_1n": 1.0,
+      "elapsed_sec": 1760.7
+    },
+    "pure_moe_30pct_carve": {
+      "est_total_params_B": 21.83,
+      "sciq_closed": 0.8233,
+      "sciq_open": 0.9233,
+      "boolq_250": 0.828,
+      "strict_16k_1n": 1.0,
+      "elapsed_sec": 1579.9
+    },
+    "pure_moe_30pct_carve_plus_ir_k8_kivi3": {
+      "est_total_params_B": 21.83,
+      "sciq_closed": 0.8233,
+      "sciq_open": 0.9233,
+      "boolq_250": 0.828,
+      "strict_16k_1n": 1.0,
+      "elapsed_sec": 1579.5
+    },
+    "pure_moe_50pct_carve_plus_ir_k8_kivi3": {
+      "est_total_params_B": 16.04,
+      "sciq_closed": 0.63,
+      "sciq_open": 0.9767,
+      "boolq_250": 0.692,
+      "strict_16k_1n": 1.0,
+      "elapsed_sec": 1304.9
+    }
+  },
+  "elapsed_sec": 9733.9
+}
