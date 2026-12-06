@@ -22,22 +22,26 @@ Quick start::
     optimize.fold_heads_mean_bias(model, report, k_total=32)
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
-from coherence_llm import anatomy, memory, optimize, portable
-from coherence_llm.memory import FoldKVCache, FoldKVConfig, attach_fold_memory
+from coherence_llm import anatomy, heal, memory, optimize, portable
+from coherence_llm.memory import FoldKVCache, FoldKVConfig, LivingCache, MLAFoldConfig, MLAFoldLayer, attach_fold_memory
 from coherence_llm.model_adapter import ModelGeometrySpec, inspect_config, inspect_model
 from coherence_llm.portable import CrossModelAligner, OutOfSampleCRTChart, PortableVault
 
 __all__ = [
     "__version__",
     "anatomy",
+    "heal",
     "memory",
     "portable",
     "optimize",
     "FoldKVConfig",
     "FoldKVCache",
     "attach_fold_memory",
+    "MLAFoldConfig",
+    "MLAFoldLayer",
+    "LivingCache",
     "OutOfSampleCRTChart",
     "CrossModelAligner",
     "PortableVault",

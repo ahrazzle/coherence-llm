@@ -368,18 +368,25 @@ class FoldMemoryHandle:
 def attach_fold_memory(
     model: nn.Module,
     cache_or_config: FoldKVCache | FoldKVConfig | None = None,
+    *,
+    cache: FoldKVCache | None = None,
+    config: FoldKVConfig | None = None,
     **kwargs: Any,
 ) -> FoldMemoryHandle:
     """Attach M7+M8 reversible virtual memory to any standard HuggingFace RoPE CausalLM.
 
-    Can be used as a clean context manager or manually via ``.attach()`` / ``.detach()``::
+    Accepts either an existing ``FoldKVCache`` (positional or ``cache=...``), a
+    ``FoldKVConfig`` (positional or ``config=...``), or direct config keyword arguments::
 
         with attach_fold_memory(model, block_size=32, k_unfold=8, cold_bits=3) as cache:
             out = model.generate(**inputs, past_key_values=cache, max_new_tokens=64)
             print(cache.memory_stats())
     """
-    if isinstance(cache_or_config, FoldKVCache):
-        cache = cache_or_config
+    if cache is not None:
+        resolved_cache = cache
+    elif isinstance(cache_or_config, FoldKVCache):
+        resolved_cache = cache_or_config
     else:
-        cache = FoldKVCache.from_model(model, config=cache_or_config, **kwargs)
-    return FoldMemoryHandle(model, cache)
+        cfg = config if config is not None else cache_or_config
+        resolved_cache = FoldKVCache.from_model(model, config=cfg, **kwargs)
+    return FoldMemoryHandle(model, resolved_cache)

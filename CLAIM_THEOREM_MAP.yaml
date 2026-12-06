@@ -1,0 +1,448 @@
+# CLAIM_THEOREM_MAP.yaml
+# Machine-verified bridge between coherence-llm mechanisms, Foundation Lean 4 theorems,
+# frozen Gate JSON audit receipts (results/), and automated pytest checks (tests/).
+#
+# Authority & Epistemic Boundary Rules:
+#   - Lean 4 proofs certify exact finite-dimensional algebraic, geometric, and index laws
+#     (0 sorry, standard axioms <= [propext, Classical.choice, Quot.sound]).
+#   - Empirical perplexity, needle retrieval accuracy, hardware latency, and cross-model
+#     transfer accuracy are certified separately by frozen Gate JSON receipts & Opus audits,
+#     NEVER rounded up to "Lean-proven".
+#   - Foundation.Rung1.K_BKT = 2/pi is explicitly IMPORTED (.assumed) in Foundation.
+#   - Pre-LN Transformer oscillator identification remains FRONTIER in Foundation
+#     (THESIS-TRANSFORMER / XFER-OSCILLATOR-IDENTIFICATION).
+
+schema_version: 1
+package: coherence-llm
+package_version: "0.2.0"
+foundation_repo: "../foundation"
+foundation_registry: "../foundation/generated/registry.yaml"
+
+mechanisms:
+  - id: lohe-dynamical-anatomy
+    name: Lohe Dynamical Anatomy Scanner
+    status: CERTIFIED_DEFAULT
+    symbols:
+      - coherence_llm.anatomy.scan
+      - coherence_llm.anatomy.LoheAnatomyReport
+      - coherence_llm.model_adapter.inspect_model
+    formal_backing:
+      status: PROVEN_ALGEBRAIC_BRIDGE
+      notes: >
+        Lean 4 proves exact equivalence between tangential attention residual Jacobian writes
+        and the generalized directed Lohe field, plus unit-sphere retraction geometry.
+        Identification of pre-LN pretrained LLMs as reciprocal physical oscillators remains FRONTIER.
+      theorems:
+        - decl: Foundation.Rung0.attentionResidualJacobianWrite_eq_directedMatrixCoupling
+          file: Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean
+          kind: proven
+        - decl: Foundation.Rung0.tangentialAttentionResidualJacobianWrite_eq_generalizedDirectedLoheField
+          file: Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean
+          kind: proven
+        - decl: Foundation.Rung0.generalizedDirectedLoheField_tangent
+          file: Foundation/Rung0_Substrate/GeneralizedDirectedLoheField.lean
+          kind: proven
+        - decl: Foundation.Rung0.PlatonicOscillatorBridge.normalizedResidualUpdate_closer_than_euler_point
+          file: Foundation/Rung0_Substrate/PlatonicOscillatorBridge.lean
+          kind: proven
+        - decl: Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_scale_invariance
+          file: Foundation/Rung0_Substrate/CoherenceCapitalPlatonicLohe.lean
+          kind: proven
+    empirical_receipts:
+      - results/gate2_lohe_anatomy_qwen3_8b_20261124.json
+      - results/gate7_full_arc_closed_form_bias_fold_qwen3_8b_20261124.json
+    tests:
+      - tests/test_anatomy.py::test_model_adapter_detects_architecture_and_radar_policy
+      - tests/test_anatomy.py::test_lohe_anatomy_scan_llama_qwen3_gpt2_and_json_roundtrip
+      - tests/test_repo_integrity.py::test_zero_legacy_tau_in_public_package
+
+  - id: chart-phase-classifier
+    name: Per-Chart Phase-Regime Classifier (ORDERED / CRITICAL / DISORDERED)
+    status: CERTIFIED_DIAGNOSTIC
+    symbols:
+      - coherence_llm.anatomy.classify_chart
+      - coherence_llm.anatomy.order_parameter
+      - coherence_llm.anatomy.participation_ratio
+      - coherence_llm.anatomy.directional_autocorrelation
+    formal_backing:
+      status: PROVEN_PR_AND_IMPORTED_KBKT
+      notes: >
+        K_BKT = 2/pi is explicitly .assumed (IMPORTED Kosterlitz marginality) in Foundation,
+        with pi * K_BKT = 2 proven and R0(2/pi) = 0.30320246 certified numerically.
+      theorems:
+        - decl: Foundation.Rung1.K_BKT
+          file: Foundation/Rung1_EM_2D/Critical.lean
+          kind: assumed
+        - decl: Foundation.Rung1.pi_mul_K_BKT
+          file: Foundation/Rung1_EM_2D/Critical.lean
+          kind: proven
+        - decl: Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_scale_invariance
+          file: Foundation/Rung0_Substrate/CoherenceCapitalPlatonicLohe.lean
+          kind: proven
+    empirical_receipts:
+      - results/gate2_lohe_anatomy_qwen3_8b_20261124.json
+    tests:
+      - tests/test_compact_and_chart_phase.py::test_chart_phase_separates_ordered_critical_disordered
+
+  - id: fold-kv-virtual-memory
+    name: Reversible Two-Tier Fold-KV Virtual Memory & Clean 4-bit IR Centroid Radar
+    status: CERTIFIED_DEFAULT
+    symbols:
+      - coherence_llm.memory.FoldKVCache
+      - coherence_llm.memory.FoldKVConfig
+      - coherence_llm.memory.attach_fold_memory
+      - coherence_llm.memory.quantize_4bit_clean
+      - coherence_llm.memory.pack_kivi_groupwise
+      - coherence_llm.memory.unpack_kivi_groupwise
+      - coherence_llm.model_adapter.compute_rope_ir_mask
+    formal_backing:
+      status: PROVEN_ALGEBRAIC_LAWS
+      notes: >
+        Lean 4 proves exact zero-blind-spot causal partition, ring-buffer bijection & softmax
+        permutation invariance, RoPE U(1) invertibility, clean post-quant zero-UV-leak,
+        Dirichlet-kernel Nyquist block-averaging attenuation, two-tier hot-KV slot asymptote
+        B*(L/L_glob_own), and knife-edge two-fact collision obstruction justifying reversible unfold.
+      theorems:
+        - decl: Foundation.Rung0.CoherenceLLMPlugAndPlay.rope_invertibility_clean_mask_and_nyquist_attenuation
+          file: Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean
+          kind: proven
+        - decl: Foundation.Rung0.FoldCoreVirtualMemory.blockAligned_causal_partition_and_hot_bounds
+          file: Foundation/Rung0_Substrate/FoldCoreVirtualMemoryLaws.lean
+          kind: proven
+        - decl: Foundation.Rung0.FoldCoreVirtualMemory.monoid_fold_unfold_conservation_and_block_deriv
+          file: Foundation/Rung0_Substrate/FoldCoreVirtualMemoryLaws.lean
+          kind: proven
+        - decl: Foundation.Rung0.FoldCoreVirtualMemory.twoTier_hot_kv_compression_ratio_and_asymptote
+          file: Foundation/Rung0_Substrate/FoldCoreVirtualMemoryLaws.lean
+          kind: proven
+        - decl: Foundation.Rung0.RingBufferRoPEKVShare.ringBuffer_window_bijection_and_modular_collision_bound
+          file: Foundation/Rung0_Substrate/RingBufferRoPEKVShareLaws.lean
+          kind: proven
+        - decl: Foundation.Rung0.RingBufferRoPEKVShare.rope2D_inner_product_relative_phase_invariance
+          file: Foundation/Rung0_Substrate/RingBufferRoPEKVShareLaws.lean
+          kind: proven
+        - decl: Foundation.Rung0.RingBufferRoPEKVShare.softmax_attention_permutation_invariance_and_ring_readout_equiv
+          file: Foundation/Rung0_Substrate/RingBufferRoPEKVShareLaws.lean
+          kind: proven
+        - decl: Foundation.Rung0.RingBufferRoPEKVShare.hybrid_kv_cache_compression_ratio_and_asymptote
+          file: Foundation/Rung0_Substrate/RingBufferRoPEKVShareLaws.lean
+          kind: proven
+        - decl: Foundation.Rung0.FoldCoreGaugeCapitalBridge.foldCore_cold_index_coherence_capital_radar_law
+          file: Foundation/Rung0_Substrate/FoldCoreGaugeCapitalBridge.lean
+          kind: proven
+        - decl: Foundation.Rung0.FoldCoreGaugeCapitalBridge.knifeEdge_twoFact_collision_error_and_nested_frontier_law
+          file: Foundation/Rung0_Substrate/FoldCoreGaugeCapitalBridge.lean
+          kind: proven
+        - decl: Foundation.Rung0.NonAbelianGaugeFoldAndChannelCompetition.twoTier_shortcut_shadowing_and_cold_index_parity_law
+          file: Foundation/Rung0_Substrate/NonAbelianGaugeFoldAndChannelCompetition.lean
+          kind: proven
+    empirical_receipts:
+      - results/gate6_two_tier_resonant_unfold_qwen3_8b_20261124.json
+      - results/gate8_ir_radar_32k_multineedle_2families_20261124.json
+      - results/gate11a_v2_strict_radar_qwen3_20261124.json
+      - results/gate11a_v2_strict_radar_llama_20261124.json
+      - results/gate15_opus_controls_closure_20261125.json
+      - results/gate16a_opus_closure_streaming_and_semantic_tree_20261125.json
+      - results/gate16b_gemma4_and_qwen30b_opus_closure_20261125.json
+    tests:
+      - tests/test_memory_fold_kv.py::test_rope_exact_invertibility_full_and_partial
+      - tests/test_memory_fold_kv.py::test_clean_4bit_ir_mask_zero_uv_leak_and_kivi_compression
+      - tests/test_memory_fold_kv.py::test_exact_parity_against_stock_hf_qwen3_and_llama
+      - tests/test_claims_and_lean_links.py::test_fold_kv_archived_needle_retrieval_beats_window_only
+
+  - id: content-frame-position-rebasing
+    name: Window-Anchored Content-Frame Position Re-Basing (Beyond-Native-Window Extension)
+    status: CERTIFIED_DEFAULT
+    symbols:
+      - coherence_llm.memory.FoldKVConfig
+      - coherence_llm.memory.attach_fold_memory
+      - coherence_llm.memory.invert_rope
+      - coherence_llm.memory.apply_rope
+    formal_backing:
+      status: PROVEN_ALGEBRAIC_LAWS
+      notes: >
+        Lean 4 proves exact hot-window relative lag & multi-pair rope2D invariance, strict
+        rank-then-offset ordering, and sequence-length-independent bounded rotary span
+        < (W_blks + k)*B for all t.
+      theorems:
+        - decl: Foundation.Rung0.FoldCoreVirtualMemory.window_anchored_rebasing_bounded_rope_invariance
+          file: Foundation/Rung0_Substrate/FoldCoreVirtualMemoryLaws.lean
+          kind: proven
+        - decl: Foundation.Rung0.CoherenceLLMPlugAndPlay.rope_invertibility_clean_mask_and_nyquist_attenuation
+          file: Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean
+          kind: proven
+    empirical_receipts:
+      - results/gate17_frontier_mla_dense_and_spectroscopy_20261125.json
+      - results/gate17_part_bc_dense_spectroscopy_20261125.json
+    tests:
+      - tests/test_memory_fold_kv.py::test_streaming_ivf_and_rebased_generate_end_to_end
+
+  - id: spherical-ivf-radar
+    name: Spherical Centroid IVF Hierarchical Radar (Sub-Linear Multi-Million Token Routing)
+    status: CERTIFIED_DEFAULT
+    symbols:
+      - coherence_llm.memory.SphericalIVFIndex
+    formal_backing:
+      status: PROVEN_ROUTING_AND_PARTITION_LAWS
+      notes: >
+        Lean 4 proves exact block-aligned causal partition and fiber-bundle base/fiber
+        projection factorization; empirical recall at 1M-10M tokens audited in Gate 16A.
+      theorems:
+        - decl: Foundation.Rung0.FoldCoreVirtualMemory.blockAligned_causal_partition_and_hot_bounds
+          file: Foundation/Rung0_Substrate/FoldCoreVirtualMemoryLaws.lean
+          kind: proven
+        - decl: Foundation.Rung0.FiberBundle.ambient_hub_base_fiber_factorization
+          file: Foundation/Rung0_Substrate/FiberBundleBaseRouting.lean
+          kind: proven
+    empirical_receipts:
+      - results/gate13_ologt_tree_and_uvqk_knee_qwen3_8b_20261125.json
+      - results/gate16a_opus_closure_streaming_and_semantic_tree_20261125.json
+    tests:
+      - tests/test_memory_fold_kv.py::test_pure_hf_cache_without_hooks_and_spherical_ivf_unit
+
+  - id: mla-absorbed-latent-fold
+    name: Absorbed-Latent MLA Reversible Virtual Memory (DeepSeek-V2 / V3 Architecture)
+    status: CERTIFIED_DEFAULT
+    symbols:
+      - coherence_llm.memory.MLAFoldConfig
+      - coherence_llm.memory.MLAFoldLayer
+    formal_backing:
+      status: PROVEN_ALGEBRAIC_LAWS
+      notes: >
+        Inherits Fold-KV causal partition, clean post-quant zero-UV-leak, and RoPE relative-phase
+        invariance on the joint [c_kv || k_pe] latent space (where c_kv is 100% NoPE/IR).
+      theorems:
+        - decl: Foundation.Rung0.CoherenceLLMPlugAndPlay.rope_invertibility_clean_mask_and_nyquist_attenuation
+          file: Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean
+          kind: proven
+        - decl: Foundation.Rung0.FoldCoreVirtualMemory.blockAligned_causal_partition_and_hot_bounds
+          file: Foundation/Rung0_Substrate/FoldCoreVirtualMemoryLaws.lean
+          kind: proven
+        - decl: Foundation.Rung0.RingBufferRoPEKVShare.softmax_attention_permutation_invariance_and_ring_readout_equiv
+          file: Foundation/Rung0_Substrate/RingBufferRoPEKVShareLaws.lean
+          kind: proven
+    empirical_receipts:
+      - results/gate17_part_a_mla_20261125.json
+      - results/gate17_frontier_mla_dense_and_spectroscopy_20261125.json
+      - results/gate18_platonic_portable_memory_20261125.json
+    tests:
+      - tests/test_mla_and_living_cache.py::test_mla_absorbed_exact_parity_against_expanded_dense_attention
+      - tests/test_mla_and_living_cache.py::test_mla_3bit_cold_clean_radar_and_vault_export
+
+  - id: living-cache-persistence
+    name: LivingCache Fail-Closed SHA-256 Persistent Virtual Memory
+    status: CERTIFIED_DEFAULT
+    symbols:
+      - coherence_llm.memory.LivingCache
+    formal_backing:
+      status: PROVEN_PARTITION_LAWS
+      notes: >
+        Exact state persistence of FoldKVCache (sinks, hot window, 3-bit KIVI cold archive,
+        and clean 4-bit IR centroids) guarded by fail-closed SHA-256 manifest verification.
+      theorems:
+        - decl: Foundation.Rung0.FoldCoreVirtualMemory.blockAligned_causal_partition_and_hot_bounds
+          file: Foundation/Rung0_Substrate/FoldCoreVirtualMemoryLaws.lean
+          kind: proven
+    empirical_receipts:
+      - results/gate18_platonic_portable_memory_20261125.json
+    tests:
+      - tests/test_mla_and_living_cache.py::test_living_cache_exact_resume_and_tamper_rejection
+
+  - id: platonic-portable-memory
+    name: Platonic Portable Memory (Out-of-Sample CRT Chart, SO(D) Procrustes & PortableVault)
+    status: CERTIFIED_DEFAULT
+    symbols:
+      - coherence_llm.portable.OutOfSampleCRTChart
+      - coherence_llm.portable.CrossModelAligner
+      - coherence_llm.portable.PortableVault
+    formal_backing:
+      status: PROVEN_PROCRUSTES_AND_SPECTRAL_LAWS
+      notes: >
+        Lean 4 proves existence of the orthogonal Procrustes minimizer, cross-modal Procrustes
+        transfer error bounds, diagonal-filter PR obstruction, and whitening SNR tradeoff laws.
+      theorems:
+        - decl: Foundation.Rung0.PlatonicProcrustes.exists_orthogonal_procrustes_minimizer
+          file: Foundation/Rung0_Substrate/PlatonicProcrustes.lean
+          kind: proven
+        - decl: Foundation.Rung0.ZeroNNFrontier.cross_modal_procrustes_transfer_bound
+          file: Foundation/Rung0_Substrate/ZeroNNFrontierTheorems.lean
+          kind: proven
+        - decl: Foundation.Rung0.OutOfSampleSpectralTransfer.universal_diagFilter_pr_obstruction
+          file: Foundation/Rung0_Substrate/OutOfSampleSpectralTransferLaws.lean
+          kind: proven
+        - decl: Foundation.Rung0.IsotropySNRTradeoff.whitening_snr_collapse_and_isotropy_tradeoff
+          file: Foundation/Rung0_Substrate/IsotropySNRTradeoffLaws.lean
+          kind: proven
+    empirical_receipts:
+      - results/gate18_platonic_portable_memory_20261125.json
+    tests:
+      - tests/test_portable.py::test_procrustes_so_and_cross_model_aligner_exact_isometry
+      - tests/test_portable.py::test_portable_vault_from_fold_cache_sha256_and_tamper_rejection
+      - tests/test_portable.py::test_portable_vault_cross_model_transport_and_mla_latents
+
+  - id: split-uv-factoring
+    name: Split-UV Q/K Factoring (Exact Dense IR + Low-Rank UV)
+    status: CERTIFIED_DEFAULT
+    symbols:
+      - coherence_llm.optimize.SplitUVFactoredLinear
+      - coherence_llm.optimize.apply_split_uv_factoring
+    formal_backing:
+      status: PROVEN_ALGEBRAIC_LAWS
+      notes: >
+        Lean 4 proves zero IR row inner-product error identically for all inputs, strict
+        isolation of factorization error to UV rows, and the exact parameter-reduction criterion
+        r*(n_UV + D_in) < n_UV*D_in.
+      theorems:
+        - decl: Foundation.Rung0.CoherenceLLMPlugAndPlay.splitUV_ir_exactness_and_param_criterion
+          file: Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean
+          kind: proven
+    empirical_receipts:
+      - results/gate13_ologt_tree_and_uvqk_knee_qwen3_8b_20261125.json
+      - results/gate16a_opus_closure_streaming_and_semantic_tree_20261125.json
+    tests:
+      - tests/test_optimize.py::test_split_uv_factored_linear_exact_full_rank_and_physical_reduction
+
+  - id: mean-bias-head-folding-and-compaction
+    name: Static Mean-Bias Head/GQA-Group Folding & Physical Tensor Compaction
+    status: CERTIFIED_OPT_IN
+    symbols:
+      - coherence_llm.optimize.fold_heads_mean_bias
+      - coherence_llm.optimize.fold_kv_groups_mean_bias
+      - coherence_llm.optimize.compact_folded_kv_groups
+    formal_backing:
+      status: PROVEN_ALGEBRAIC_LAWS
+      notes: >
+        Lean 4 proves the exact Pythagorean MSE decomposition showing calibrated mean-bias wBar
+        uniquely minimizes residual MSE over all static constants and strictly beats zero-ablation
+        by N*||wBar||^2 whenever wBar != 0.
+      theorems:
+        - decl: Foundation.Rung0.CoherenceLLMPlugAndPlay.meanBias_folding_pythagorean_optimality
+          file: Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean
+          kind: proven
+    empirical_receipts:
+      - results/gate2_lohe_anatomy_qwen3_8b_20261124.json
+      - results/gate7_full_arc_closed_form_bias_fold_qwen3_8b_20261124.json
+    tests:
+      - tests/test_optimize.py::test_fold_heads_mean_bias_reduces_damage_and_preserves_mean_write
+      - tests/test_compact_and_chart_phase.py::test_mean_bias_beats_zero_ablation_and_compaction_matches_exactly
+
+  - id: casimir-asvd-and-rr-kv
+    name: Activation-Weighted Casimir-ASVD & Random-Rotation KV Quantization (RR-KV)
+    status: CERTIFIED_OPT_IN
+    symbols:
+      - coherence_llm.optimize.FactoredLinear
+      - coherence_llm.optimize.apply_casimir_asvd
+      - coherence_llm.optimize.random_orthogonal_matrix
+      - coherence_llm.optimize.rotate_quantize_kv
+    formal_backing:
+      status: PROVEN_ISOMETRY_AND_SVD_LAWS
+      notes: >
+        Lean 4 proves real SVD existence and exact Euclidean distance invariance under orthogonal
+        rotations; empirical PPL/KL tradeoffs audited in Gate 9.
+      theorems:
+        - decl: Foundation.Rung0.PlatonicProcrustes.exists_real_svd
+          file: Foundation/Rung0_Substrate/PlatonicProcrustes.lean
+          kind: proven
+        - decl: Foundation.Rung0.PlatonicProcrustes.dist_invariant_of_linearIsometryEquiv
+          file: Foundation/Rung0_Substrate/PlatonicProcrustes.lean
+          kind: proven
+        - decl: Foundation.Rung0.foldValueCurrent_rotate
+          file: Foundation/Rung0_Substrate/FoldCurrentIntegrity.lean
+          kind: proven
+    empirical_receipts:
+      - results/gate9_trackB_geometry_compression_qwen3_8b_20261124.json
+    tests:
+      - tests/test_optimize.py::test_casimir_asvd_and_rr_kv
+
+  - id: lohe-gguf-imatrix
+    name: Lohe-Kick GGUF Importance Matrix Generator (llama.cpp-fold bridge)
+    status: CERTIFIED_UTILITY
+    symbols:
+      - coherence_llm.optimize.generate_lohe_imatrix
+      - coherence_llm.optimize.write_imatrix
+      - coherence_llm.optimize.read_imatrix
+    formal_backing:
+      status: PROVEN_ALGEBRAIC_BRIDGE
+      notes: >
+        Replaces retired tau eligibility with Lohe relative kick ||w_h||/||x|| grounded in the
+        directed attention-residual Jacobian bridge; binary format matches llama-quantize --imatrix.
+      theorems:
+        - decl: Foundation.Rung0.attentionResidualJacobianWrite_eq_directedMatrixCoupling
+          file: Foundation/Rung0_Substrate/AttentionResidualJacobianBridge.lean
+          kind: proven
+    empirical_receipts:
+      - results/gate2_lohe_anatomy_qwen3_8b_20261124.json
+    tests:
+      - tests/test_compact_and_chart_phase.py::test_lohe_imatrix_binary_roundtrip_and_ordering
+
+  - id: domain-specialized-mlp-pruning
+    name: Opt-In Calibration-Ranked SwiGLU MLP Pruning (Explicit OOD Guardrail)
+    status: OPT_IN_DOMAIN_SPECIALIZATION
+    symbols:
+      - coherence_llm.optimize.specialize_mlp_channels_opt_in
+    formal_backing:
+      status: EMPIRICAL_TRADEOFF_AUDITED
+      notes: >
+        Audited in Gates 16B & 17B: static calibration-ranked MLP/MoE pruning trades OOD Code/ARC
+        for in-domain compactness; strictly guarded by acknowledge_ood_tradeoff=True.
+      theorems:
+        - decl: Foundation.Rung0.CoherenceLLMPlugAndPlay.ridge_tuning_fork_optimality_and_zero_drift
+          file: Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean
+          kind: proven
+    empirical_receipts:
+      - results/gate16b_gemma4_and_qwen30b_opus_closure_20261125.json
+      - results/gate17_part_bc_dense_spectroscopy_20261125.json
+    tests:
+      - tests/test_compact_and_chart_phase.py::test_mlp_specialization_requires_opt_in_and_compacts
+
+  - id: zero-backprop-tuning-fork-healing
+    name: Zero-Backprop Closed-Form Analytical Tuning Fork Healing
+    status: CERTIFIED_DEFAULT
+    symbols:
+      - coherence_llm.heal.capture_pristine_targets
+      - coherence_llm.heal.solve_ridge_projection_update
+      - coherence_llm.heal.heal_closed_form_tuning_fork
+    formal_backing:
+      status: PROVEN_ALGEBRAIC_LAWS
+      notes: >
+        Lean 4 proves exact quadratic completion & unique global optimality of the damped normal
+        equation, strict unregularized residual descent when dW != 0, exact zero-drift (dW = 0)
+        on undamaged models (R = 0), and exact preservation of pruned zero input columns.
+      theorems:
+        - decl: Foundation.Rung0.CoherenceLLMPlugAndPlay.ridge_tuning_fork_optimality_and_zero_drift
+          file: Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean
+          kind: proven
+        - decl: Foundation.Rung0.CoherenceLLMPlugAndPlay.coherenceLLM_plugAndPlay_nonvacuity_witness
+          file: Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean
+          kind: proven
+    empirical_receipts:
+      - results/gate4_resonant_repair_qwen3_8b_20261124.json
+      - results/gate7_full_arc_closed_form_bias_fold_qwen3_8b_20261124.json
+    tests:
+      - tests/test_heal.py::test_tuning_fork_zero_drift_on_pristine_model
+      - tests/test_heal.py::test_tuning_fork_strict_descent_and_mask_preservation_on_live_hf
+
+  - id: zero-drift-chord-kl-microtx-healing
+    name: Zero-Drift Top-K Chord-KL Micro-Step Transactional Healing
+    status: CERTIFIED_DEFAULT
+    symbols:
+      - coherence_llm.heal.capture_top_k_chord
+      - coherence_llm.heal.eval_ce_and_chord_kl
+      - coherence_llm.heal.heal_chord_kl_microtx
+    formal_backing:
+      status: PROVEN_ALGEBRAIC_LAWS
+      notes: >
+        Lean 4 proves Gibbs non-negativity (0 <= chordKL) and exact zero-drift equilibrium
+        (chordKL = 0 iff student matches teacher on every Top-K probability and the lumped tail).
+      theorems:
+        - decl: Foundation.Rung0.CoherenceLLMPlugAndPlay.topK_chordKL_nonneg_and_zero_drift
+          file: Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean
+          kind: proven
+        - decl: Foundation.Rung0.CoherenceLLMPlugAndPlay.coherenceLLM_plugAndPlay_nonvacuity_witness
+          file: Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean
+          kind: proven
+    empirical_receipts:
+      - results/gate3_ipr_clr_ood_qwen3_8b_20261124.json
+      - results/gate4_resonant_repair_qwen3_8b_20261124.json
+    tests:
+      - tests/test_heal.py::test_chord_kl_zero_drift_monotonic_healing_and_rollback

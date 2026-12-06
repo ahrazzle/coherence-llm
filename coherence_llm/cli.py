@@ -3,8 +3,8 @@
 Commands:
   coherence-llm info <model>       Inspect RoPE UV/IR geometry & project KV virtual memory ratios (config-only)
   coherence-llm scan <model>       Run a deterministic Lohe Dynamical Anatomy scan
-  coherence-llm optimize <model>   Apply audited zero-training SplitUV factoring and/or mean-bias head folding
-  coherence-llm verify             Run quick in-process math & parity self-checks (CPU, zero downloads)
+  coherence-llm imatrix <model>    Generate a Lohe-kick llama.cpp binary importance matrix
+  coherence-llm verify             Run quick in-process math, healing & parity self-checks (CPU, zero downloads)
 """
 
 from __future__ import annotations
@@ -82,9 +82,74 @@ def _cmd_scan(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_imatrix(args: argparse.Namespace) -> int:
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from coherence_llm.anatomy import scan
+    from coherence_llm.optimize import generate_lohe_imatrix, write_imatrix
+
+    dtype_map = {"float32": torch.float32, "float16": torch.float16, "bfloat16": torch.bfloat16}
+    dtype = dtype_map[args.dtype]
+    tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=args.trust_remote_code)
+    model = AutoModelForCausalLM.from_pretrained(
+        args.model, dtype=dtype, trust_remote_code=args.trust_remote_code
+    )
+    if args.device != "auto":
+        dev = torch.device(args.device)
+    else:
+        dev = torch.device(
+            "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
+        )
+    model.to(dev).eval()
+
+    if args.text_file:
+        texts = [ln.strip() for ln in Path(args.text_file).read_text().splitlines() if ln.strip()]
+    else:
+        texts = [
+            "In differential geometry, parallel transport along a connection relates tangent fibers across a curved manifold.",
+            "Rotary position embeddings act as block-diagonal U(1) rotations whose relative phase depends only on token distance.",
+            "Reversible virtual memory pairs a small exact local window with a quantized cold shadow and an infrared centroid radar.",
+            "Orthogonal Procrustes alignment maps representations between independently trained models whenever their Gram matrices agree.",
+        ]
+
+    report = scan(
+        model,
+        texts,
+        tokenizer=tokenizer,
+        block_size=args.block_size,
+        max_length=args.max_length,
+        batch_size=args.batch_size,
+        device=dev,
+    )
+    d_ff = getattr(model.config, "intermediate_size", None)
+    imatrix = generate_lohe_imatrix(
+        report,
+        boost_high_kick=args.boost,
+        suppress_low_kick=args.suppress,
+        intermediate_size=d_ff,
+    )
+    out_path = write_imatrix(imatrix, args.output)
+    print(json.dumps({"status": "OK", "output": str(out_path), "num_tensors": len(imatrix)}, indent=2))
+    return 0
+
+
 def _cmd_verify(_args: argparse.Namespace) -> int:
+    import tempfile
     import numpy as np
-    from coherence_llm.memory import apply_rope, invert_rope, pack_kivi_groupwise, quantize_4bit_clean, rope_cos_sin, unpack_kivi_groupwise
+    import torch.nn as nn
+    from coherence_llm.heal import solve_ridge_projection_update
+    from coherence_llm.memory import (
+        FoldKVCache,
+        FoldKVConfig,
+        LivingCache,
+        MLAFoldConfig,
+        MLAFoldLayer,
+        apply_rope,
+        invert_rope,
+        pack_kivi_groupwise,
+        quantize_4bit_clean,
+        rope_cos_sin,
+        unpack_kivi_groupwise,
+    )
     from coherence_llm.portable import CrossModelAligner
 
     # 1. Exact RoPE invertibility
@@ -121,6 +186,51 @@ def _cmd_verify(_args: argparse.Namespace) -> int:
     ev = aligner.evaluate(X_a[100:], X_b[100:])
     assert ev["top1"] == 1.0, f"Procrustes isometric top1 expected 1.0, got {ev['top1']}"
 
+    # 5. Zero-backprop analytical Tuning Fork zero-drift + strict descent on pruned linear
+    torch.manual_seed(0)
+    lin = nn.Linear(16, 8, bias=False)
+    X_cal = torch.randn(64, 16)
+    Y_prist = lin(X_cal).detach()
+    w_before_zd = lin.weight.detach().clone()
+    e_b0, e_a0 = solve_ridge_projection_update(lin, X_cal, Y_prist, ridge_alpha=0.05)
+    assert float((lin.weight - w_before_zd).abs().max().item()) == 0.0
+    assert e_b0 < 1e-5 and e_a0 < 1e-5
+    with torch.no_grad():
+        lin.weight[:, :4].zero_()
+    e_b1, e_a1 = solve_ridge_projection_update(lin, X_cal, Y_prist, ridge_alpha=0.05)
+    assert e_a1 < e_b1 and float(lin.weight[:, :4].abs().max().item()) == 0.0
+
+    # 6. MLA absorbed-latent layer & LivingCache SHA-256 persistence round-trip
+    mla = MLAFoldLayer(
+        layer_idx=0,
+        kv_lora_rank=16,
+        qk_rope_head_dim=8,
+        inv_freq=1.0 / (10000.0 ** (torch.arange(0, 8, 2, dtype=torch.float32) / 8.0)),
+        config=MLAFoldConfig(block_size=4, sink_tokens=2, window_size=4, k_unfold=2, cold_bits=3),
+    )
+    mla.append_latents(torch.randn(1, 14, 16), torch.randn(1, 14, 8), torch.randn(1, 14, 8))
+    assert mla.num_archived_blocks == 2
+    mla_out = mla.absorbed_attention(
+        torch.randn(1, 2, 1, 8),
+        torch.randn(1, 2, 1, 8),
+        torch.randn(2, 8, 16),
+        torch.randn(2, 8, 16),
+        scaling=1.0 / (16.0**0.5),
+    )
+    assert mla_out.shape == (1, 2, 1, 8)
+
+    cache = FoldKVCache(
+        num_layers=1,
+        head_dim=32,
+        config=FoldKVConfig(block_size=4, sink_tokens=2, window_size=4, k_unfold=2, cold_bits=3),
+        inv_freq=inv_freq,
+    )
+    cache.update(torch.randn(1, 2, 14, 32), torch.randn(1, 2, 14, 32), 0)
+    with tempfile.TemporaryDirectory() as td:
+        saved, digest = LivingCache.save(cache, Path(td) / "state.lcache")
+        reloaded = LivingCache.load(saved)
+        assert reloaded.get_seq_length() == cache.get_seq_length()
+
     print(
         json.dumps(
             {
@@ -129,6 +239,9 @@ def _cmd_verify(_args: argparse.Namespace) -> int:
                 "clean_4bit_uv_leak": uv_leak,
                 "kivi3_packed_bytes": qb.theoretical_packed_bytes,
                 "procrustes_isometric_top1": ev["top1"],
+                "tuning_fork_pruned_rel_err": [round(e_b1, 4), round(e_a1, 4)],
+                "mla_archived_blocks": mla.num_archived_blocks,
+                "living_cache_sha256_prefix": digest[:16],
             },
             indent=2,
         )
@@ -165,7 +278,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_scan.add_argument("--trust-remote-code", action="store_true")
     p_scan.set_defaults(func=_cmd_scan)
 
-    p_ver = sub.add_parser("verify", help="Run built-in CPU math & invariant self-checks (no downloads).")
+    p_im = sub.add_parser("imatrix", help="Generate a Lohe-kick llama.cpp binary importance matrix.")
+    p_im.add_argument("model", help="HuggingFace model ID or local path")
+    p_im.add_argument("--output", "-o", required=True, help="Output path for binary imatrix file")
+    p_im.add_argument("--text-file", default=None, help="Optional newline-separated calibration text file")
+    p_im.add_argument("--boost", type=float, default=2.0)
+    p_im.add_argument("--suppress", type=float, default=0.25)
+    p_im.add_argument("--block-size", type=int, default=32)
+    p_im.add_argument("--max-length", type=int, default=128)
+    p_im.add_argument("--batch-size", type=int, default=4)
+    p_im.add_argument("--device", default="auto")
+    p_im.add_argument("--dtype", default="float32", choices=["float32", "float16", "bfloat16"])
+    p_im.add_argument("--trust-remote-code", action="store_true")
+    p_im.set_defaults(func=_cmd_imatrix)
+
+    p_ver = sub.add_parser("verify", help="Run built-in CPU math, healing & invariant self-checks (no downloads).")
     p_ver.set_defaults(func=_cmd_verify)
     return p
 

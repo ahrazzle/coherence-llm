@@ -1,31 +1,35 @@
 # Coherence LLM (`project-89/coherence-llm`)
 
-**Plug-and-play Lohe Dynamical Anatomy, Reversible Virtual-Memory KV (`M7+M8`), Platonic Portable Cross-Model Memory, and Audited Zero-Training Geometric Optimizations for standard HuggingFace LLMs.**
+**Plug-and-play Lohe Dynamical Anatomy, Reversible Virtual-Memory KV (`M7+M8` + DeepSeek MLA + `LivingCache`), Platonic Portable Cross-Model Memory, Audited Zero-Training Geometric Optimizations, and Zero-Backprop / Zero-Drift Healing for standard HuggingFace LLMs.**
 
-> **Core Ethos:** *No hype, all physics, math, and geometry.* Every mechanism in `coherence_llm` is backed by frozen benchmark scripts (`gates/`), raw multi-family JSON artifacts (`results/`), explicit negative/retracted results (`papers/knife_edge/`, `Gates 16B/17B`), verbatim independent Claude Opus adversarial referee audits (`audits/OPUS_PASS*.md`), and machine-checked Lean 4 theorems in [`project-89/Foundation`](https://github.com/project-89/Foundation) (**3,022 registered nodes**, `0 sorry`, standard axioms only).
+> **Core Ethos:** *No hype, all physics, math, and geometry.* Every mechanism in `coherence_llm` is mapped in [`CLAIM_THEOREM_MAP.yaml`](CLAIM_THEOREM_MAP.yaml) to its frozen benchmark scripts (`gates/`), raw multi-family JSON artifacts (`results/`), explicit negative/retracted results (`papers/knife_edge/`, `Gates 16B/17B`), verbatim independent Claude Opus adversarial referee audits (`audits/OPUS_PASS*.md`), automated pytest claim checks (`tests/`), and machine-checked Lean 4 theorems in [`project-89/Foundation`](https://github.com/project-89/Foundation) (**3,036 registered nodes**, `0 sorry`, standard axioms only, including [`CoherenceLLMPlugAndPlayLaws.lean`](../foundation/Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean)).
 
 ---
 
-## Plug-and-Play in 4 Lines
+## Plug-and-Play in 5 Pillars
 
 ```python
-from coherence_llm import anatomy, attach_fold_memory, PortableVault, optimize
+from coherence_llm import anatomy, attach_fold_memory, LivingCache, PortableVault, optimize, heal
 
-# 1. Lohe Dynamical Anatomy scan (||w_h||/||x|| kick, RoPE UV/IR split, spectral PR — zero training)
+# 1. Lohe Dynamical Anatomy scan (||w_h||/||x|| kick, RoPE UV/IR split, spectral PR, chart phase)
 report = anatomy.scan(model, calib_texts, tokenizer=tokenizer)
 
 # 2. Reversible Virtual-Memory KV (M7+M8 streaming + 3-bit KIVI cold + clean IR radar + IVF + 64K re-basing)
 with attach_fold_memory(model, block_size=32, k_unfold=8, cold_bits=3, index_mode="ivf", rebase_positions=True) as cache:
     out = model.generate(**inputs, past_key_values=cache, max_new_tokens=64)
-    print(cache.memory_stats())
+    LivingCache.save(cache, "session.lcache")   # fail-closed SHA-256 zero-prefill session resume
 
 # 3. Gate 18 Platonic Portable Memory (Base->Chat MLA transfer & cross-tokenizer Procrustes charts)
 vault = PortableVault.from_cache(cache, source_model="Qwen/Qwen3-8B")
 vault.save("session_memory.npz")
 
-# 4. Strictly audited zero-training optimizations (zero OOD-regressing static pruning by default)
-optimize.apply_split_uv_factoring(model, cut_ratio=0.30)      # Gate 13B / 16A Part 4
-optimize.fold_heads_mean_bias(model, report, k_total=32)      # Gate 2 / 7
+# 4. Strictly audited zero-training optimizations + physical GQA compaction + llama.cpp imatrix
+pristine = heal.capture_pristine_targets(model, calib_ids)
+optimize.apply_split_uv_factoring(model, cut_ratio=0.30)                          # Gate 13B / 16A Part 4
+optimize.fold_kv_groups_mean_bias(model, report, groups_per_layer=1, compact=True) # Gate 2 / 7 physical shrink
+
+# 5. Zero-backprop analytical Tuning Fork + transactional zero-drift Top-K Chord-KL healing (Gate 4)
+tf_report = heal.heal_closed_form_tuning_fork(model, calib_ids, pristine)
 ```
 
 ---
@@ -34,12 +38,13 @@ optimize.fold_heads_mean_bias(model, report, k_total=32)      # Gate 2 / 7
 
 | Pillar | Mechanism | Certified Result (5 Model Families up to 30.5B) | Formal Lean 4 Backing (`Foundation`) |
 |---|---|---|---|
-| **Reversible Virtual Memory (`coherence_llm.memory`)** | `M7+M8` 100%-Compressed Streaming + Clean Post-Quant Pre-RoPE IR / MLA Centroid Radar + 3-bit KIVI Cold (`Gates 15, 16A, 16B, 17A`) | Streaming identity `KL = 8.8e-4`; `20/20` S1N (`4–40%` depths), `17/20 (85%)` decoys, `WT dNLL +0.034` vs `0/50` static eviction; cross-family `>=90%` S1N at `k=4` on Qwen3-8B (`45/50` vs 4-bit Quest `7/50`, `p=7.5e-11`), Gemma 4 26B (`50/50` vs `3/50`, `p=1.4e-14`), Qwen3-30B-A3B (`27/30`), & DeepSeek-V2-Lite MLA (`23/30 -> 28/30`, `p=4.8e-7`) | `FlatFoldRuntime`, `FoldRuntimeNPDComposition`, `NestedFoldComplexity`, `RingBufferRoPEKVShareLaws` (M20), `FoldCoreGaugeCapitalBridge` (M23) |
-| **Sub-Linear RG Indexing (`SphericalIVFIndex`)** | Semantic IVF over Pre-RoPE IR Centroids (`Gate 16A Part 3`) | `20/20` S1N at 32K scanning **`4.74×` fewer** nodes vs contiguous time-averaged tree `10/20` (`McNemar p = 0.0020`) | `FoldCoreGaugeCapitalBridge` (M23: Coherence Capital radar law) |
-| **64K Position Re-Basing (`rebase_positions=True`)** | Window-Anchored Content-Frame Position Re-Basing (`Gate 17D`, 65,540 tok) | `12/12 (100%)` attending to **`0.39%`** of history with all rotary positions `< 2K` vs `0/12` window-only (`p = 4.9e-4`; non-inferiority vs native `12/12`) | `FoldCoreVirtualMemoryLaws` (M22: `window_anchored_rebasing_bounded_rope_invariance`) |
-| **Platonic Portable Memory (`coherence_llm.portable`)** | Zero-Prefill MLA Transfer & Cross-Tokenizer Procrustes Alignment (`Gate 18`) | DeepSeek-V2-Lite Base→Chat MLA transfer `20/20` (incl. 3-bit KIVI, `raw R² = 0.874`); cross-tokenizer `Qwen3-8B ↔ Llama-3-8B` **`198/200 (99.0%)` Top-1 (`100%` Top-4)** at `D=128` on hidden states & native `M8` IR centroids | `PlatonicProcrustes`, `PlatonicSubspaceGeometry`, `FiberBundleBaseRouting`, `ZeroNNFrontierTheorems` |
-| **Lohe Dynamical Anatomy (`coherence_llm.anatomy`)** | Relative Residual Kick `||w_h||/||x||` ($\approx \Delta\theta_h$) + Static Mean-Bias Head Folding (`Gates 2, 7`) | Top-10% head impact **`AUC = 0.75–0.90`** across WikiText / ARC / GSM8K (replacing demoted `tau = 0.96/sqrt(d)` which scored `0.44–0.64`); static mean-bias fold cuts ablation damage **`2.3–18.5×`** vs zero-ablation at `k=64` | `NormalizedResidualRetraction`, `GeneralizedDirectedLoheField`, `LoheContinuousDepthLimit`, `AttentionResidualJacobianBridge` |
-| **Zero-Training Factoring (`coherence_llm.optimize`)** | Physical `SplitUVFactoredLinear` (`Gates 13B, 16A Part 4`) + Casimir ASVD (`M4`) + RR-KV (`M5`) | `15–30%` physical QK cut (`1.26×` Q/K microbench, zero calibration/training) beating uniform equal-param SVD by `+15pp` BoolQ & `+10pp` GSM8K | `IsotropySNRTradeoffLaws` (M21), `OutOfSampleSpectralTransferLaws` (M18) |
+| **Reversible Virtual Memory (`coherence_llm.memory`)** | `M7+M8` 100%-Compressed Streaming + Clean Post-Quant Pre-RoPE IR / MLA (`MLAFoldLayer`) Centroid Radar + 3-bit KIVI Cold + `LivingCache` (`Gates 15, 16A, 16B, 17A`) | Streaming identity `KL = 8.8e-4`; `20/20` S1N (`4–40%` depths), `17/20 (85%)` decoys, `WT dNLL +0.034` vs `0/50` static eviction; cross-family `>=90%` S1N at `k=4` on Qwen3-8B (`45/50` vs 4-bit Quest `7/50`, `p=7.5e-11`), Gemma 4 26B (`50/50` vs `3/50`, `p=1.4e-14`), Qwen3-30B-A3B (`27/30`), & DeepSeek-V2-Lite MLA (`23/30 -> 28/30`, `p=4.8e-7`) | `CoherenceLLMPlugAndPlayLaws` (RoPE invertibility, clean-mask zero-UV-leak, Dirichlet Nyquist attenuation), `FoldCoreVirtualMemoryLaws` (M22), `RingBufferRoPEKVShareLaws` (M20), `FoldCoreGaugeCapitalBridge` (M23) |
+| **Sub-Linear RG Indexing (`SphericalIVFIndex`)** | Semantic IVF over Pre-RoPE IR Centroids (`Gate 16A Part 3`) | `20/20` S1N at 32K scanning **`4.74×` fewer** nodes vs contiguous time-averaged tree `10/20` (`McNemar p = 0.0020`) | `FoldCoreVirtualMemoryLaws` (M22), `FiberBundleBaseRouting` |
+| **64K Position Re-Basing (`rebase_positions=True`)** | Window-Anchored Content-Frame Position Re-Basing (`Gate 17D`, 65,540 tok) | `12/12 (100%)` attending to **`0.39%`** of history with all rotary positions `< 2K` vs `0/12` window-only (`p = 4.9e-4`; non-inferiority vs native `12/12`) | `FoldCoreVirtualMemoryLaws` (M22: `window_anchored_rebasing_bounded_rope_invariance`), `CoherenceLLMPlugAndPlayLaws` |
+| **Platonic Portable Memory (`coherence_llm.portable`)** | Zero-Prefill MLA Transfer & Cross-Tokenizer Procrustes Alignment (`Gate 18`) | DeepSeek-V2-Lite Base→Chat MLA transfer `20/20` (incl. 3-bit KIVI, `raw R² = 0.874`); cross-tokenizer `Qwen3-8B ↔ Llama-3-8B` **`198/200 (99.0%)` Top-1 (`100%` Top-4)** at `D=128` on hidden states & native `M8` IR centroids | `PlatonicProcrustes`, `ZeroNNFrontierTheorems`, `OutOfSampleSpectralTransferLaws` (M18), `IsotropySNRTradeoffLaws` (M21) |
+| **Lohe Dynamical Anatomy (`coherence_llm.anatomy`)** | Relative Residual Kick `||w_h||/||x||` ($\approx \Delta\theta_h$), `chart_phase` (`ORDERED`/`CRITICAL`/`DISORDERED`), & Mean-Bias Folding (`Gates 2, 7`) | Top-10% head impact **`AUC = 0.75–0.90`** across WikiText / ARC / GSM8K (replacing demoted `tau = 0.96/sqrt(d)` which scored `0.44–0.64`); static mean-bias fold cuts ablation damage **`2.3–18.5×`** vs zero-ablation at `k=64` | `CoherenceLLMPlugAndPlayLaws` (`meanBias_folding_pythagorean_optimality`), `AttentionResidualJacobianBridge`, `GeneralizedDirectedLoheField`, `PlatonicOscillatorBridge`, `Critical.lean` (`K_BKT` `.assumed`) |
+| **Zero-Training Factoring & Compaction (`coherence_llm.optimize`)** | Physical `SplitUVFactoredLinear` (`Gates 13B, 16A Part 4`), Physical GQA Compaction (`compact_folded_kv_groups`), Lohe GGUF `imatrix`, Casimir ASVD (`M4`), & RR-KV (`M5`) | `15–30%` physical QK cut (`1.26×` Q/K microbench, zero calibration/training) beating uniform equal-param SVD by `+15pp` BoolQ & `+10pp` GSM8K; exact `<1e-4` logits parity after physical GQA compaction | `CoherenceLLMPlugAndPlayLaws` (`splitUV_ir_exactness_and_param_criterion`, `meanBias_folding_pythagorean_optimality`), `PlatonicProcrustes`, `FoldCurrentIntegrity` |
+| **Resonant Healing (`coherence_llm.heal`)** | Zero-Backprop Closed-Form Analytical Tuning Fork + Zero-Drift Top-K Chord-KL Micro-TX (`Gates 3, 4`) | Cuts layer reconstruction error sharply (`o_proj 38.7% -> 11.9%`, `down_proj 24.8% -> 2.95%`), cuts step-0 grad norm `10×`, exact zero-drift (`dW = 0`) on pristine models, & automatic validation-gated rollback | `CoherenceLLMPlugAndPlayLaws` (`ridge_tuning_fork_optimality_and_zero_drift`, `topK_chordKL_nonneg_and_zero_drift`) |
 | **Video DiT Modality (`modalities/video_dit/`)** | Exact Dead-Write Block Pruning (`MiniMax-H3`) | Block-49 exact dead-write pruning (`72/72` byte-identical, `25%` local FFN & Q/O rows removed) | Custody-Verified |
 
 ---
@@ -85,12 +90,14 @@ cargo test --manifest-path clr_runtime_rs/Cargo.toml --no-default-features --fea
 coherence-llm/
 ├── coherence_llm/             # Clean, audited plug-and-play Python library & CLI
 │   ├── model_adapter.py       # Architecture-agnostic HF introspection & honest KV projections
-│   ├── anatomy/               # Lohe Dynamical Anatomy (||w_h||/||x|| kick, dtheta, PR, UV/IR)
-│   ├── memory/                # FoldKVCache (HF Cache), 3-bit KIVI, clean IR radar, IVF, 64K re-basing
+│   ├── anatomy/               # Lohe Dynamical Anatomy (||w_h||/||x|| kick, PR, UV/IR, chart_phase)
+│   ├── memory/                # FoldKVCache, 3-bit KIVI, clean IR radar, IVF, 64K re-basing, MLAFoldLayer, LivingCache
 │   ├── portable/              # OutOfSampleCRTChart, CrossModelAligner, SHA-256 PortableVault
-│   ├── optimize/              # SplitUVFactoredLinear, mean-bias head fold, Casimir ASVD, RR-KV
-│   └── cli.py                 # Unified CLI (`coherence-llm info | scan | verify`)
-├── tests/                     # End-to-end CPU unit, HF parity, and repo integrity tests
+│   ├── optimize/              # SplitUVFactoredLinear, mean-bias fold, physical GQA compact, Lohe imatrix, Casimir ASVD, RR-KV
+│   ├── heal/                  # Zero-Backprop Analytical Tuning Fork & Zero-Drift Top-K Chord-KL Micro-TX
+│   └── cli.py                 # Unified CLI (`coherence-llm info | scan | imatrix | verify`)
+├── CLAIM_THEOREM_MAP.yaml     # Machine-verified claim <-> Lean 4 theorem <-> Gate JSON <-> pytest map
+├── tests/                     # End-to-end CPU unit, HF parity, claim, Lean-link, and integrity tests
 ├── examples/                  # Self-contained quickstart scripts
 ├── gates/                     # Frozen benchmark scripts (Gates 1–18)
 ├── results/                   # Raw multi-family JSON artifacts (Gates 1–18)
@@ -111,7 +118,7 @@ coherence-llm/
 | Repository | Scope |
 |---|---|
 | **`project-89/coherence-lattice`** | Thin workspace entry-point meta-repo (`.gitmodules`, `PROGRAM_MAP.md`, `CONVERGENCE_LEDGER.md`, portal `site/`) |
-| **`project-89/Foundation`** | Lean 4 formal proofs (**3,022** nodes, `0 sorry`) + `Living Mind` physics & lattice-physics experiments |
+| **`project-89/Foundation`** | Lean 4 formal proofs (**3,036** nodes, `0 sorry`) + `Living Mind` physics & lattice-physics experiments |
 | **`project-89/coherence-llm`** | **This repository** — Plug-and-play Lohe Anatomy, Reversible Virtual-Memory KV (`M7+M8`), Platonic Portable Memory, & Zero-Training Optimizations for standard LLMs |
 | **`project-89/llama.cpp-fold`** | Companion C++/Metal/CUDA `llama.cpp` GGUF runtime fork (`--fold-kv` / `--fold-unfold`) |
 | **`project-89/platonic-manifolds`** | Zero-NN analytical representation geometry (`zero_nn`), Platonic Rotation & 3D molecular resonance |
