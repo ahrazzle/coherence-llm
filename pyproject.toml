@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "coherence-llm"
-version = "0.2.0"
+version = "0.3.0"
 description = "Plug-and-play Lohe dynamical anatomy, reversible virtual-memory KV cache, Platonic portable memory, and audited zero-training geometric optimizations for standard LLMs."
 readme = "README.md"
 requires-python = ">=3.10"

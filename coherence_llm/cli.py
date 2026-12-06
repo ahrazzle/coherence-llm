@@ -143,6 +143,8 @@ def _cmd_verify(_args: argparse.Namespace) -> int:
         LivingCache,
         MLAFoldConfig,
         MLAFoldLayer,
+        MonoidFoldConfig,
+        MonoidFoldLayer,
         apply_rope,
         invert_rope,
         pack_kivi_groupwise,
@@ -231,6 +233,18 @@ def _cmd_verify(_args: argparse.Namespace) -> int:
         reloaded = LivingCache.load(saved)
         assert reloaded.get_seq_length() == cache.get_seq_length()
 
+    # 7. Real-time binary-counter MonoidFoldLayer O(log T) popcount bound & exact mass conservation
+    mf = MonoidFoldLayer(
+        layer_idx=0,
+        head_dim=32,
+        config=MonoidFoldConfig(sink_tokens=4, exact_window=16, rung="c3l-gated", retain_evicted=True),
+        inv_freq=inv_freq,
+    )
+    mf.append_tokens(torch.randn(1, 2, 120, 32), torch.randn(1, 2, 120, 32))
+    assert mf.evicted_tokens == 100
+    assert mf.n_live_bins == (100).bit_count()
+    assert mf.conserved_mass == 120
+
     print(
         json.dumps(
             {
@@ -242,6 +256,7 @@ def _cmd_verify(_args: argparse.Namespace) -> int:
                 "tuning_fork_pruned_rel_err": [round(e_b1, 4), round(e_a1, 4)],
                 "mla_archived_blocks": mla.num_archived_blocks,
                 "living_cache_sha256_prefix": digest[:16],
+                "monoid_120tok_live_entries": mf.n_live_entries,
             },
             indent=2,
         )

@@ -14,7 +14,7 @@
 
 schema_version: 1
 package: coherence-llm
-package_version: "0.2.0"
+package_version: "0.3.0"
 foundation_repo: "../foundation"
 foundation_registry: "../foundation/generated/registry.yaml"
 
@@ -176,6 +176,47 @@ mechanisms:
       - results/gate17_part_bc_dense_spectroscopy_20261125.json
     tests:
       - tests/test_memory_fold_kv.py::test_streaming_ivf_and_rebased_generate_end_to_end
+
+  - id: monoid-binary-counter-flat-fold
+    name: Real-Time Geometric Monoid / Binary-Counter Folding for Flat (W + O(log T)) Inference
+    status: CERTIFIED_DEFAULT
+    symbols:
+      - coherence_llm.memory.MonoidFoldConfig
+      - coherence_llm.memory.MonoidBin
+      - coherence_llm.memory.MonoidFoldLayer
+      - coherence_llm.memory.MonoidFoldCache
+      - coherence_llm.memory.attach_monoid_fold
+    formal_backing:
+      status: PROVEN_ALGEBRAIC_AND_COMPLEXITY_LAWS
+      notes: >
+        Lean 4 proves exact uniform-block fold-vs-unfold conservation under +log(B) mass bias,
+        the binary-counter O(log T) halving / frontier bound, FoldCore-to-FlatFoldRuntime cold-block
+        correspondence, and the knife-edge two-fact collision identity explaining when optional
+        exact monoid-inverse unfold is required for buried-needle recall.
+      theorems:
+        - decl: Foundation.Rung0.FoldCoreVirtualMemory.monoid_fold_unfold_conservation_and_block_deriv
+          file: Foundation/Rung0_Substrate/FoldCoreVirtualMemoryLaws.lean
+          kind: proven
+        - decl: Foundation.Rung0.FoldCoreGaugeCapitalBridge.foldCore_flatFoldRuntime_correspondence_and_collision_obstruction
+          file: Foundation/Rung0_Substrate/FoldCoreGaugeCapitalBridge.lean
+          kind: proven
+        - decl: Foundation.Rung0.FoldCoreGaugeCapitalBridge.knifeEdge_twoFact_collision_error_and_nested_frontier_law
+          file: Foundation/Rung0_Substrate/FoldCoreGaugeCapitalBridge.lean
+          kind: proven
+        - decl: Foundation.Rung0.NPDHalvingAndAffineFiltration.npd_le_log_of_halving
+          file: Foundation/Rung0_Substrate/NPDHalvingAndAffineFiltration.lean
+          kind: proven
+        - decl: Foundation.Rung0.CoherenceLLMPlugAndPlay.rope_invertibility_clean_mask_and_nyquist_attenuation
+          file: Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean
+          kind: proven
+    empirical_receipts:
+      - results/gate1_causal_fiber_fold_qwen3_8b_20261124.json
+      - results/gate5_hybrid_memory_stack_qwen3_8b_20261124.json
+    tests:
+      - tests/test_monoid_fold.py::test_monoid_binary_counter_popcount_and_uniform_conservation
+      - tests/test_monoid_fold.py::test_monoid_fold_exact_hf_parity_and_flat_scaling_generate
+      - tests/test_monoid_fold.py::test_monoid_c3l_gated_laplace_and_value_correction
+      - tests/test_monoid_fold.py::test_monoid_strict_unfold_refold_bit_exact_hash_and_auto_unfold_needle
 
   - id: spherical-ivf-radar
     name: Spherical Centroid IVF Hierarchical Radar (Sub-Linear Multi-Million Token Routing)

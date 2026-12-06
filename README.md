@@ -1,6 +1,6 @@
 # Coherence LLM (`project-89/coherence-llm`)
 
-**Plug-and-play Lohe Dynamical Anatomy, Reversible Virtual-Memory KV (`M7+M8` + DeepSeek MLA + `LivingCache`), Platonic Portable Cross-Model Memory, Audited Zero-Training Geometric Optimizations, and Zero-Backprop / Zero-Drift Healing for standard HuggingFace LLMs.**
+**Plug-and-play Lohe Dynamical Anatomy, Real-Time Binary-Counter Monoid Folding (`W + O(log T)` flat inference), Reversible Virtual-Memory KV (`M7+M8` + DeepSeek MLA + `LivingCache`), Platonic Portable Cross-Model Memory, Audited Zero-Training Geometric Optimizations, and Zero-Backprop / Zero-Drift Healing for standard HuggingFace LLMs.**
 
 > **Core Ethos:** *No hype, all physics, math, and geometry.* Every mechanism in `coherence_llm` is mapped in [`CLAIM_THEOREM_MAP.yaml`](CLAIM_THEOREM_MAP.yaml) to its frozen benchmark scripts (`gates/`), raw multi-family JSON artifacts (`results/`), explicit negative/retracted results (`papers/knife_edge/`, `Gates 16B/17B`), verbatim independent Claude Opus adversarial referee audits (`audits/OPUS_PASS*.md`), automated pytest claim checks (`tests/`), and machine-checked Lean 4 theorems in [`project-89/Foundation`](https://github.com/project-89/Foundation) (**3,036 registered nodes**, `0 sorry`, standard axioms only, including [`CoherenceLLMPlugAndPlayLaws.lean`](../foundation/Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean)).
 
@@ -9,12 +9,17 @@
 ## Plug-and-Play in 5 Pillars
 
 ```python
-from coherence_llm import anatomy, attach_fold_memory, LivingCache, PortableVault, optimize, heal
+from coherence_llm import anatomy, attach_monoid_fold, attach_fold_memory, LivingCache, PortableVault, optimize, heal
 
 # 1. Lohe Dynamical Anatomy scan (||w_h||/||x|| kick, RoPE UV/IR split, spectral PR, chart phase)
 report = anatomy.scan(model, calib_texts, tokenizer=tokenizer)
 
-# 2. Reversible Virtual-Memory KV (M7+M8 streaming + 3-bit KIVI cold + clean IR radar + IVF + 64K re-basing)
+# 2a. Flat W + O(log T) Real-Time Monoid Summarization (binary-counter LSM bins + log(mass) + C3-L + optional unfold)
+with attach_monoid_fold(model, exact_window=256, rung="c3l-gated", retain_evicted=True, auto_unfold_k=2) as mcache:
+    out = model.generate(**inputs, past_key_values=mcache, max_new_tokens=64)
+    print(mcache.memory_stats())
+
+# 2b. Reversible Virtual-Memory KV (M7+M8 streaming + 3-bit KIVI cold + clean IR radar + IVF + 64K re-basing)
 with attach_fold_memory(model, block_size=32, k_unfold=8, cold_bits=3, index_mode="ivf", rebase_positions=True) as cache:
     out = model.generate(**inputs, past_key_values=cache, max_new_tokens=64)
     LivingCache.save(cache, "session.lcache")   # fail-closed SHA-256 zero-prefill session resume
@@ -38,6 +43,7 @@ tf_report = heal.heal_closed_form_tuning_fork(model, calib_ids, pristine)
 
 | Pillar | Mechanism | Certified Result (5 Model Families up to 30.5B) | Formal Lean 4 Backing (`Foundation`) |
 |---|---|---|---|
+| **Flat-Inference Real-Time Folding (`MonoidFoldCache`)** | Binary-Counter (LSM) Monoid Bins (`W + S + popcount(M) <= W + S + floor(log2 M) + 1`), Exact `+ log(mass)` Readout, Mass-Gated C3-L 2nd-Moment Curvature, & Hybrid Monoid-Inverse Unfold | Exact `<1e-4` HF parity pre-eviction, exact `<1e-5` uniform-block `+log(B)` conservation, bit-exact SHA-256 strict unfold/refold round-trip, & hybrid auto-unfold buried-needle recovery | `FoldCoreVirtualMemoryLaws` (`monoid_fold_unfold_conservation_and_block_deriv`), `FoldCoreGaugeCapitalBridge` (`foldCore_flatFoldRuntime_correspondence_and_collision_obstruction`, `knifeEdge_twoFact_collision_error_and_nested_frontier_law`), `NPDHalvingAndAffineFiltration` (`npd_le_log_of_halving`) |
 | **Reversible Virtual Memory (`coherence_llm.memory`)** | `M7+M8` 100%-Compressed Streaming + Clean Post-Quant Pre-RoPE IR / MLA (`MLAFoldLayer`) Centroid Radar + 3-bit KIVI Cold + `LivingCache` (`Gates 15, 16A, 16B, 17A`) | Streaming identity `KL = 8.8e-4`; `20/20` S1N (`4–40%` depths), `17/20 (85%)` decoys, `WT dNLL +0.034` vs `0/50` static eviction; cross-family `>=90%` S1N at `k=4` on Qwen3-8B (`45/50` vs 4-bit Quest `7/50`, `p=7.5e-11`), Gemma 4 26B (`50/50` vs `3/50`, `p=1.4e-14`), Qwen3-30B-A3B (`27/30`), & DeepSeek-V2-Lite MLA (`23/30 -> 28/30`, `p=4.8e-7`) | `CoherenceLLMPlugAndPlayLaws` (RoPE invertibility, clean-mask zero-UV-leak, Dirichlet Nyquist attenuation), `FoldCoreVirtualMemoryLaws` (M22), `RingBufferRoPEKVShareLaws` (M20), `FoldCoreGaugeCapitalBridge` (M23) |
 | **Sub-Linear RG Indexing (`SphericalIVFIndex`)** | Semantic IVF over Pre-RoPE IR Centroids (`Gate 16A Part 3`) | `20/20` S1N at 32K scanning **`4.74×` fewer** nodes vs contiguous time-averaged tree `10/20` (`McNemar p = 0.0020`) | `FoldCoreVirtualMemoryLaws` (M22), `FiberBundleBaseRouting` |
 | **64K Position Re-Basing (`rebase_positions=True`)** | Window-Anchored Content-Frame Position Re-Basing (`Gate 17D`, 65,540 tok) | `12/12 (100%)` attending to **`0.39%`** of history with all rotary positions `< 2K` vs `0/12` window-only (`p = 4.9e-4`; non-inferiority vs native `12/12`) | `FoldCoreVirtualMemoryLaws` (M22: `window_anchored_rebasing_bounded_rope_invariance`), `CoherenceLLMPlugAndPlayLaws` |
@@ -91,7 +97,7 @@ coherence-llm/
 ├── coherence_llm/             # Clean, audited plug-and-play Python library & CLI
 │   ├── model_adapter.py       # Architecture-agnostic HF introspection & honest KV projections
 │   ├── anatomy/               # Lohe Dynamical Anatomy (||w_h||/||x|| kick, PR, UV/IR, chart_phase)
-│   ├── memory/                # FoldKVCache, 3-bit KIVI, clean IR radar, IVF, 64K re-basing, MLAFoldLayer, LivingCache
+│   ├── memory/                # MonoidFoldCache (flat W+O(log T)), FoldKVCache (M7+M8), 3-bit KIVI, IVF, 64K re-basing, MLAFoldLayer, LivingCache
 │   ├── portable/              # OutOfSampleCRTChart, CrossModelAligner, SHA-256 PortableVault
 │   ├── optimize/              # SplitUVFactoredLinear, mean-bias fold, physical GQA compact, Lohe imatrix, Casimir ASVD, RR-KV
 │   ├── heal/                  # Zero-Backprop Analytical Tuning Fork & Zero-Drift Top-K Chord-KL Micro-TX
