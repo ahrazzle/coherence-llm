@@ -198,23 +198,36 @@ def _step_chunk_attention(
     d_h: int,
     scaling: float,
 ) -> torch.Tensor:
-    """Execute one causal chunk/decode step against FoldKVLayer (standard or Gate 17D re-based)."""
+    """Execute one causal chunk/decode step against FoldKVLayer (standard or Gate 17D re-based).
+
+    Computes exact causal attention over ``[prior_sinks | prior_window | new_chunk]`` plus
+    selected strictly-preceding cold blocks BEFORE evicting overflow from the window so that
+    every token in ``new_chunk`` retains an uninterrupted ``W``-token exact local window.
+    """
     B_batch, _, L_c, _ = q_lab_c.shape
     dev, dt = q_lab_c.device, q_lab_c.dtype
-
-    # Append new chunk tokens into the cache (evicting full blocks past window W if needed)
-    layer_cache.append_tokens(k_lab_c, v_c, k_pre=k_pre_c, positions=pos_c)
 
     n_b = layer_cache.num_archived_blocks
     if not layer_cache.config.rebase_positions or layer_cache.inv_freq is None:
         # --- Standard M7+M8 reversible virtual memory ---
-        k_sw, v_sw = layer_cache.get_hot_sw_kv()
+        parts_k: list[torch.Tensor] = []
+        parts_v: list[torch.Tensor] = []
+        if layer_cache.k_sink is not None and layer_cache.v_sink is not None:
+            parts_k.append(layer_cache.k_sink)
+            parts_v.append(layer_cache.v_sink)
+        if layer_cache.k_window is not None and layer_cache.v_window is not None:
+            parts_k.append(layer_cache.k_window)
+            parts_v.append(layer_cache.v_window)
+        parts_k.append(k_lab_c)
+        parts_v.append(v_c)
+
+        k_sw = torch.cat(parts_k, dim=2)
+        v_sw = torch.cat(parts_v, dim=2)
         L_sw = int(k_sw.shape[2])
         k_sw_e = k_sw.repeat_interleave(n_groups, dim=1)
         v_sw_e = v_sw.repeat_interleave(n_groups, dim=1)
 
         sc_sw = torch.matmul(q_lab_c.float(), k_sw_e.float().transpose(-2, -1)) * scaling
-        # Strictly causal mask on the L_c newly appended tokens at the tail of k_sw
         if L_c > 1:
             tail_start = L_sw - L_c
             causal_triu = torch.triu(
@@ -224,38 +237,41 @@ def _step_chunk_attention(
 
         if n_b == 0 or layer_cache.config.k_unfold == 0:
             probs = F.softmax(sc_sw, dim=-1)
-            return torch.matmul(probs, v_sw_e.float()).to(dtype=dt)
+            out = torch.matmul(probs, v_sw_e.float()).to(dtype=dt)
+        else:
+            top_blk = layer_cache.select_blocks(q_lab_c, q_pre=q_pre_c, scaling=scaling)
+            k_unf, v_unf = layer_cache.unfold_blocks(top_blk, device=dev, dtype=torch.float32, content_frame=False)
+            U_len = int(k_unf.shape[3])
+            q_g = q_lab_c.float().reshape(B_batch, n_kv, n_groups, L_c, d_h)
+            sc_unf = (torch.einsum("bhgld,bhlud->bhglu", q_g, k_unf) * scaling).reshape(B_batch, n_q, L_c, U_len)
 
-        top_blk = layer_cache.select_blocks(q_lab_c, q_pre=q_pre_c, scaling=scaling)
-        k_unf, v_unf = layer_cache.unfold_blocks(top_blk, device=dev, dtype=torch.float32, content_frame=False)
-        U_len = int(k_unf.shape[3])
-        q_g = q_lab_c.float().reshape(B_batch, n_kv, n_groups, L_c, d_h)
-        sc_unf = (torch.einsum("bhgld,bhlud->bhglu", q_g, k_unf) * scaling).reshape(B_batch, n_q, L_c, U_len)
+            probs = F.softmax(torch.cat([sc_sw, sc_unf], dim=-1), dim=-1)
+            out_sw = torch.matmul(probs[:, :, :, :L_sw], v_sw_e.float())
+            out_unf = torch.einsum(
+                "bhglu,bhlud->bhgld",
+                probs[:, :, :, L_sw:].reshape(B_batch, n_kv, n_groups, L_c, U_len),
+                v_unf,
+            ).reshape(B_batch, n_q, L_c, d_h)
+            out = (out_sw + out_unf).to(dtype=dt)
 
-        probs = F.softmax(torch.cat([sc_sw, sc_unf], dim=-1), dim=-1)
-        out_sw = torch.matmul(probs[:, :, :, :L_sw], v_sw_e.float())
-        out_unf = torch.einsum(
-            "bhglu,bhlud->bhgld",
-            probs[:, :, :, L_sw:].reshape(B_batch, n_kv, n_groups, L_c, U_len),
-            v_unf,
-        ).reshape(B_batch, n_q, L_c, d_h)
-        return (out_sw + out_unf).to(dtype=dt)
+        layer_cache.append_tokens(k_lab_c, v_c, k_pre=k_pre_c, positions=pos_c)
+        return out
 
     # --- Gate 17D / Lean Module 22: Window-Anchored Content-Frame Position Re-Basing ---
-    # Every active rotary position stays strictly inside [0 .. S + U_len + L_win),
+    # Every active rotary position stays strictly inside [0 .. S + U_len + W_prev + L_c),
     # completely independent of total sequence length T!
     inv_f = layer_cache.inv_freq.to(device=dev)
-    k_wp, v_sw, S_len, W_len = layer_cache.get_hot_sw_pre_kv()
-    L_win_prev = max(0, W_len - L_c)
+    rot_d = int(inv_f.numel() * 2)
+    S_len = 0 if layer_cache.k_sink_pre is None else int(layer_cache.k_sink_pre.shape[2])
+    W_prev = 0 if layer_cache.k_window_pre is None else int(layer_cache.k_window_pre.shape[2])
     k_eff = min(layer_cache.config.k_unfold, n_b)
     U_len = k_eff * layer_cache.config.block_size
 
-    # Re-based sinks at [0..S_len)
-    rot_d = int(inv_f.numel() * 2)
     cs_parts: list[torch.Tensor] = []
     sn_parts: list[torch.Tensor] = []
     k_loc_parts: list[torch.Tensor] = []
-    if S_len > 0 and layer_cache.k_sink_pre is not None:
+    v_loc_parts: list[torch.Tensor] = []
+    if S_len > 0 and layer_cache.k_sink_pre is not None and layer_cache.v_sink is not None:
         pos_s = torch.arange(0, S_len, device=dev, dtype=torch.float32)
         cs_s, sn_s = rope_cos_sin(inv_f, pos_s)
         cs_parts.append(cs_s)
@@ -267,29 +283,37 @@ def _step_chunk_attention(
                 sn_s.view(1, 1, S_len, rot_d),
             )
         )
+        v_loc_parts.append(layer_cache.v_sink)
 
-    # Re-based local window + current queries at [S_len + U_len .. S_len + U_len + W_len)
-    if W_len > 0:
-        pos_w = torch.arange(S_len + U_len, S_len + U_len + W_len, device=dev, dtype=torch.float32)
-        cs_w, sn_w = rope_cos_sin(inv_f, pos_w)
-        cs_parts.append(cs_w)
-        sn_parts.append(sn_w)
-        k_loc_parts.append(
-            apply_rope(k_wp.float(), cs_w.view(1, 1, W_len, rot_d), sn_w.view(1, 1, W_len, rot_d))
-        )
+    # Prior local window + new chunk positioned contiguously at [S_len + U_len .. S_len + U_len + W_prev + L_c)
+    w_pre_parts: list[torch.Tensor] = []
+    if W_prev > 0 and layer_cache.k_window_pre is not None and layer_cache.v_window is not None:
+        w_pre_parts.append(layer_cache.k_window_pre)
+        v_loc_parts.append(layer_cache.v_window)
+    w_pre_parts.append(k_pre_c)
+    v_loc_parts.append(v_c)
 
-    cs_loc = torch.cat(cs_parts, dim=0)
-    sn_loc = torch.cat(sn_parts, dim=0)
+    k_w_all_pre = torch.cat(w_pre_parts, dim=2)
+    W_total = int(k_w_all_pre.shape[2])
+    pos_w = torch.arange(S_len + U_len, S_len + U_len + W_total, device=dev, dtype=torch.float32)
+    cs_w, sn_w = rope_cos_sin(inv_f, pos_w)
+    cs_parts.append(cs_w)
+    sn_parts.append(sn_w)
+    k_loc_parts.append(
+        apply_rope(k_w_all_pre.float(), cs_w.view(1, 1, W_total, rot_d), sn_w.view(1, 1, W_total, rot_d))
+    )
+
     q_re = apply_rope(
         q_pre_c.float(),
-        cs_loc[-L_c:].view(1, 1, L_c, rot_d),
-        sn_loc[-L_c:].view(1, 1, L_c, rot_d),
+        cs_w[-L_c:].view(1, 1, L_c, rot_d),
+        sn_w[-L_c:].view(1, 1, L_c, rot_d),
     )
 
     k_loc = torch.cat(k_loc_parts, dim=2)
+    v_loc = torch.cat(v_loc_parts, dim=2)
     L_loc = int(k_loc.shape[2])
     k_loc_e = k_loc.repeat_interleave(n_groups, dim=1)
-    v_loc_e = v_sw.float().repeat_interleave(n_groups, dim=1)
+    v_loc_e = v_loc.float().repeat_interleave(n_groups, dim=1)
 
     sc_loc = torch.matmul(q_re, k_loc_e.transpose(-2, -1)) * scaling
     if L_c > 1:
@@ -301,30 +325,31 @@ def _step_chunk_attention(
 
     if U_len == 0:
         probs = F.softmax(sc_loc, dim=-1)
-        return torch.matmul(probs, v_loc_e).to(dtype=dt)
+        out = torch.matmul(probs, v_loc_e).to(dtype=dt)
+    else:
+        top_blk = layer_cache.select_blocks(q_re, q_pre=q_pre_c, scaling=scaling)
+        k_unf_pre, v_unf = layer_cache.unfold_blocks(top_blk, device=dev, dtype=torch.float32, content_frame=True)
+        pos_u = torch.arange(S_len, S_len + U_len, device=dev, dtype=torch.float32)
+        cs_u, sn_u = rope_cos_sin(inv_f, pos_u)
+        k_unf_re = apply_rope(
+            k_unf_pre,
+            cs_u.view(1, 1, 1, U_len, rot_d),
+            sn_u.view(1, 1, 1, U_len, rot_d),
+        )
+        q_re_g = q_re.reshape(B_batch, n_kv, n_groups, L_c, d_h)
+        sc_unf = (torch.einsum("bhgld,bhlud->bhglu", q_re_g, k_unf_re) * scaling).reshape(B_batch, n_q, L_c, U_len)
 
-    # Select blocks in position-invariant content frame (immune to >40K RoPE phase overflow)
-    top_blk = layer_cache.select_blocks(q_re, q_pre=q_pre_c, scaling=scaling)
-    k_unf_pre, v_unf = layer_cache.unfold_blocks(top_blk, device=dev, dtype=torch.float32, content_frame=True)
-    # Re-stamp unfolded pre-RoPE keys with strictly in-distribution positions [S_len .. S_len + U_len)
-    pos_u = torch.arange(S_len, S_len + U_len, device=dev, dtype=torch.float32)
-    cs_u, sn_u = rope_cos_sin(inv_f, pos_u)
-    k_unf_re = apply_rope(
-        k_unf_pre,
-        cs_u.view(1, 1, 1, U_len, rot_d),
-        sn_u.view(1, 1, 1, U_len, rot_d),
-    )
-    q_re_g = q_re.reshape(B_batch, n_kv, n_groups, L_c, d_h)
-    sc_unf = (torch.einsum("bhgld,bhlud->bhglu", q_re_g, k_unf_re) * scaling).reshape(B_batch, n_q, L_c, U_len)
+        probs = F.softmax(torch.cat([sc_loc, sc_unf], dim=-1), dim=-1)
+        out_loc = torch.matmul(probs[:, :, :, :L_loc], v_loc_e)
+        out_unf = torch.einsum(
+            "bhglu,bhlud->bhgld",
+            probs[:, :, :, L_loc:].reshape(B_batch, n_kv, n_groups, L_c, U_len),
+            v_unf,
+        ).reshape(B_batch, n_q, L_c, d_h)
+        out = (out_loc + out_unf).to(dtype=dt)
 
-    probs = F.softmax(torch.cat([sc_loc, sc_unf], dim=-1), dim=-1)
-    out_loc = torch.matmul(probs[:, :, :, :L_loc], v_loc_e)
-    out_unf = torch.einsum(
-        "bhglu,bhlud->bhgld",
-        probs[:, :, :, L_loc:].reshape(B_batch, n_kv, n_groups, L_c, U_len),
-        v_unf,
-    ).reshape(B_batch, n_q, L_c, d_h)
-    return (out_loc + out_unf).to(dtype=dt)
+    layer_cache.append_tokens(k_lab_c, v_c, k_pre=k_pre_c, positions=pos_c)
+    return out
 
 
 class FoldMemoryHandle:

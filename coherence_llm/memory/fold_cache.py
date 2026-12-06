@@ -399,8 +399,9 @@ class FoldKVLayer(CacheLayerMixin):
                 rad = torch.cat(self.radar_centroids_lab, dim=2).to(device=dev)
                 blk_score = (torch.einsum("bhgld,bhnd->bhgln", q_lab_g, rad) * scaling).amax(dim=2)
 
-        # Optional Gate 16A Part 3 Semantic IVF pre-filter
-        ivf = self._ensure_ivf(dev)
+        # Optional Gate 16A Part 3 Semantic IVF pre-filter (active during decode / short query probes;
+        # avoids redundant k-means rebuilds on every streaming prefill chunk)
+        ivf = self._ensure_ivf(dev) if L_q <= 8 else None
         if ivf is not None and B_batch == 1:
             ir_m = self.ir_mask.to(device=dev)
             cand_mask, scanned = ivf.probe(q_pre_g[0, :, :, :, ir_m], n_probe=self.config.ivf_nprobe)
@@ -436,8 +437,8 @@ class FoldKVLayer(CacheLayerMixin):
 
         source_list = self.cold_blocks_pre if content_frame else self.cold_blocks
         # Dequantize only the union of unique block IDs referenced across heads/queries
-        uniq_ids = torch.unique(top_blk).tolist()
-        id_to_slot = {bid: slot for slot, bid in enumerate(uniq_ids)}
+        uniq_t = torch.unique(top_blk)
+        uniq_ids = uniq_t.tolist()
         k_pool = []
         v_pool = []
         for bid in uniq_ids:
@@ -447,9 +448,10 @@ class FoldKVLayer(CacheLayerMixin):
         k_stack = torch.stack(k_pool, dim=2)  # [B, n_kv, U_uniq, B_blk, d_h]
         v_stack = torch.stack(v_pool, dim=2)
 
-        remapped = top_blk.clone()
-        for bid, slot in id_to_slot.items():
-            remapped = torch.where(top_blk == bid, torch.full_like(top_blk, slot), remapped)
+        # Single O(1) GPU lookup-table remap instead of O(U_uniq) kernel launches
+        lut = torch.empty(len(source_list), dtype=torch.long, device=device)
+        lut[uniq_t] = torch.arange(len(uniq_ids), dtype=torch.long, device=device)
+        remapped = lut[top_blk]
 
         # Gather per (b, h, l, j)
         b_idx = torch.arange(B_batch, device=device).view(B_batch, 1, 1, 1)
