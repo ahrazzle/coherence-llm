@@ -21,7 +21,8 @@ jobs:
           pip install -e ./modalities/video_dit
       - name: Run coherence-llm tests & built-in self-check
         run: |
-          pytest tests modalities/video_dit/tests
+          pytest tests
+          pytest modalities/video_dit/tests
           coherence-llm verify
 
   rust-kernels:
