@@ -110,3 +110,6 @@ exchange visits. Use the actual blob length for on-disk cost and
 
 See the [prospective protocol](organism_protocol.md) for the disjoint
 benchmark and the distinction between decision agreement and accuracy.
+
+The [Track B results](organism_results.md) compare costs and errors for
+geometry-only, bond-preserving and fully resumable records.
