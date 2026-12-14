@@ -22,43 +22,45 @@ Quick start::
     optimize.fold_heads_mean_bias(model, report, k_total=32)
 """
 
+from importlib import import_module
+
 __version__ = "0.3.0"
 
-from coherence_llm import anatomy, heal, memory, optimize, portable
-from coherence_llm.memory import (
-    FoldKVCache,
-    FoldKVConfig,
-    LivingCache,
-    MLAFoldConfig,
-    MLAFoldLayer,
-    MonoidFoldCache,
-    MonoidFoldConfig,
-    attach_fold_memory,
-    attach_monoid_fold,
-)
-from coherence_llm.model_adapter import ModelGeometrySpec, inspect_config, inspect_model
-from coherence_llm.portable import CrossModelAligner, OutOfSampleCRTChart, PortableVault
+# Keep even NumPy initialization out of cold imports (NumPy itself loads pickle).
+_EXPORTS = {
+    "anatomy": "anatomy",
+    "heal": "heal",
+    "memory": "memory",
+    "optimize": "optimize",
+    "portable": "portable",
+    "FoldKVCache": "memory",
+    "FoldKVConfig": "memory",
+    "LivingCache": "memory",
+    "MLAFoldConfig": "memory",
+    "MLAFoldLayer": "memory",
+    "MonoidFoldCache": "memory",
+    "MonoidFoldConfig": "memory",
+    "attach_fold_memory": "memory",
+    "attach_monoid_fold": "memory",
+    "ModelGeometrySpec": "model_adapter",
+    "inspect_config": "model_adapter",
+    "inspect_model": "model_adapter",
+    "CrossModelAligner": "portable",
+    "OutOfSampleCRTChart": "portable",
+    "PortableVault": "portable",
+    "foldcore_archive": "foldcore_archive",
+}
+__all__ = ["__version__", *_EXPORTS]
 
-__all__ = [
-    "__version__",
-    "anatomy",
-    "heal",
-    "memory",
-    "portable",
-    "optimize",
-    "FoldKVConfig",
-    "FoldKVCache",
-    "attach_fold_memory",
-    "MonoidFoldConfig",
-    "MonoidFoldCache",
-    "attach_monoid_fold",
-    "MLAFoldConfig",
-    "MLAFoldLayer",
-    "LivingCache",
-    "OutOfSampleCRTChart",
-    "CrossModelAligner",
-    "PortableVault",
-    "ModelGeometrySpec",
-    "inspect_config",
-    "inspect_model",
-]
+
+def __getattr__(name: str):
+    if name not in _EXPORTS:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    module = import_module(f".{_EXPORTS[name]}", __name__)
+    value = module if name == _EXPORTS[name] else getattr(module, name)
+    globals()[name] = value
+    return value
+
+
+def __dir__() -> list[str]:
+    return list(dict.fromkeys([*globals(), *__all__]))
