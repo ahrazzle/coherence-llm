@@ -8,6 +8,14 @@ __version__ = "0.2.2"
 
 # Keep even NumPy initialization out of cold imports (NumPy itself loads pickle).
 _EXPORTS = {
+    "AffineGaugePacket": "path_transport",
+    "PathBoundary": "path_transport",
+    "PathSpan": "path_transport",
+    "PathManifest": "path_transport",
+    "fold_packets": "path_transport",
+    "relative_loop": "path_transport",
+    "spherical_turn": "path_transport",
+    "spherical_transport": "path_transport",
     "ArchivePageDescriptor": "contracts",
     "Float64Array": "contracts",
     "FoldCoreArchiveProtocol": "contracts",

@@ -32,6 +32,7 @@ class ArchivePageDescriptor:
     gauge_fold_op: Float64Array     # Associative R_super in SO(d) for this block
     content_frame_pos: int          # Window-anchored content-frame position (Gate 17D 64K re-basing)
     folded_state_sha256: str
+    gauge_fold_offset: Optional[Float64Array] = None  # None denotes an unknown legacy offset
 
 
 @dataclass(frozen=True)
@@ -71,6 +72,7 @@ class FoldCoreArchiveProtocol(Protocol):
         values: Float64Array,
         *,
         gauge_fold_op: Optional[Float64Array] = None,
+        gauge_fold_offset: Optional[Float64Array] = None,
         content_frame_pos: int = 0,
     ) -> ArchivePageDescriptor:
         """Compress an episode block into Cold tier while maintaining wide Cold-Index C_p geometry."""

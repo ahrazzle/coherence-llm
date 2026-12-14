@@ -185,6 +185,13 @@ def encode_portable_vault_bytes(
         array_blobs.append(centroid.tobytes())
         array_blobs.append(raw_mean.tobytes())
         array_blobs.append(gauge_op.tobytes())
+        offset = rec.get("gauge_fold_offset")
+        if offset is not None:
+            z = np.asarray(offset)
+            _require(z.dtype.kind in "fiu" and z.shape == (D,), "invalid gauge_fold_offset")
+            z = np.ascontiguousarray(z, dtype="<f8")
+            _require(bool(np.isfinite(z).all()), "non-finite gauge_fold_offset")
+            array_blobs.append(z.tobytes())
         if has_sketch:
             sk_arr = np.ascontiguousarray(np.asarray(sketch, dtype=np.float64), dtype="<f8")
             _require(
@@ -206,6 +213,10 @@ def encode_portable_vault_bytes(
                 "sketch_dim": int(sketch_dim),
             }
         )
+
+        # No new metadata or payload bytes on legacy pages.
+        if offset is not None:
+            page_headers[-1]["has_gauge_fold_offset"] = True
 
     header_dict: dict[str, Any] = {
         "format_version": VAULT_FORMAT_VERSION,
@@ -318,6 +329,11 @@ def decode_portable_vault_bytes(vault_bytes: bytes) -> dict[str, Any]:
         centroid = _take((D,))
         raw_mean = _take((D,))
         gauge_op = _take((D, D))
+        has_offset = pm.get("has_gauge_fold_offset", False)
+        _require(isinstance(has_offset, bool), "has_gauge_fold_offset must be boolean")
+        offset = _take((D,)) if has_offset else None
+        if offset is not None:
+            _require(bool(np.isfinite(offset).all()), "non-finite gauge_fold_offset")
         sketch = None
         if has_sk:
             _require(sk_r >= 1 and sk_d in (D, D + 1), f"Invalid sketch shape: ({sk_r}, {sk_d})")
@@ -333,6 +349,7 @@ def decode_portable_vault_bytes(vault_bytes: bytes) -> dict[str, Any]:
                 "centroid_cold": centroid,
                 "raw_mean": raw_mean,
                 "gauge_fold_op": gauge_op,
+                "gauge_fold_offset": offset,
                 "nematic_sketch": sketch,
             }
         )

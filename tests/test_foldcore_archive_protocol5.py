@@ -81,13 +81,18 @@ FORBIDDEN_IMPORTS = {
     "scipy",
     "pickle",
     "dill",
+    "heapq",
     "ripser",
 }
 FORBIDDEN_NAMES = {
-    "__debug__", "argmax",
+    "__debug__",
+    "argmax",
     "argmin",
     "argsort",
     "argpartition",
+    "nanargmax",
+    "nanargmin",
+    "lexsort",
     "partition",
     "sorted",
     "sort",
@@ -115,8 +120,9 @@ def _make_haar_o_d(dim: int, rng: np.random.Generator, *, proper: bool = True) -
 
 def test_gate5_ast_purity_and_zero_argmax() -> None:
     """Gate 5(a)-(e): Strict AST scan of every file in `coherence_llm/foldcore_archive/`."""
-    py_files = list(_ARCHIVE_PKG_DIR.glob("*.py"))
-    _check(len(py_files) >= 4, f"Expected at least 4 module files, found {[p.name for p in py_files]}")
+    py_files = list(_ARCHIVE_PKG_DIR.rglob("*.py"))
+    expected = {"__init__.py", "contracts.py", "portable_o_d_codec.py", "foldcore_vault.py", "path_transport.py"}
+    _check(expected <= {p.name for p in py_files}, "Missing Zone-1 source files")
 
     for path in py_files:
         src = path.read_text(encoding="utf-8")
@@ -125,17 +131,21 @@ def test_gate5_ast_purity_and_zero_argmax() -> None:
             _check(bad_path not in src, f"PII path token {bad_path!r} found in {path.name}")
 
         tree = ast.parse(src, filename=str(path))
+        allowed = sys.stdlib_module_names | {"numpy"}
         for node in ast.walk(tree):
             if isinstance(node, ast.Assert):
                 raise AssertionError(f"Bare `assert` forbidden in {path.name}:{node.lineno}")
             if isinstance(node, ast.Import):
                 for alias in node.names:
                     top = alias.name.split(".")[0]
-                    _check(top not in FORBIDDEN_IMPORTS, f"Forbidden import {top!r} in {path.name}:{node.lineno}")
+                    _check(top in allowed and top not in FORBIDDEN_IMPORTS, f"Forbidden import {top!r} in {path.name}:{node.lineno}")
             elif isinstance(node, ast.ImportFrom):
                 if node.module is not None:
                     top = node.module.split(".")[0]
-                    _check(top not in FORBIDDEN_IMPORTS, f"Forbidden import-from {top!r} in {path.name}:{node.lineno}")
+                    _check((node.level == 1 or top in allowed) and top not in FORBIDDEN_IMPORTS,
+                           f"Forbidden import-from {top!r} in {path.name}:{node.lineno}")
+                    for alias in node.names:
+                        _check(alias.name not in FORBIDDEN_NAMES, f"Forbidden alias {alias.name!r} in {path.name}")
             elif isinstance(node, ast.Name):
                 _check(node.id not in FORBIDDEN_NAMES, f"Forbidden name {node.id!r} in {path.name}:{node.lineno}")
             elif isinstance(node, ast.Attribute):

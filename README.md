@@ -2,9 +2,32 @@
 
 **Plug-and-play Lohe Dynamical Anatomy, Real-Time Binary-Counter Monoid Folding (`W + O(log T)` flat inference), Reversible Virtual-Memory KV (`M7+M8` + DeepSeek MLA + `LivingCache`), Platonic Portable Cross-Model Memory, Audited Zero-Training Geometric Optimizations, and Zero-Backprop / Zero-Drift Healing for standard HuggingFace LLMs.**
 
-> **Core Ethos:** *No hype, all physics, math, and geometry.* Every mechanism in `coherence_llm` is mapped in [`CLAIM_THEOREM_MAP.yaml`](CLAIM_THEOREM_MAP.yaml) to its frozen benchmark scripts (`gates/`), raw multi-family JSON artifacts (`results/`), explicit negative/retracted results (`papers/knife_edge/`, `Gates 16B/17B`), verbatim independent Claude Opus adversarial referee audits (`audits/OPUS_PASS*.md`), automated pytest claim checks (`tests/`), and machine-checked Lean 4 theorems in [`project-89/Foundation`](https://github.com/project-89/Foundation) (**3,036 registered nodes**, `0 sorry`, standard axioms only, including [`CoherenceLLMPlugAndPlayLaws.lean`](../foundation/Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean)).
+> **Core Ethos:** *No hype, all physics, math, and geometry.* Every mechanism in `coherence_llm` is mapped in [`CLAIM_THEOREM_MAP.yaml`](CLAIM_THEOREM_MAP.yaml) to its frozen benchmark scripts (`gates/`), raw multi-family JSON artifacts (`results/`), explicit negative/retracted results (`papers/knife_edge/`, `Gates 16B/17B`), verbatim independent Claude Opus adversarial referee audits (`audits/OPUS_PASS*.md`), automated pytest claim checks (`tests/`), and machine-checked Lean 4 theorems in [`project-89/Foundation`](https://github.com/project-89/Foundation) ([live theorem registry](../foundation/generated/registry.yaml), `0 sorry`, standard axioms only, including [`CoherenceLLMPlugAndPlayLaws.lean`](../foundation/Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean)).
 
 ---
+
+## FoldCoreArchive for NumPy
+
+This repository maintains the active Protocol 5 archive. The archived
+`coherence-compression` revision `34386168c2` supplies the v0.2.2 reference.
+For the NumPy-only runtime, install `numpy>=1.24` and then run
+`python3 -m pip install --no-deps .` in a clean environment. The default
+installation still includes the dependencies for the transformer tools.
+
+```python
+import numpy as np
+from coherence_llm.foldcore_archive import FoldCoreArchive, FoldCoreArchiveConfig, spherical_transport
+
+rows = np.eye(4)
+archive = FoldCoreArchive(FoldCoreArchiveConfig(dim=4))
+packet = spherical_transport(rows)
+page = archive.fold_episode_page(rows, rows, gauge_fold_op=packet.R, gauge_fold_offset=packet.z)
+carried = archive.compose_page_packets([page.page_id]).apply(rows[1])
+```
+
+**PRELIMINARY / EXPLORATORY** · [Ordered transport and coverage checks](docs/foldcore_archive.md)
+are opt-in. The [differential receipt](results/foldcore_parity.json) covers default
+behavior. The historical audited benchmarks predate these extensions.
 
 ## Plug-and-Play in 5 Pillars
 
@@ -124,7 +147,7 @@ coherence-llm/
 | Repository | Scope |
 |---|---|
 | **`project-89/coherence-lattice`** | Thin workspace entry-point meta-repo (`.gitmodules`, `PROGRAM_MAP.md`, `CONVERGENCE_LEDGER.md`, portal `site/`) |
-| **`project-89/Foundation`** | Lean 4 formal proofs (**3,036** nodes, `0 sorry`) + `Living Mind` physics & lattice-physics experiments |
+| **`project-89/Foundation`** | Lean 4 formal proofs ([live registry](../foundation/generated/registry.yaml), `0 sorry`) + `Living Mind` physics & lattice-physics experiments |
 | **`project-89/coherence-llm`** | **This repository** — Plug-and-play Lohe Anatomy, Reversible Virtual-Memory KV (`M7+M8`), Platonic Portable Memory, & Zero-Training Optimizations for standard LLMs |
 | **`project-89/llama.cpp-fold`** | Companion C++/Metal/CUDA `llama.cpp` GGUF runtime fork (`--fold-kv` / `--fold-unfold`) |
 | **`project-89/platonic-manifolds`** | Zero-NN analytical representation geometry (`zero_nn`), Platonic Rotation & 3D molecular resonance |

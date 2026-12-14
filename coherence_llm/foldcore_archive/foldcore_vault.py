@@ -50,6 +50,7 @@ from .contracts import (
     PortableVaultHeader,
     _require,
 )
+from .path_transport import AffineGaugePacket, PathManifest, fold_packets
 from .portable_o_d_codec import (
     VAULT_FORMAT_VERSION,
     compute_anchor_gram_sha256,
@@ -130,6 +131,7 @@ def _page_content_sha256(
     values: Float64Array,
     gauge_fold_op: Float64Array,
     content_frame_pos: int,
+    gauge_fold_offset: Optional[Float64Array] = None,
 ) -> str:
     """Canonical SHA-256 fingerprint of exact page tensors + gauge operator + frame offset."""
     h = hashlib.sha256()
@@ -137,6 +139,9 @@ def _page_content_sha256(
     h.update(np.ascontiguousarray(values, dtype="<f8").tobytes())
     h.update(np.ascontiguousarray(gauge_fold_op, dtype="<f8").tobytes())
     h.update(int(content_frame_pos).to_bytes(8, byteorder="little", signed=True))
+    if gauge_fold_offset is not None:
+        h.update(b"foldcore-affine-v1")
+        h.update(np.ascontiguousarray(gauge_fold_offset, dtype="<f8").tobytes())
     return h.hexdigest()
 
 
@@ -458,6 +463,7 @@ class FoldCoreArchiveConfig:
     c0_amp_max: float = 4.0
     allow_zero_rest_ablation: bool = False  # Fail-closed default enforces r_rest > 0; True only for controlled ablation
     seed: int = 0
+    c0_singleton_reference_drive: Optional[float] = None
 
 
 class _ColdPageEntry:
@@ -471,6 +477,7 @@ class _ColdPageEntry:
         "raw_mean",
         "centroid_cold",
         "gauge_fold_op",
+        "gauge_fold_offset",
         "content_frame_pos",
         "folded_state_sha256",
         "nematic_sketch",
@@ -487,6 +494,7 @@ class _ColdPageEntry:
         raw_mean: Float64Array,
         centroid_cold: Float64Array,
         gauge_fold_op: Float64Array,
+        gauge_fold_offset: Optional[Float64Array] = None,
         content_frame_pos: int,
         folded_state_sha256: str,
         nematic_sketch: Optional[Float64Array],
@@ -499,6 +507,7 @@ class _ColdPageEntry:
         self.raw_mean = raw_mean
         self.centroid_cold = centroid_cold
         self.gauge_fold_op = gauge_fold_op
+        self.gauge_fold_offset = gauge_fold_offset
         self.content_frame_pos = int(content_frame_pos)
         self.folded_state_sha256 = str(folded_state_sha256)
         self.nematic_sketch = nematic_sketch
@@ -510,11 +519,16 @@ class _ColdPageEntry:
         c_copy.setflags(write=False)
         g_copy = self.gauge_fold_op.copy()
         g_copy.setflags(write=False)
+        z_copy = None
+        if self.gauge_fold_offset is not None:
+            z_copy = self.gauge_fold_offset.copy()
+            z_copy.setflags(write=False)
         return ArchivePageDescriptor(
             page_id=self.page_id,
             n_tokens=self.n_tokens,
             centroid_cold=c_copy,
             gauge_fold_op=g_copy,
+            gauge_fold_offset=z_copy,
             content_frame_pos=self.content_frame_pos,
             folded_state_sha256=self.folded_state_sha256,
         )
@@ -548,6 +562,10 @@ class FoldCoreArchive:
                  f"Invalid sketch_rank={self.cfg.sketch_rank} for dim={self.cfg.dim}")
         _require(float(self.cfg.pullback_ridge) > 0.0, "pullback_ridge must be > 0")
         _require(float(self.cfg.sm_eps0) > 0.0, "sm_eps0 must be > 0")
+        ref = self.cfg.c0_singleton_reference_drive
+        if ref is not None:
+            _require(type(ref) in (int, float) and 0.0 <= ref <= 1.0,
+                     "c0_singleton_reference_drive must be a finite drive in [0, 1]")
         if bool(self.cfg.allow_zero_rest_ablation):
             _require(float(self.cfg.c0_r_gap_rest) >= 0.0, "c0_r_gap_rest must be >= 0")
         else:
@@ -826,6 +844,7 @@ class FoldCoreArchive:
         values: Float64Array,
         *,
         gauge_fold_op: Optional[Float64Array] = None,
+        gauge_fold_offset: Optional[Float64Array] = None,
         content_frame_pos: int = 0,
     ) -> ArchivePageDescriptor:
         """Compress an episode block into Cold tier while maintaining wide Cold-Index C_p geometry."""
@@ -835,11 +854,19 @@ class FoldCoreArchive:
         _require(int(K.shape[0]) >= 1 and int(K.shape[1]) == self.dim, f"Expected (B>=1, {self.dim}), got {K.shape}")
         _require(bool(np.all(np.isfinite(K))) and bool(np.all(np.isfinite(V))), "keys/values contain non-finite entries")
 
+        offset = None
+        if gauge_fold_offset is not None:
+            _require(gauge_fold_op is not None, "affine pages require an explicit gauge_fold_op")
+            _require(np.asarray(gauge_fold_op).dtype.kind in "fiu", "expected a real gauge_fold_op")
+            z = np.asarray(gauge_fold_offset)
+            _require(z.shape == (self.dim,) and z.dtype.kind in "fiu", "invalid gauge_fold_offset")
+            offset = np.array(z, dtype=np.float64, copy=True)
+            _require(bool(np.isfinite(offset).all()), "non-finite gauge_fold_offset")
         if gauge_fold_op is None:
             R_op = np.eye(self.dim, dtype=np.float64)
             orth_err, det_err = 0.0, 0.0
         else:
-            R_op = np.ascontiguousarray(np.asarray(gauge_fold_op, dtype=np.float64))
+            R_op = np.array(gauge_fold_op, dtype=np.float64, order="C", copy=True)
             _require(R_op.shape == (self.dim, self.dim), f"gauge_fold_op shape {R_op.shape} != ({self.dim}, {self.dim})")
             orth_err, det_err = verify_orthogonal_matrix(R_op, require_special=True, tol=1e-10)
         if orth_err > self.max_gauge_orth_err:
@@ -861,7 +888,7 @@ class FoldCoreArchive:
         V_store = V.copy()
 
         raw_mean = np.mean(K_store, axis=0)
-        sha = _page_content_sha256(K_store, V_store, R_op, pos_int)
+        sha = _page_content_sha256(K_store, V_store, R_op, pos_int, offset)
 
         if self.cfg.radar_mode == "causal_sherman_morrison":
             init_centroid, info_gain = self._update_sherman_morrison_online(raw_mean)
@@ -878,6 +905,7 @@ class FoldCoreArchive:
             raw_mean=raw_mean,
             centroid_cold=init_centroid,
             gauge_fold_op=R_op,
+            gauge_fold_offset=offset,
             content_frame_pos=pos_int,
             folded_state_sha256=sha,
             nematic_sketch=None,
@@ -1064,6 +1092,17 @@ class FoldCoreArchive:
         starting from the Wave 19 Resting Ring (LITERAL ZERO `argmax`/`sort`!).
         """
         cfg = self.cfg
+        real_count = int(h.shape[0])
+        ref = cfg.c0_singleton_reference_drive
+        if ref is not None and int(np.count_nonzero(active_mask)) == 1:
+            # The additional oscillator competes in the same ODE but has no
+            # page ID. Keep familiarity, admission and telemetry on real pages.
+            h = np.append(h, ref)
+            active_mask = np.append(active_mask, True)
+            if len(self._w_radar) == real_count:
+                phase = rng_use.uniform(0.0, 2.0 * math.pi)
+                w_ref = cfg.c0_r_gap_rest * np.exp(1j * phase)
+                self._w_radar = np.append(self._w_radar, w_ref)
         P = int(h.shape[0])
         dt = float(cfg.c0_dt)
         theta_lit = float(cfg.c0_theta_lit)
@@ -1113,6 +1152,8 @@ class FoldCoreArchive:
                 wr[over] *= s_cap
                 wi[over] *= s_cap
 
+        wr, wi = wr[:real_count], wi[:real_count]
+        active_mask = active_mask[:real_count]
         self._w_radar = wr + 1j * wi
         p_final = wr * wr + wi * wi
         lit_final = (p_final > theta_lit) & active_mask
@@ -1212,6 +1253,7 @@ class FoldCoreArchive:
                 entry.values,
                 entry.gauge_fold_op,
                 entry.content_frame_pos,
+                entry.gauge_fold_offset,
             )
             _require(sha_now == entry.folded_state_sha256, f"Cold page {pid} SHA-256 integrity failure!")
 
@@ -1285,6 +1327,29 @@ class FoldCoreArchive:
             ops.append(self._pages[pid].gauge_fold_op)
         return compose_so_d_chain(ops, self.dim)
 
+    def _page_packet(self, pid: int) -> AffineGaugePacket:
+        _require(type(pid) is int and pid in self._pages, f"Unknown page_id: {pid}")
+        e = self._pages[pid]
+        _require(e.gauge_fold_offset is not None, f"Missing affine offset for page {pid}")
+        sha = _page_content_sha256(e.keys, e.values, e.gauge_fold_op, e.content_frame_pos, e.gauge_fold_offset)
+        _require(sha == e.folded_state_sha256, f"Cold page {pid} SHA-256 integrity failure!")
+        return AffineGaugePacket(e.gauge_fold_op, e.gauge_fold_offset)
+
+    def compose_page_packets(self, page_ids: Sequence[int]) -> AffineGaugePacket:
+        """Raw product in supplied order. No claim about coverage or chart continuity."""
+        _require(len(page_ids) > 0, "missing pages")
+        return fold_packets((self._page_packet(pid) for pid in page_ids), self.dim)
+
+    def certify_path(self, manifest: PathManifest) -> AffineGaugePacket:
+        """Rebuild from current pages, checking the independent writer record without mutating state."""
+        _require(isinstance(manifest, PathManifest), "missing path manifest")
+        for span in manifest.spans:
+            e = self._pages.get(span.page_id)
+            _require(e is not None and e.page_id == span.page_id, "missing page")
+            _require(e.n_tokens >= span.accepted_steps, "clipped page")
+            _require(e.folded_state_sha256 == span.payload_sha256, "stale page digest")
+        return self.compose_page_packets(manifest.ordered_ids)
+
     def get_page_descriptor(self, page_id: int) -> ArchivePageDescriptor:
         self._ensure_cold_index_fresh()
         pid = int(page_id)
@@ -1307,6 +1372,7 @@ class FoldCoreArchive:
                     "centroid_cold": e.centroid_cold,
                     "raw_mean": e.raw_mean,
                     "gauge_fold_op": e.gauge_fold_op,
+                    "gauge_fold_offset": e.gauge_fold_offset,
                     "nematic_sketch": e.nematic_sketch,
                 }
             )
@@ -1340,6 +1406,7 @@ class FoldCoreArchive:
         `platonic-vault-v1` archive aligned into this body's coordinate frame via closed-form
         rigid Orthogonal Procrustes `Q in O(D)` (`||Q^T Q - I||_F < 1e-13`):
           - Vectors: `K_B = K_A Q^T`, `V_B = V_A Q^T`
+          - Optional affine offsets: z_B = Q z_A
           - Gauge operators (adjoint conjugation): `R_B = Q R_A Q^T in SO(D)`
           - Rebuilds Cold-Index Coherence Capital / Sherman-Morrison state in the target frame.
 
@@ -1409,7 +1476,7 @@ class FoldCoreArchive:
 
         # Stage & validate ALL decoded pages (including per-page SHA-256 & finiteness) atomically
         # BEFORE mutating `self._pages` so failed imports leave the archive completely intact!
-        staged_records: list[tuple[int, int, Float64Array, Float64Array, Float64Array, Float64Array, str]] = []
+        staged = FoldCoreArchive(self.cfg)
         seen_pids: set[int] = set()
         max_o_err = self.max_gauge_orth_err
         max_d_err = self.max_gauge_det_err
@@ -1421,11 +1488,12 @@ class FoldCoreArchive:
             K_src = p_rec["keys"]
             V_src = p_rec["values"]
             R_src = p_rec["gauge_fold_op"]
+            z_src = p_rec["gauge_fold_offset"]
             _require(
                 bool(np.all(np.isfinite(K_src))) and bool(np.all(np.isfinite(V_src))) and bool(np.all(np.isfinite(R_src))),
                 f"Vault page {pid} contains non-finite entries",
             )
-            sha_src_calc = _page_content_sha256(K_src, V_src, R_src, pos_i)
+            sha_src_calc = _page_content_sha256(K_src, V_src, R_src, pos_i, z_src)
             _require(
                 sha_src_calc == str(p_rec["folded_state_sha256"]),
                 f"Vault page {pid} per-page SHA-256 integrity mismatch!",
@@ -1440,57 +1508,48 @@ class FoldCoreArchive:
             if d_err > max_d_err:
                 max_d_err = d_err
             raw_m = np.mean(K_rot, axis=0)
-            sha_new = _page_content_sha256(K_rot, V_rot, R_rot, pos_i)
-            staged_records.append((pid, pos_i, K_rot, V_rot, R_rot, raw_m, sha_new))
+            z_rot = None if z_src is None else Q @ z_src
+            if z_rot is not None:
+                _require(bool(np.isfinite(z_rot).all()), "non-finite transformed offset")
+            sha_new = _page_content_sha256(K_rot, V_rot, R_rot, pos_i, z_rot)
+            _require(bool(np.isfinite(raw_m).all()) and bool(np.isfinite(V_rot).all()),
+                     "non-finite transformed page")
+            entry = _ColdPageEntry(
+                page_id=pid, keys=K_rot, values=V_rot, raw_mean=raw_m,
+                centroid_cold=_unit_vec(raw_m), gauge_fold_op=R_rot, gauge_fold_offset=z_rot,
+                content_frame_pos=pos_i, folded_state_sha256=sha_new, nematic_sketch=None,
+            )
+            if staged.cfg.radar_mode == "causal_sherman_morrison":
+                entry.centroid_cold, entry.sm_info_gain = staged._update_sherman_morrison_online(raw_m)
+            staged._pages[pid] = entry
+            staged._page_id_order.append(pid)
+            staged._next_page_id = max(staged._next_page_id, pid + 1)
 
-        # Commit atomically
-        self._pages.clear()
-        self._page_id_order.clear()
-        self._active_unfolded_ids.clear()
-        self._next_page_id = 0
+        # Include every fallible factorization and the random draw in staging.
+        # A rejected import must not advance the caller's RNG or change live pages.
+        if not staged._pages:
+            # v0.2.2 retains dormant SM query buffers across an empty import.
+            # No queries consume them until the next nonempty index rebuild.
+            staged._sm_Mc = self._sm_Mc
+            staged._sm_m_norms = self._sm_m_norms
+        staged._rebuild_cold_index()
+        staged.rng.bit_generator.state = self.rng.bit_generator.state
+        n_imp = staged.n_retained_pages
+        if n_imp:
+            r_init = float(self.cfg.c0_r_gap_rest) if float(self.cfg.c0_r_gap_rest) > 0.0 else 0.01
+            phases = staged.rng.uniform(0.0, 2.0 * math.pi, size=n_imp)
+            staged._w_radar = r_init * (np.cos(phases) + 1j * np.sin(phases))
+
+        # Publish the new archive state while preserving cumulative telemetry
+        # and the identity of the externally accessible generator.
+        self.rng.bit_generator.state = staged.rng.bit_generator.state
+        for field in ("_pages", "_page_id_order", "_next_page_id", "_active_unfolded_ids",
+                      "_index_dirty", "_bath_mean", "_pullback_W", "_cold_centroids_mat",
+                      "_cold_index_pr_cached", "_sm_P", "_sm_S", "_sm_cum_logdet",
+                      "_sm_sum_raw", "_sm_count", "_sm_Mc", "_sm_m_norms", "_w_radar"):
+            setattr(self, field, getattr(staged, field))
         self.max_gauge_orth_err = max_o_err
         self.max_gauge_det_err = max_d_err
-        self._reset_sherman_morrison_state()
-
-        self.begin_eviction_barrier()
-        try:
-            for pid, pos_i, K_rot, V_rot, R_rot, raw_m, sha_new in staged_records:
-                if self.cfg.radar_mode == "causal_sherman_morrison":
-                    c_init, ig = self._update_sherman_morrison_online(raw_m)
-                else:
-                    c_init = _unit_vec(raw_m)
-                    ig = 0.0
-
-                entry = _ColdPageEntry(
-                    page_id=pid,
-                    keys=K_rot,
-                    values=V_rot,
-                    raw_mean=raw_m,
-                    centroid_cold=c_init,
-                    gauge_fold_op=R_rot,
-                    content_frame_pos=pos_i,
-                    folded_state_sha256=sha_new,
-                    nematic_sketch=None,
-                    sm_info_gain=ig,
-                )
-                self._pages[pid] = entry
-                self._page_id_order.append(pid)
-                if pid >= self._next_page_id:
-                    self._next_page_id = pid + 1
-
-            # Initialize persistent C0 radar oscillator ring from `self.rng` on Resting Ring
-            # (matching `fold_episode_page` so caller `rng_use` stream stays aligned!)
-            n_imp = len(self._page_id_order)
-            if n_imp > 0:
-                r_init = float(self.cfg.c0_r_gap_rest) if float(self.cfg.c0_r_gap_rest) > 0.0 else 0.01
-                phases_imp = self.rng.uniform(0.0, 2.0 * math.pi, size=n_imp)
-                self._w_radar = r_init * (np.cos(phases_imp) + 1j * np.sin(phases_imp))
-            else:
-                self._w_radar = np.zeros(0, dtype=np.complex128)
-            self._index_dirty = True
-        finally:
-            self.end_eviction_barrier()
-
         self.last_import_procrustes_residual = float(orth_err)
         self.last_import_anchor_rel_err = float(anchor_rel_err)
         self.last_import_gram_rel_err = float(gram_rel_err)
@@ -1531,6 +1590,8 @@ class FoldCoreArchive:
         hot_sm_diag_bytes = (self.dim * self.dim) * 8 if mode == "causal_sherman_morrison" else 0
         cold_kv_bytes = tot_tok * 2 * self.dim * 8
         cold_gauge_bytes = P * self.dim * self.dim * 8
+        cold_gauge_bytes += sum(e.gauge_fold_offset.nbytes for e in self._pages.values()
+                                if e.gauge_fold_offset is not None)
         hot_nominal = hot_centroids_bytes + hot_sketch_bytes + hot_pullback_bytes
         return {
             "n_pages": int(P),

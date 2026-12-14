@@ -89,7 +89,7 @@ def test_v020_gate5_ast_purity_and_zero_argmax() -> None:
         "sorted", "sort", "std", "var",
     }
     py_files = sorted(pkg_dir.glob("*.py"))
-    _check(len(py_files) >= 4, f"Expected at least 4 archive files, got {len(py_files)}")
+    _check(len(py_files) >= 5, f"Expected at least 5 archive files, got {len(py_files)}")
     for fp in py_files:
         src = fp.read_text(encoding="utf-8")
         tree = ast.parse(src, filename=str(fp))

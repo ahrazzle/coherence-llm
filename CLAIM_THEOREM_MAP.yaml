@@ -546,3 +546,36 @@ mechanisms:
       - tests/test_foldcore_archive_protocol5.py::test_tv13_live_readonly_docking_d435_body
       - tests/test_foldcore_archive_v020_gate3.py::test_tv16_fail_closed_vault_import_codec_refold_and_verified_pool
       - tests/test_foldcore_archive_v020_gate3.py::test_tv17_stage_s5_d436_live_body_and_wire_om_docking
+
+  - id: ordered-affine-page-transport
+    name: Ordered path packets and opt-in singleton reference
+    status: PRELIMINARY / EXPLORATORY
+    symbols:
+      - coherence_llm.foldcore_archive.AffineGaugePacket
+      - coherence_llm.foldcore_archive.PathManifest
+      - coherence_llm.foldcore_archive.spherical_transport
+      - coherence_llm.foldcore_archive.fold_packets
+      - coherence_llm.foldcore_archive.relative_loop
+    formal_backing:
+      status: ALGEBRAIC_BRIDGE_ONLY
+      notes: >
+        Core 4072ca68fe PathArchive, PathLift and PathMemory specialize the affine
+        law and unit sphere turns. PathClock separates dwell from transport.
+        No theorem certifies the codec, radar or Python implementation.
+      theorems:
+        - decl: Foundation.Rung0.FoldCoreGaugeCapitalBridge.noncommutative_affine_gauge_fold_monoid_and_parity
+          file: Foundation/Rung0_Substrate/FoldCoreGaugeCapitalBridge.lean
+          kind: proven
+    empirical_receipts:
+      - results/foldcore_path_check.json
+    known_limits:
+      - The neutral reference also fired on weak admitted cues. No gain over direct familiarity is established.
+      - Independent coverage evidence and clock history cannot be recovered from geometry alone.
+    tests:
+      - tests/test_path_transport.py::test_replay_pages_local_charts_and_relative_loop
+      - tests/test_path_transport.py::test_path_memory_equal_lag_and_trace_distinct_action
+      - tests/test_path_transport.py::test_offset_integrity_and_atomicity
+      - tests/test_path_transport.py::test_manifest_requires_full_extent_exact_adjacency_and_live_digest
+      - tests/test_foldcore_archive_singleton.py::test_reference_is_opt_in_and_never_a_candidate
+      - tests/test_path_llm.py::test_bin_paths_merge_and_invalidate_on_edit
+      - tests/test_path_llm.py::test_vault_paths_float64_integrity_and_frame_direction
