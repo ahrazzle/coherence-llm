@@ -27,7 +27,10 @@ carried = archive.compose_page_packets([page.page_id]).apply(rows[1])
 
 **PRELIMINARY / EXPLORATORY** · [Ordered transport and coverage checks](docs/foldcore_archive.md)
 are opt-in. The [differential receipt](results/foldcore_parity.json) covers default
-behavior. The historical audited benchmarks predate these extensions.
+behavior. [Living visit checkpoints](docs/organism_archive.md) can also preserve
+per-site deformation, the physical clock, symmetric and chiral bonds, and
+the state needed for the next live step. The historical audited benchmarks
+predate these extensions.
 
 ## Plug-and-Play in 5 Pillars
 
