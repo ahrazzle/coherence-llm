@@ -1,0 +1,560 @@
+{
+  "by_matched_donor_hit_count": {
+    "0": {
+      "hits": {
+        "best": 0,
+        "best_pair": 37,
+        "donor_mean": 0.0,
+        "recipient_mean": 15,
+        "self_swap": 184,
+        "shuffle": 2,
+        "uniform": 11,
+        "weighted": 36
+      },
+      "n": 699,
+      "switches": {
+        "uniform_vs_best": {
+          "gain": 11,
+          "loss": 0
+        },
+        "uniform_vs_best_pair": {
+          "gain": 6,
+          "loss": 32
+        },
+        "uniform_vs_recipient_mean": {
+          "gain": 8,
+          "loss": 12
+        },
+        "weighted_vs_best": {
+          "gain": 36,
+          "loss": 0
+        },
+        "weighted_vs_best_pair": {
+          "gain": 30,
+          "loss": 31
+        },
+        "weighted_vs_recipient_mean": {
+          "gain": 32,
+          "loss": 11
+        }
+      }
+    },
+    "1": {
+      "hits": {
+        "best": 108,
+        "best_pair": 120,
+        "donor_mean": 56.75,
+        "recipient_mean": 56,
+        "self_swap": 139,
+        "shuffle": 2,
+        "uniform": 53,
+        "weighted": 93
+      },
+      "n": 227,
+      "switches": {
+        "uniform_vs_best": {
+          "gain": 38,
+          "loss": 93
+        },
+        "uniform_vs_best_pair": {
+          "gain": 27,
+          "loss": 94
+        },
+        "uniform_vs_recipient_mean": {
+          "gain": 28,
+          "loss": 31
+        },
+        "weighted_vs_best": {
+          "gain": 50,
+          "loss": 65
+        },
+        "weighted_vs_best_pair": {
+          "gain": 37,
+          "loss": 64
+        },
+        "weighted_vs_recipient_mean": {
+          "gain": 70,
+          "loss": 33
+        }
+      }
+    },
+    "2": {
+      "hits": {
+        "best": 344,
+        "best_pair": 339,
+        "donor_mean": 183.5,
+        "recipient_mean": 264,
+        "self_swap": 321,
+        "shuffle": 4,
+        "uniform": 316,
+        "weighted": 331
+      },
+      "n": 367,
+      "switches": {
+        "uniform_vs_best": {
+          "gain": 17,
+          "loss": 45
+        },
+        "uniform_vs_best_pair": {
+          "gain": 21,
+          "loss": 44
+        },
+        "uniform_vs_recipient_mean": {
+          "gain": 70,
+          "loss": 18
+        },
+        "weighted_vs_best": {
+          "gain": 13,
+          "loss": 26
+        },
+        "weighted_vs_best_pair": {
+          "gain": 18,
+          "loss": 26
+        },
+        "weighted_vs_recipient_mean": {
+          "gain": 90,
+          "loss": 23
+        }
+      }
+    },
+    "3": {
+      "hits": {
+        "best": 303,
+        "best_pair": 300,
+        "donor_mean": 234.0,
+        "recipient_mean": 310,
+        "self_swap": 288,
+        "shuffle": 11,
+        "uniform": 303,
+        "weighted": 302
+      },
+      "n": 312,
+      "switches": {
+        "uniform_vs_best": {
+          "gain": 9,
+          "loss": 9
+        },
+        "uniform_vs_best_pair": {
+          "gain": 11,
+          "loss": 8
+        },
+        "uniform_vs_recipient_mean": {
+          "gain": 0,
+          "loss": 7
+        },
+        "weighted_vs_best": {
+          "gain": 9,
+          "loss": 10
+        },
+        "weighted_vs_best_pair": {
+          "gain": 12,
+          "loss": 10
+        },
+        "weighted_vs_recipient_mean": {
+          "gain": 1,
+          "loss": 9
+        }
+      }
+    },
+    "4": {
+      "hits": {
+        "best": 185,
+        "best_pair": 182,
+        "donor_mean": 185.0,
+        "recipient_mean": 185,
+        "self_swap": 181,
+        "shuffle": 21,
+        "uniform": 184,
+        "weighted": 183
+      },
+      "n": 185,
+      "switches": {
+        "uniform_vs_best": {
+          "gain": 0,
+          "loss": 1
+        },
+        "uniform_vs_best_pair": {
+          "gain": 3,
+          "loss": 1
+        },
+        "uniform_vs_recipient_mean": {
+          "gain": 0,
+          "loss": 1
+        },
+        "weighted_vs_best": {
+          "gain": 0,
+          "loss": 2
+        },
+        "weighted_vs_best_pair": {
+          "gain": 3,
+          "loss": 2
+        },
+        "weighted_vs_recipient_mean": {
+          "gain": 0,
+          "loss": 2
+        }
+      }
+    }
+  },
+  "by_recipient": {
+    "falcon3_7b": {
+      "hits": {
+        "best": 210,
+        "best_pair": 227,
+        "donor_mean": 181.75,
+        "recipient_mean": 246,
+        "self_swap": 234,
+        "shuffle": 8,
+        "uniform": 216,
+        "weighted": 205
+      },
+      "n": 358,
+      "selected": "gemma2_9b",
+      "switches": {
+        "uniform_vs_best": {
+          "gain": 20,
+          "loss": 14
+        },
+        "uniform_vs_best_pair": {
+          "gain": 16,
+          "loss": 27
+        },
+        "uniform_vs_recipient_mean": {
+          "gain": 5,
+          "loss": 35
+        },
+        "weighted_vs_best": {
+          "gain": 15,
+          "loss": 20
+        },
+        "weighted_vs_best_pair": {
+          "gain": 12,
+          "loss": 34
+        },
+        "weighted_vs_recipient_mean": {
+          "gain": 4,
+          "loss": 45
+        }
+      }
+    },
+    "gemma2_9b": {
+      "hits": {
+        "best": 205,
+        "best_pair": 205,
+        "donor_mean": 132.5,
+        "recipient_mean": 170,
+        "self_swap": 240,
+        "shuffle": 12,
+        "uniform": 201,
+        "weighted": 220
+      },
+      "n": 358,
+      "selected": "mistral_7b",
+      "switches": {
+        "uniform_vs_best": {
+          "gain": 16,
+          "loss": 20
+        },
+        "uniform_vs_best_pair": {
+          "gain": 16,
+          "loss": 20
+        },
+        "uniform_vs_recipient_mean": {
+          "gain": 35,
+          "loss": 4
+        },
+        "weighted_vs_best": {
+          "gain": 22,
+          "loss": 7
+        },
+        "weighted_vs_best_pair": {
+          "gain": 22,
+          "loss": 7
+        },
+        "weighted_vs_recipient_mean": {
+          "gain": 57,
+          "loss": 7
+        }
+      }
+    },
+    "llama3_8b": {
+      "hits": {
+        "best": 198,
+        "best_pair": 210,
+        "donor_mean": 126.25,
+        "recipient_mean": 157,
+        "self_swap": 236,
+        "shuffle": 10,
+        "uniform": 187,
+        "weighted": 222
+      },
+      "n": 358,
+      "selected": "mistral_7b",
+      "switches": {
+        "uniform_vs_best": {
+          "gain": 15,
+          "loss": 26
+        },
+        "uniform_vs_best_pair": {
+          "gain": 13,
+          "loss": 36
+        },
+        "uniform_vs_recipient_mean": {
+          "gain": 34,
+          "loss": 4
+        },
+        "weighted_vs_best": {
+          "gain": 30,
+          "loss": 6
+        },
+        "weighted_vs_best_pair": {
+          "gain": 26,
+          "loss": 14
+        },
+        "weighted_vs_recipient_mean": {
+          "gain": 66,
+          "loss": 1
+        }
+      }
+    },
+    "mistral_7b": {
+      "hits": {
+        "best": 184,
+        "best_pair": 196,
+        "donor_mean": 113.5,
+        "recipient_mean": 139,
+        "self_swap": 210,
+        "shuffle": 6,
+        "uniform": 167,
+        "weighted": 198
+      },
+      "n": 358,
+      "selected": "gemma2_9b",
+      "switches": {
+        "uniform_vs_best": {
+          "gain": 8,
+          "loss": 25
+        },
+        "uniform_vs_best_pair": {
+          "gain": 6,
+          "loss": 35
+        },
+        "uniform_vs_recipient_mean": {
+          "gain": 29,
+          "loss": 1
+        },
+        "weighted_vs_best": {
+          "gain": 24,
+          "loss": 10
+        },
+        "weighted_vs_best_pair": {
+          "gain": 21,
+          "loss": 19
+        },
+        "weighted_vs_recipient_mean": {
+          "gain": 61,
+          "loss": 2
+        }
+      }
+    },
+    "qwen25_7b": {
+      "hits": {
+        "best": 143,
+        "best_pair": 140,
+        "donor_mean": 105.25,
+        "recipient_mean": 118,
+        "self_swap": 193,
+        "shuffle": 4,
+        "uniform": 96,
+        "weighted": 100
+      },
+      "n": 358,
+      "selected": "falcon3_7b",
+      "switches": {
+        "uniform_vs_best": {
+          "gain": 16,
+          "loss": 63
+        },
+        "uniform_vs_best_pair": {
+          "gain": 17,
+          "loss": 61
+        },
+        "uniform_vs_recipient_mean": {
+          "gain": 3,
+          "loss": 25
+        },
+        "weighted_vs_best": {
+          "gain": 17,
+          "loss": 60
+        },
+        "weighted_vs_best_pair": {
+          "gain": 19,
+          "loss": 59
+        },
+        "weighted_vs_recipient_mean": {
+          "gain": 5,
+          "loss": 23
+        }
+      }
+    }
+  },
+  "ladder_reported": {
+    "pythia_160m": {
+      "static_top10_pct": {
+        "CTRL_Haar_Random": 3.35,
+        "ZeroNN_1B_D768_red": 31.96,
+        "ZeroNN_1B_D768_unred": 48.97,
+        "ZeroNN_200M_0pctWiki_D768_unred": 48.97
+      }
+    },
+    "pythia_1b": {
+      "static_top10_pct": {
+        "CTRL_Haar_Random": 3.09,
+        "ZeroNN_1B_D768_red": 41.49,
+        "ZeroNN_1B_D768_unred": 60.05,
+        "ZeroNN_200M_0pctWiki_D768_unred": 60.57
+      }
+    },
+    "pythia_2p8b": {
+      "static_top10_pct": {
+        "CTRL_Haar_Random": 3.61,
+        "ZeroNN_1B_D768_red": 55.15,
+        "ZeroNN_1B_D768_unred": 73.45,
+        "ZeroNN_200M_0pctWiki_D768_unred": 70.1
+      }
+    },
+    "pythia_410m": {
+      "static_top10_pct": {
+        "CTRL_Haar_Random": 3.09,
+        "ZeroNN_1B_D768_red": 39.69,
+        "ZeroNN_1B_D768_unred": 57.47,
+        "ZeroNN_200M_0pctWiki_D768_unred": 55.93
+      }
+    },
+    "pythia_6p9b": {
+      "static_top10_pct": {
+        "CTRL_Haar_Random": 4.38,
+        "ZeroNN_1B_D768_red": 53.87,
+        "ZeroNN_1B_D768_unred": 71.13,
+        "ZeroNN_200M_0pctWiki_D768_unred": 70.62
+      }
+    },
+    "pythia_70m": {
+      "static_top10_pct": {
+        "CTRL_Haar_Random": 1.55,
+        "ZeroNN_1B_D768_red": 28.09,
+        "ZeroNN_1B_D768_unred": 44.59,
+        "ZeroNN_200M_0pctWiki_D768_unred": 43.81
+      }
+    },
+    "qwen25_0p5b": {
+      "static_top10_pct": {
+        "CTRL_Haar_Random": 2.58,
+        "ZeroNN_1B_D768_red": 50.77,
+        "ZeroNN_1B_D768_unred": 73.97,
+        "ZeroNN_200M_0pctWiki_D768_unred": 71.39
+      },
+      "swap_pct": {
+        "ORACLE_donor_hidden": 36.13,
+        "ORACLE_object_centroid": 68.25,
+        "ZeroNN_1B_D768_red": 18.25,
+        "ZeroNN_1B_D768_unred": 41.61,
+        "ZeroNN_200M_0pctWiki_D768_unred": 38.32
+      }
+    },
+    "qwen25_1p5b": {
+      "static_top10_pct": {
+        "CTRL_Haar_Random": 2.32,
+        "ZeroNN_1B_D768_red": 55.67,
+        "ZeroNN_1B_D768_unred": 73.2,
+        "ZeroNN_200M_0pctWiki_D768_unred": 74.48
+      },
+      "swap_pct": {
+        "ORACLE_donor_hidden": 36.86,
+        "ORACLE_object_centroid": 65.69,
+        "ZeroNN_1B_D768_red": 23.36,
+        "ZeroNN_1B_D768_unred": 48.91,
+        "ZeroNN_200M_0pctWiki_D768_unred": 45.26
+      }
+    },
+    "qwen25_3b": {
+      "static_top10_pct": {
+        "CTRL_Haar_Random": 1.29,
+        "ZeroNN_1B_D768_red": 50.52,
+        "ZeroNN_1B_D768_unred": 69.85,
+        "ZeroNN_200M_0pctWiki_D768_unred": 69.33
+      },
+      "swap_pct": {
+        "ORACLE_donor_hidden": 42.7,
+        "ORACLE_object_centroid": 66.42,
+        "ZeroNN_1B_D768_red": 24.45,
+        "ZeroNN_1B_D768_unred": 49.27,
+        "ZeroNN_200M_0pctWiki_D768_unred": 44.89
+      }
+    },
+    "qwen25_7b": {
+      "static_top10_pct": {
+        "CTRL_Haar_Random": 3.35,
+        "ZeroNN_1B_D768_red": 53.35,
+        "ZeroNN_1B_D768_unred": 70.88,
+        "ZeroNN_200M_0pctWiki_D768_unred": 69.07
+      },
+      "swap_pct": {
+        "ORACLE_donor_hidden": 44.89,
+        "ORACLE_object_centroid": 54.38,
+        "ZeroNN_1B_D768_red": 27.37,
+        "ZeroNN_1B_D768_unred": 44.89,
+        "ZeroNN_200M_0pctWiki_D768_unred": 42.7
+      }
+    }
+  },
+  "ladder_sha256": "9c5bb8b48b279ee0513a39354c0baf1ef6e21b46eab4f16dc0bf58be43cf3a91",
+  "study_sha256": "a74b14841c9d21b16f0abfe9d0cda80330ee62a5e577784342b9f98425bda5ec",
+  "tier": "PRELIMINARY / EXPLORATORY",
+  "total": {
+    "hits": {
+      "best": 940,
+      "best_pair": 978,
+      "donor_mean": 659.25,
+      "recipient_mean": 830,
+      "self_swap": 1113,
+      "shuffle": 40,
+      "uniform": 867,
+      "weighted": 945
+    },
+    "n": 1790,
+    "switches": {
+      "uniform_vs_best": {
+        "gain": 75,
+        "loss": 148
+      },
+      "uniform_vs_best_pair": {
+        "gain": 68,
+        "loss": 179
+      },
+      "uniform_vs_recipient_mean": {
+        "gain": 106,
+        "loss": 69
+      },
+      "weighted_vs_best": {
+        "gain": 108,
+        "loss": 103
+      },
+      "weighted_vs_best_pair": {
+        "gain": 100,
+        "loss": 133
+      },
+      "weighted_vs_recipient_mean": {
+        "gain": 193,
+        "loss": 78
+      }
+    }
+  },
+  "unanimous_pairs": 274,
+  "verified_miss_subset": {
+    "n": 392,
+    "recalling_donor_mean": 0.32249149659863946,
+    "recipient_mean": 0.3852040816326531,
+    "uniform": 0.37755102040816324
+  }
+}
