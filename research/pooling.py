@@ -75,8 +75,8 @@ def examine(num, folder, ref, refsha, seed, embed):
                     sector_init_symbols=shared,centroids=route["sector_centroids"],
                     n_sectors=3,n_moves=4,fiber_dim=24,cc_steps=80,shrink_lambda=0.0,
                     prior_strength=2.,seed=seed)
-    def score(bundle):
-        ev=bench.evaluate_bundle_on_test(bundle,test,route["X_test"],sec,moves)
+    def score(bundle,shuffle=None):
+        ev=bench.evaluate_bundle_on_test(bundle,test,route["X_test"],sec,moves,shuffle_steps_seed=shuffle)
         check(ev["test_cand_oov"]==0 and len(ev["fold_accs"])==20, "coverage")
         check(same(sum(ev["fold_accs"])/20,ev["overall_acc"]), "mean")
         return ev
@@ -124,6 +124,9 @@ def examine(num, folder, ref, refsha, seed, embed):
         delta=np.subtract(arms[a]["fold_accs"],arms[b]["fold_accs"])
         comparisons[a+" minus "+b]=dict(delta_pp=float(delta.mean()*100),
              wins=int(sum(delta>1e-12)),ties=int(sum(abs(delta)<=1e-12)),losses=int(sum(delta< -1e-12)))
+    if "--cross" in sys.argv:
+        from cross import crossed
+        return crossed(num,obs,shared,route,weights["screen"],score,seed)
     return dict(inputs=inputs,seed=seed,reference_sha256=refsha,replayed=anchor,reference=original,
                 reported_arms={k:v["overall_acc"] for k,v in prior.items()},included=include,
                 soft_weights=weights,arms=arms,contrasts=comparisons)
