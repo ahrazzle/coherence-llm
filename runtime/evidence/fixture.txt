@@ -1,0 +1,7 @@
+PASS guards=multi-seq,yarn,draft-no-capture,llama,gemma3,all-swa
+PASS weights=F32 scale=1 base=0 prefill_diff=5.82076609e-11 mass=337 rejected_edit_diff=0 clear_replay_diff=0 retained=69
+PASS weights=F32 scale=0.5 base=0 prefill_diff=5.82076609e-11 mass=337 rejected_edit_diff=0 clear_replay_diff=0 retained=69
+PASS weights=F32 scale=0.5 base=25000 prefill_diff=5.82076609e-11 mass=337 rejected_edit_diff=0 clear_replay_diff=0 retained=69
+PASS weights=Q4_0 scale=1 base=0 prefill_diff=0 mass=337 rejected_edit_diff=0 clear_replay_diff=0 retained=69
+PASS weights=Q4_0 scale=0.5 base=0 prefill_diff=0 mass=337 rejected_edit_diff=0 clear_replay_diff=0 retained=69
+PASS weights=Q4_0 scale=0.5 base=25000 prefill_diff=0 mass=337 rejected_edit_diff=0 clear_replay_diff=0 retained=69

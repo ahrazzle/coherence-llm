@@ -1,6 +1,8 @@
 // CPU smoke demo for the pinned fork. Keep model storage and KV policy independent.
 #include "common.h"
 #include "llama.h"
+#include "llama-model.h"
+#include "stories-hook.h"
 #include "llama-cpp.h"
 #include "llama-kv-cache-fold.h"
 #include "llama-kv-cache-iswa.h"
@@ -14,13 +16,16 @@ static void require(bool ok, const char * error) {
     if (!ok) throw std::runtime_error(error);
 }
 
-static void generate(const char * path, const std::string & mode, const char * prompt) {
+static void generate(const char * path, const std::string & mode, const char * prompt, const char * correction) {
     const bool fold = mode == "fold" || mode == "unfold";
     require(mode == "stock" || fold, "choose stock, fold or unfold");
     auto mp = llama_model_default_params();
     mp.n_gpu_layers = 0;
     llama_model_ptr model(llama_model_load_from_file(path, mp));
     require(bool(model), "GGUF load failed");
+    if (model->arch==LLM_ARCH_LLAMA && model->output_norm && model->output_norm->type==GGML_TYPE_F16) {
+        throw std::runtime_error("unsupported F16 norms on this CPU build. Check the legacy conversion guide");
+    }
     auto * vocab = llama_model_get_vocab(model.get());
     auto ids = common_tokenize(vocab, prompt, true, false);
     require(!ids.empty(), "empty token sequence");
@@ -39,6 +44,16 @@ static void generate(const char * path, const std::string & mode, const char * p
     cp.fold_kv = fold;
     cp.fold_exact_window = 256;
     cp.fold_unfold = mode == "unfold";
+    Hook h;
+    if (correction) {
+        require(!fold && llama_model_n_embd(model.get())==D && llama_model_n_layer(model.get())==6 &&
+                llama_vocab_n_tokens(vocab)==32000 && llama_model_size(model.get())==18350208,
+                "this map is for the Stories15M Q4 demo only");
+        h.mode="map";
+        h.setup(correction);
+        cp.cb_eval=Hook::eval;
+        cp.cb_eval_user_data=&h;
+    }
     llama_context_ptr ctx(llama_init_from_model(model.get(), cp));
     require(bool(ctx), "context refused this configuration");
     for (size_t i = 0; i < ids.size();) {
@@ -76,18 +91,22 @@ static void generate(const char * path, const std::string & mode, const char * p
         output += common_token_to_piece(vocab,token,false);
         if (i+1 < steps) require(llama_decode(ctx.get(), llama_batch_get_one(&token,1))==0, "decode failed");
     }
+    if (correction) {
+        require(h.fired>0,"repair hook missed");
+        fprintf(stderr,"demo correction_rank=%d callback_count=%d\n",h.rank,h.fired);
+    }
     fwrite(output.data(),1,output.size(),stdout);
     puts("");
 }
 
 int main(int argc, char ** argv) {
-    if (argc != 4) {
-        fprintf(stderr, "usage: run-local MODEL.gguf stock|fold|unfold 'raw prompt'\n");
+    if (argc != 4 && argc != 5) {
+        fprintf(stderr, "usage: run-local MODEL.gguf stock|fold|unfold 'raw prompt' [STORIES_Q4.map]\n");
         return 2;
     }
     llama_backend_init();
     int status = 0;
-    try { generate(argv[1], argv[2], argv[3]); }
+    try { generate(argv[1], argv[2], argv[3], argc==5 ? argv[4] : nullptr); }
     catch (const std::exception & e) { fprintf(stderr,"demo error: %s\n",e.what()); status = 1; }
     llama_backend_free();
     return status;

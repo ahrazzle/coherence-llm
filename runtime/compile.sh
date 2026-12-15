@@ -11,3 +11,4 @@ compile_demo() {
 compile_demo "$here/run-local.cpp" run-local
 compile_demo "$here/regression.cpp" regression
 compile_demo "$here/repair-probe.cpp" repair-probe
+compile_demo cpp/examples/convert-llama2c-to-ggml/convert-llama2c-to-ggml.cpp convert

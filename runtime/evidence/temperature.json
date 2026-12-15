@@ -1,0 +1,94 @@
+{
+  "grid": [
+    1.0,
+    0.8,
+    1.2,
+    1.4,
+    1.6,
+    1.8,
+    2.0,
+    2.5,
+    3.0
+  ],
+  "sets": {
+    "stories": {
+      "f32": {
+        "calibrated": 2.63041477968303,
+        "correct": 258,
+        "nll": 2.1214662525502517,
+        "sha256": "5dca142f44ac2e06c579f08186fc644b81a3f522a550c22246377204328bc700",
+        "targets": 512,
+        "temperature": 1.8
+      },
+      "q4": {
+        "calibrated": 2.530958720531994,
+        "correct": 237,
+        "nll": 2.271508323901875,
+        "sha256": "59ac96ba5af49c3602558cafc7bb4e3fa18df59a0560a6db167ccaaeb6e5a5d2",
+        "targets": 512,
+        "temperature": 1.6
+      },
+      "rank16": {
+        "calibrated": 2.5267409392967823,
+        "correct": 244,
+        "nll": 2.246882113195457,
+        "sha256": "4a95c927d9fc33e8a14702525822a8f674c50cfd8e55d8f1d207ba0b90f5ed09",
+        "targets": 512,
+        "temperature": 1.6
+      }
+    },
+    "test": {
+      "f32": {
+        "calibrated": 8.425652994891914,
+        "correct": 50,
+        "nll": 9.804120858535965,
+        "sha256": "a88e24f6719b3cb620651a897c8d605ed37276cc2563bd5be46a1f247df34438",
+        "targets": 1024,
+        "temperature": 1.8
+      },
+      "q4": {
+        "calibrated": 8.595014840295688,
+        "correct": 48,
+        "nll": 9.920342182211492,
+        "sha256": "7a366be97a36692125f17d3a31f4bde977c18bbfbbceee3f5cddb40e4adf20b7",
+        "targets": 1024,
+        "temperature": 1.6
+      },
+      "rank16": {
+        "calibrated": 8.472974142132264,
+        "correct": 51,
+        "nll": 9.710582759406789,
+        "sha256": "dbf04100f85ebaa0eaa990f3fea69b35bdf3a5433419bbaee9b175ee6ddc3d7a",
+        "targets": 1024,
+        "temperature": 1.6
+      }
+    },
+    "valid": {
+      "f32": {
+        "calibrated": 8.259709192535292,
+        "correct": 46,
+        "nll": 9.536444280274418,
+        "sha256": "17b9a959730495ab85a265bd8815f981728653b0eed0e8ed31b13f45a1d1d834",
+        "targets": 1024,
+        "temperature": 1.8
+      },
+      "q4": {
+        "calibrated": 8.387477778665772,
+        "correct": 45,
+        "nll": 9.618802822318905,
+        "sha256": "0fe505f700c6b34cfaa3439bb63b5e8030566a7ddb5059e290ea97872ba6f288",
+        "targets": 1024,
+        "temperature": 1.6
+      },
+      "rank16": {
+        "calibrated": 8.325658916193511,
+        "correct": 43,
+        "nll": 9.502516925153525,
+        "sha256": "f4e2c568c603fd3383455a1aa70ec27623136c05f24786647bca43037af4d0a1",
+        "targets": 1024,
+        "temperature": 1.6
+      }
+    }
+  },
+  "tier": "PRELIMINARY / EXPLORATORY"
+}

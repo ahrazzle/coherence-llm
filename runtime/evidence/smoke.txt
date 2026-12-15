@@ -1,0 +1,25 @@
+100% tests passed out of 2
+width=89 norms_promoted=65 exact_tensors=291 sha256=1ad75f3ea2ba92292294698e629ca7720b5cfd36db361bd1b0cc24150667b4ca
+width=90 norms_promoted=0 exact_tensors=291 sha256=2bb36e07cdd1fbf4cb7ac52a207a25fe25b8ed187d07ab563a747e9d5c0772c6
+binary-ops.cpp:136: binary_op: unsupported types: dst: f32, src0: f32, src1: f16
+llama_model_load: error loading model: check_tensor_dims: tensor 'blk.0.attn_q.weight' has wrong shape; expected     90,     90, got     90,    960,      1,      1
+demo error: unsupported F16 norms on this CPU build. Check the legacy conversion guide
+--- stories-f32
+demo mode=stock model_bytes=97630848 input=10 context=128
+ girl named Lily. She loved to play outside in the sunshine. One day, she saw a big,
+--- stories-q4
+demo mode=stock model_bytes=18350208 input=10 context=128
+ girl named Lily. She loved to play outside and explore the world around her. One day, she went on a
+--- rank16
+demo mode=stock model_bytes=18350208 input=10 context=128
+demo correction_rank=16 callback_count=24
+ girl named Lily. She loved to play outside and explore the world around her. One day, she found a sh
+--- legacy89
+demo mode=stock model_bytes=75848292 input=9 context=4096
+ilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantro
+--- legacy90
+demo mode=stock model_bytes=76700520 input=9 context=4096
+ilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantroilantro
+--- full_reduced_smollm2
+demo mode=stock model_bytes=85064160 input=9 context=4096
+quarteredquarteredquarteredquarteredquarteredquarteredquarteredquarteredquarteredquarteredquarteredquarteredquarteredquarteredquarteredquarteredquarteredquarteredquarteredquarteredquarteredquarteredquarteredquartered
