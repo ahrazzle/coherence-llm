@@ -1,0 +1,126 @@
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -194,9 +194,30 @@
+         cparams.fold_unfold_span  = params.fold_unfold_span;
+ 
+         if (cparams.fold_kv) {
+-            if (hparams.swa_type == LLAMA_SWA_TYPE_NONE) {
+-                throw std::runtime_error("fold-kv requires an iswa (SWA-pattern) model with full-attention base layers");
++            // Only the Gemma 4 ISWA graph exports pre-RoPE K/V. A shared
++            // layer may have global attention without producing its own K/V.
++            if (model.arch != LLM_ARCH_GEMMA4 || hparams.swa_type == LLAMA_SWA_TYPE_NONE || !hparams.is_swa_any()) {
++                throw std::runtime_error("fold-kv requires the Gemma 4 ISWA capture graph");
++            }
++            if (cparams.yarn_ext_factor != 0.0f || cparams.yarn_attn_factor != 1.0f ||
++                    !std::isfinite(cparams.rope_freq_base) || cparams.rope_freq_base <= 0.0f ||
++                    !std::isfinite(cparams.rope_freq_scale) || cparams.rope_freq_scale <= 0.0f) {
++                throw std::runtime_error("fold-kv requires plain or linear RoPE with unit attention multiplier");
++            }
++            const uint32_t end = cparams.clr_n_layer_draft ? cparams.clr_n_layer_draft : hparams.n_layer;
++            bool captures = false;
++            for (uint32_t il = 0; il < end; ++il) {
++                if (hparams.is_swa(il) || !hparams.has_kv(il)) {
++                    continue;
++                }
++                if (hparams.n_rot(il) != hparams.n_embd_head_k(il) || hparams.n_rot(il) % 2 != 0) {
++                    throw std::runtime_error("fold-kv requires full-width NEOX rotation");
++                }
++                captures = true;
+             }
++            if (!captures) {
++                throw std::runtime_error("fold-kv needs a global layer that produces K/V");
++            }
+             if (params.n_seq_max > 1) {
+                 throw std::runtime_error("fold-kv supports only a single sequence (n_seq_max = 1)");
+             }
+@@ -334,6 +355,19 @@
+         };
+ 
+         memory.reset(model.create_memory(params_mem, cparams));
++        if (cparams.fold_kv) {
++            auto * iswa = dynamic_cast<llama_kv_cache_iswa *>(memory.get());
++            auto * fold = iswa ? dynamic_cast<llama_kv_cache_fold *>(iswa->get_base()) : nullptr;
++            if (!fold) {
++                throw std::runtime_error("fold-kv missing host cache");
++            }
++            // Same accessors as gemma4-iswa.cpp. Never modify the shared model.
++            for (uint32_t il = 0; il < hparams.n_layer; ++il) {
++                if (!hparams.is_swa(il) && hparams.has_kv(il)) {
++                    fold->set_layer_rope(il, model.get_rope_freq_base(cparams, il), model.get_rope_freq_scale(cparams, il));
++                }
++            }
++        }
+     }
+ 
+     // init backends
+--- a/src/llama-kv-cache-fold.cpp
++++ b/src/llama-kv-cache-fold.cpp
+@@ -529,18 +529,20 @@
+     const int64_t n_dims = hparams.n_rot(il);
+     GGML_ASSERT(n_dims == (int64_t) st.d && n_dims % 2 == 0);
+ 
+-    const float freq_base  = hparams.rope_freq_base_train;
+-    const float freq_scale = hparams.rope_freq_scale_train;
++    const auto & rope = layer_rope.at(il);
++    const float freq_base  = rope.first;
++    const float freq_scale = rope.second;
+ 
+     const float * ff = const_cast<llama_kv_cache_fold *>(this)->get_freq_factors(il);
+ 
+-    const double theta_scale = pow((double) freq_base, -2.0/n_dims);
++    // Match ggml_rope_cache_init on CPU, including the float recurrence.
++    const float theta_scale = powf(freq_base, -2.0f/n_dims);
+ 
+     for (uint32_t h = 0; h < st.n_kv; ++h) {
+         const float * s = src + (size_t) h*st.d;
+         float       * d = dst + (size_t) h*st.d;
+ 
+-        double theta = pos;
++        float theta = (float) pos;
+         for (int64_t i0 = 0; i0 < n_dims; i0 += 2) {
+             const int64_t ic = i0/2;
+ 
+--- a/src/llama-kv-cache-fold.h
++++ b/src/llama-kv-cache-fold.h
+@@ -44,6 +44,10 @@
+                       int32_t   fold_unfold_span = 0);
+ 
+     ~llama_kv_cache_fold() = default;
++
++    void set_layer_rope(int32_t il, float base, float scale) {
++        layer_rope[il] = {base, scale};
++    }
+ 
+     // K-shift would rope-shift future bin rows wrongly — permanently off
+     bool get_can_shift() const override;
+@@ -400,6 +404,8 @@
+     // one-time numerical verification of the host rope+RR pipeline against a
+     // graph-written cache row, before the first bin upload
+     bool rr_verified = false;
++
++    std::map<int32_t, std::pair<float, float>> layer_rope;
+ 
+     // host copies of per-layer rope_freqs freq-factors (lazily downloaded)
+     std::map<int32_t, std::vector<float>> rope_freq_factors;
+--- a/src/llama-kv-cache-iswa.cpp
++++ b/src/llama-kv-cache-iswa.cpp
+@@ -112,6 +112,19 @@
+ }
+ 
+ bool llama_kv_cache_iswa::seq_rm(llama_seq_id seq_id, llama_pos p0, llama_pos p1) {
++    if (dynamic_cast<llama_kv_cache_fold *>(kv_base.get())) {
++        // A partial edit cannot undo a merged bin. Decide before touching
++        // either child. Fold admits one sequence, so full deletion is clear.
++        if (seq_id != 0 && seq_id != -1) {
++            return false;
++        }
++        const llama_pos last = seq_pos_max(0);
++        if (p0 <= 0 && (p1 < 0 || p1 > last)) {
++            clear(false);
++            return true;
++        }
++        return p0 > last || (p1 >= 0 && p1 <= std::max<llama_pos>(0, p0));
++    }
+     bool res = true;
+ 
+     res = res & kv_base->seq_rm(seq_id, p0, p1);
