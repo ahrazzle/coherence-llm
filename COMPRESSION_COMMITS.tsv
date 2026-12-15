@@ -1,0 +1,55 @@
+date	tree	commit	subject
+2026-07-22	cpp	df149494900e079290f35e21cbe4f35c902a9ebb	fold-kv: trigger-fix — layer allow-list + per-layer contrast + span-mean (env-gated, default off)
+2026-11-26	source	42c5b9d7c1e2e176652dad2606c72aca02087f23	compression: freeze Gates 1-19C milestone, Opus passes 1-3C, SoT v2.6, and publishing plan
+2026-11-26	source	b543c07f4a51dd4bbd299c40ce0bf37bb3528260	intelligence: close Gate 19C Opus Pass 4 audit and freeze milestone v2.6.1
+2026-11-26	source	3229ffdc2f0d10bffc4376e45a68050aed36b2ed	intelligence: add coherence-compression public exporter and Opus-cleared Gate 19D v1.0.1 pre-registration
+2026-11-27	archive	7cbd6f3e1c180d29880f05ca9c7c5e585d4f2dec	chore: clean audited open-source export of coherence-compression v0.1.0
+2026-11-27	source	e13c902200acfb887674c642b1afc284c1a869aa	compression: harden public coherence-compression exporter, fix Rust cpu-only cfg guard, sync publishing plan
+2026-11-27	source	d8f0e126faca87659f141af4f4f3d2c6739735a9	docs: lock v0.3.0 two-layer open-first licensing & stewardship strategy and export STEWARDSHIP.md
+2026-11-27	source	cbcd31c2cc32640aabfb9b9810ed90ec1941dc78	gate19e: freeze Opus-approved LoheCore-v4 Unified Platonic Core v1.0.2 (script_sha=53216e2ef43ee8b6, eval_sha=f014b3619d843f9f)
+2026-11-27	source	af2606d40558704cc0c08ca87feb593b753b57a5	intelligence: close Gate 19D with Opus Pass 5 audit, provenance record, and v2.7.0 canon
+2026-11-27	source	5e4b7a69f45eabf721d7a5275f7d5310186669a2	intelligence: Gate 19E v1.0.3 pre-run verify_gpu hotfix (algebraic Gram contraction for causal nematic)
+2026-11-27	source	eaa766414d794f50c58991e77e49799ec7db9fcb	intelligence: close Gate 19E with Opus Pass 6 audit, provenance record, and v2.8.0 canon
+2026-11-27	source	04c3e6bd50dda16a361cd2a1076b8041858e731b	lohecore(gate19f): freeze Opus-patched v1.0.1 pre-registration, script, and evaluator
+2026-11-27	source	80c28a2dc3581c0606e915825084ed94c7a219c5	lohecore(gate19f): v1.0.2 pre-training Zipf-geometric deranged Zperm_strat passing P0-1 full-V parity gate
+2026-11-27	source	85c71a49714398cb62e9458acc65e06ce55471c8	docs(gate20): add tightened v1.1.0 hourglass looped LoheCore blueprint
+2026-11-27	source	fc506bc84a02a2720ff7634d6682748b3f4933c5	intelligence: close Gate 19F with Opus Pass 7 audit, provenance ledger, v2.9.0 canon & Gate 20 v1.2.0
+2026-11-27	source	b742756a2b9752372456b45861bad963f8032342	gate20: freeze Opus-approved Gate 20A & Gate 20B v1.1.1 pre-run baselines
+2026-11-27	source	f66fbe5ee7efd14f4ebd363e292c7636b9701f5d	gate20a: freeze Opus-approved v1.1.2 (GLOVE_MAX_EPOCHS=150, N1/N2/N4)
+2026-11-27	source	401d9218be93f9212fdaaed6a5cbb7f22713d9d0	gate21: record Opus design review & 3-seed CPU Pilot v2 (ELM kill of k-means MLP; RoPE LP attn survives)
+2026-11-28	source	1c1167fa534a6b274823f268a02e147421d6aa0f	experiments: add Gate 21 Pilot v3 and Opus-audited Bridge v1/v2 (dev-tier)
+2026-11-28	source	b0f4740a74956e3c42f75ead45e8278627f5abe6	gate20b: record full Pass 8 PASS receipts, Opus 5.5 audit, and C1/C2 closure
+2026-11-28	source	27b4e1c09d24dfae67bda127232b4cf1f72e1d29	gate20a: record INCOMPLETE 40/56 rescued receipts, Fable 5.2 Pass 8 audit, and P1-1..P1-4 closures
+2026-11-28	source	6f20930d15c0c4e3fd99bd1f43d034505d9318b7	docs(canon): sync all 5 canonical docs with Pass 8 Gate 20B/20A, Lean M15 (2208 nodes), and CONV-007
+2026-11-28	source	665174909a4fbad83c980c71509485d78b5987ca	exp(gate20a-v2): add CPU/MPS latent geometry pilot verifying cone collapse, stabilized bipartite nematic, rand_unit control, and fast DirSVD
+2026-11-28	source	8c69a925491f11d7f1fc28f6c962b8c4664172c0	exp(gate20a-v2): benchmark Burg Log-Det Lohe, Resolvent, Heat Kernel, and whitened DirSVD on 50k-vocab WikiText-2
+2026-11-28	source	447416231f496cd9214a36420200dd905930285e	exp(gate22): record Anatomy-Native LoheCore CPU pilot, Fable 5.2 Pass 9 audit (NO-GO / redesign required), and blueprint
+2026-11-28	source	2e26480eb3c5a83e9c671cc7f033c902610bfb66	docs(canon): record Lean Module 16 (2223 nodes, Fable 5.2 UNCONDITIONAL PASS), Gate 22 Pass 9 NO-GO, and Gate 20A-v2 pilots
+2026-11-29	source	e2f323136a34cf853869318d394c7b803dcc57fc	gate20a-v2: freeze v1.2.0 Fable Round-2 remediated prereg, GPU runner, Holm evaluator, and 10/10 CPU dry_run_svd receipt
+2026-11-29	source	3eaaff771c1e34a01ea1caae7279999d505ec082	gate20a-v2: add v1.2.0 NVIDIA L4 GPU dry_run_svd receipt (10/10 PASS, G2>=0.9885, G3>=0.9963, 8.44s cold)
+2026-11-29	source	35e1163e7092dcc83d1de294f64c683c38a6908a	gate20a-v2: commit Fable 5.2 Round-3 APPROVE_TO_LAUNCH record and pre-training abort-rule lock
+2026-11-29	source	858117b2eee6f6908368be498180ea4cc6e6acde	gate22b: add single-factor ANLC-v2 re-pilot, raw JSON, Pass 10 Fable 5.2 audit, and decision report
+2026-11-29	source	29afd15d999c456d830268de0ba568c2583ad01e	docs(canon): sync 5 canonical docs for 2,388-node Lean (M17-21), Bridge v2.2c, Gate 22B Pass 10 & Gate 20A-v2 L4 abort disclosure
+2026-11-29	source	2f8a765dc53dc2a876956ed97d60b79c95c57446	gate22c: add Full-MLP KV-share local confirmation, raw JSON, Pass 11 Fable 5.2 audit (GO small long-ctx GPU on C2), and decision report
+2026-11-29	source	c693f8a4aea70113c8a548f464e5f7ef4b4f03e9	docs(canon): sync 5 canonical docs with Gate 22C Pass 11 (GO small long-ctx GPU on C2_L4_ROPE_KVSHARE; vault & init NO-GO)
+2026-11-30	source	3a9c8f44ba8ef78dc0f30d59547652a51e2e24f9	compression: record Gate 23A v4 5-seed results (provisional), Lean M23 Fable R8 audits, and MPS-verified Gate 23B prototype
+2026-11-30	source	2b0fe30a3e86f5b69fe6876a85cb1829f2dc3337	compression: record Dual-Family Pass 12 (Opus 5.5 + Gemini 4 Carbon) Gate 23A closure and Gate 23B R1 Pre-Run audits
+2026-11-30	source	53e4cb9ea7c1749645862ae2c97f931f7db4b339	gate23b-v2: lock dual-family R5 APPROVE_TO_SMOKE script + Module 24 audits & canonical doc sync
+2026-11-30	source	7e842a16402f7f3e7e419d28c2393acb7dd4310f	compression: record Gate 23B v2 Calibration Seed 501 smoke receipt (Part 1/2 strong, Part 3 NO_GO_ABORT_DIAGNOSE)
+2026-12-02	archive	7360afc65d4c542310e21cf5a8397f338065b765	release(v0.2.0): export pure-physics Protocol 5 FoldCoreArchive v0.2.2, Exp 33/33B benchmarks, frozen JSONs & Dual-Family audits
+2026-12-02	source	73416b2f10be0ee194f734f6784bfa9b3abeaa98	coherence-lattice: add pure-physics Protocol 5 FoldCoreArchive (Organ 12), Exp 33 20-seed confirmatory PASS (Dual-Family R2 PASS), and Exp 31B benchmark
+2026-12-02	source	6df13e36c9865d9a816bd052a81e6404bc5402d2	foldcore: lock Protocol 5 v0.2.1 & Exp 33B v1.2.1 (Dual-Family Pre-Run R3 APPROVE_TO_RUN)
+2026-12-02	source	98e7bc7bad05201cae66d81d584a0d74698961a5	foldcore: archive locked 20-seed confirmatory Exp 33B results & Post-Run R2 PASS (Gate 3 PROMOTE_DEFAULT)
+2026-12-02	source	5a327bc3f93fcbd583053189a62f7e5d9f191335	foldcore: finalize Exp 33B Findings Report v1.0.3 (Unanimous Dual-Family Post-Run PASS)
+2026-12-02	source	e67e32e231c898925dadbb683312838b35d1e660	foldcore: ship v0.2.2 micro-hardening (P2-7..P2-10, transparent SM cache bytes) & Organ 12 handoff doc
+2026-12-02	source	2f46d44d198b3035c01c80486628a00cbbb5f95c	foldcore: archive v0.3.0 pure-physics recall & P=4096 scaling hardening + 10-seed Exp 34 validation
+2026-12-05	python	596ec3c59bf8ce0baee5ebdfa710f01958365bde	feat(v0.1.0): initial plug-and-play coherence-llm toolkit (Lohe Anatomy, M7+M8 FoldKVCache, Gate 18 PortableVault, Zero-Training Optimizers)
+2026-12-05	python	5ae3818079a32e3a80adc818a134ba3b81d0a50d	feat(v0.2.0): graduate heal, physical compact, imatrix, chart_phase, MLA, LivingCache & Lean-verified CLAIM_THEOREM_MAP
+2026-12-05	python	dc3534d3f3c93d835ae73a1f78bc2d63b8adabf9	feat(v0.3.0): graduate real-time binary-counter MonoidFoldCache (flat W + O(log T) inference, C3-L, hybrid unfold)
+2026-12-05	python	8cc85072ae610085f80860f05438b6aa5bdac756	fix(memory): preserve uninterrupted local window across prefill chunks, O(1) GPU LUT unfold, and add GPU qualification script
+2026-12-08	python	67aec2bfd0a4a0b64b63a581c652c84bee78dab7	ci: run core and video_dit pytest suites separately to avoid test_anatomy module collision
+2026-12-13	archive	34386168c273a2083072fbe02b10c837df2c91e5	docs: point compression contributors to the mother research workflow
+2026-12-13	python	0ec5526e469647f2ebc17a06d91d2f8485100ff9	Migrate FoldCoreArchive v0.2.2 with lazy imports and frozen Protocol 5 differential tests
+2026-12-13	python	695f600b57c60b7ee4d6f0b59f749776c1d2d162	Add opt-in ordered affine path transport, coverage checks and singleton C0 reference
+2026-12-14	python	9a14f034438028e2e1762d5259c5088176e4fc7a	Preserve calibrated organism snapshots and lock Track B reflected-wake protocol
+2026-12-14	python	c365f413f1e893261999912e7b8c5b48920c840e	Record Track B storage costs, decision survival and live continuation from the locked run
