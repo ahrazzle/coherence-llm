@@ -124,6 +124,9 @@ def examine(num, folder, ref, refsha, seed, embed):
         delta=np.subtract(arms[a]["fold_accs"],arms[b]["fold_accs"])
         comparisons[a+" minus "+b]=dict(delta_pp=float(delta.mean()*100),
              wins=int(sum(delta>1e-12)),ties=int(sum(abs(delta)<=1e-12)),losses=int(sum(delta< -1e-12)))
+    if "--symbols" in sys.argv:
+        from symbols import discrete
+        return discrete(obs,shared,route,weights["screen"],score)
     if "--cross" in sys.argv:
         from cross import crossed
         return crossed(num,obs,shared,route,weights["screen"],score,seed)
