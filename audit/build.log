@@ -1,0 +1,9 @@
+-- OpenSSL found: 4.1.0
+vendor/cpp-httplib/httplib.cpp:12574:16: error: cannot initialize a variable of type 'X509_NAME *' (aka 'X509_name_st *') with an rvalue of type 'const X509_NAME *' (aka 'const X509_name_st *')
+ 12574 |     X509_NAME *name = X509_get_subject_name(cert);
+       |                ^      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+[43/46] Linking CXX executable bin/test-sampling
+[44/46] Linking CXX executable bin/llama-fold-bench
+[45/46] Building CXX object tests/CMakeFiles/test-llama-archs.dir/test-llama-archs.cpp.o
+[46/46] Linking CXX executable bin/test-llama-archs

@@ -1,0 +1,22 @@
+llama_context: freq_scale    = 1
+llama_context: fold-kv: exact window 64 < 256, clamping to 256
+llama_context: fold-kv enabled: exact_window = 256, rung = floor
+llama_context: freq_scale    = 1
+fold-kv: RR/rope pipeline check (K = quant(RR(rope(k)))): layer 1, pos 319, cell 599: max |host - graph| = 3.815e-06, |host| = 0.0374, |graph| = 0.0374, cos = 1.000000
+fold-kv: RR/rope pipeline check (V = quant(RR(v_normed))): layer 1, pos 319, cell 599: max |host - graph| = 0.000e+00, |host| = 3.8098, |graph| = 3.8098, cos = 1.000000
+fold_compact: fold-kv: prefill harvest compacted: tokens = 320, ring = 256, bins = 1 (folded = 64, popcount ok:1), rows moved = 256, live cells = 257
+llama_context: fold-kv enabled: exact_window = 256, rung = floor
+llama_context: freq_scale    = 1
+fold-kv: RR/rope pipeline check (K = quant(RR(rope(k)))): layer 1, pos 319, cell 599: max |host - graph| = 3.815e-06, |host| = 0.0374, |graph| = 0.0374, cos = 1.000000
+fold-kv: RR/rope pipeline check (V = quant(RR(v_normed))): layer 1, pos 319, cell 599: max |host - graph| = 0.000e+00, |host| = 3.8098, |graph| = 3.8098, cos = 1.000000
+fold_compact: fold-kv: prefill harvest compacted: tokens = 320, ring = 256, bins = 1 (folded = 64, popcount ok:1), rows moved = 256, live cells = 257
+fold_compact: fold-kv: prefill harvest compacted: tokens = 320, ring = 256, bins = 1 (folded = 64, popcount ok:1), rows moved = 256, live cells = 257
+llama_context: fold-kv enabled: exact_window = 256, rung = floor
+llama_context: freq_scale    = 1
+fold-kv: RR/rope pipeline check (K = quant(RR(rope(k)))): layer 1, pos 319, cell 599: max |host - graph| = 3.815e-06, |host| = 0.0374, |graph| = 0.0374, cos = 1.000000
+fold-kv: RR/rope pipeline check (V = quant(RR(v_normed))): layer 1, pos 319, cell 599: max |host - graph| = 0.000e+00, |host| = 3.8098, |graph| = 3.8098, cos = 1.000000
+fold_compact: fold-kv: prefill harvest compacted: tokens = 320, ring = 256, bins = 1 (folded = 64, popcount ok:1), rows moved = 256, live cells = 257
+llama_init_from_model: failed to initialize the context: fold-kv supports only a single sequence (n_seq_max = 1)
+llama_init_from_model: failed to initialize the context: fold-kv requires an iswa (SWA-pattern) model with full-attention base layers
+llama_context: fold-kv enabled: exact_window = 256, rung = floor
+llama_context: freq_scale    = 1

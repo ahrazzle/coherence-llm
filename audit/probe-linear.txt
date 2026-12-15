@@ -1,0 +1,7 @@
+prefill_max_abs=5.82076609e-11 decode_max_abs=5.92786819e-07 mass=81 bins=3 window=256
+remove_suffix_329 accepted=1 public_max=328 host_total=337 host_last=336
+resume_delta=4.38813368e-06 copies_at_329=2 stale_after_329=7 public_max=329 host_total=338
+clear_replay_max_abs=0
+unfold_retained=69 retained_bytes=70932
+gemma3_fold_admitted=1 layer0_capture=0 layer1_capture=0 pending_compaction=0
+guards=pass

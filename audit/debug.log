@@ -1,0 +1,29 @@
+llama_context: freq_scale    = 1
+llama_context: fold-kv: exact window 64 < 256, clamping to 256
+llama_context: fold-kv enabled: exact_window = 256, rung = floor
+llama_context: freq_scale    = 1
+fold-kv: RR/rope pipeline check (K = quant(RR(rope(k)))): layer 1, pos 319, cell 599: max |host - graph| = 3.815e-06, |host| = 0.0374, |graph| = 0.0374, cos = 1.000000
+fold-kv: RR/rope pipeline check (V = quant(RR(v_normed))): layer 1, pos 319, cell 599: max |host - graph| = 0.000e+00, |host| = 3.8098, |graph| = 3.8098, cos = 1.000000
+fold_compact: fold-kv: prefill harvest compacted: tokens = 320, ring = 256, bins = 1 (folded = 64, popcount ok:1), rows moved = 256, live cells = 257
+llama_context: fold-kv enabled: exact_window = 256, rung = floor
+llama_context: freq_scale    = 1
+fold-kv: RR/rope pipeline check (K = quant(RR(rope(k)))): layer 1, pos 319, cell 599: max |host - graph| = 3.815e-06, |host| = 0.0374, |graph| = 0.0374, cos = 1.000000
+fold-kv: RR/rope pipeline check (V = quant(RR(v_normed))): layer 1, pos 319, cell 599: max |host - graph| = 0.000e+00, |host| = 3.8098, |graph| = 3.8098, cos = 1.000000
+fold_compact: fold-kv: prefill harvest compacted: tokens = 320, ring = 256, bins = 1 (folded = 64, popcount ok:1), rows moved = 256, live cells = 257
+fold_compact: fold-kv: prefill harvest compacted: tokens = 320, ring = 256, bins = 1 (folded = 64, popcount ok:1), rows moved = 256, live cells = 257
+llama_context: fold-kv enabled: exact_window = 256, rung = floor
+llama_context: freq_scale    = 1
+fold-kv: RR/rope pipeline check (K = quant(RR(rope(k)))): layer 1, pos 319, cell 599: max |host - graph| = 3.815e-06, |host| = 0.0374, |graph| = 0.0374, cos = 1.000000
+fold-kv: RR/rope pipeline check (V = quant(RR(v_normed))): layer 1, pos 319, cell 599: max |host - graph| = 0.000e+00, |host| = 3.8098, |graph| = 3.8098, cos = 1.000000
+fold-kv: UNFOLD index self-test (layer 1): retained M = 64, tested = 64, rank-1 = 64 (100.0%), deep-needle(row0) rank-1 = YES (best row 0), retained = 0.1 MB
+fold_compact: fold-kv: prefill harvest compacted: tokens = 320, ring = 256, bins = 1 (folded = 64, popcount ok:1), rows moved = 256, live cells = 257
+fold-kv: UNFOLD fire @ q_pos 319: 3 hits (best layer 1, score 0.4200, row 16 pos 16), span_w=5, new = 15, active = 15
+fold-kv: UNFOLD fire @ q_pos 320: 3 hits (best layer 1, score 0.2384, row 64 pos 64), span_w=5, new = 12, active = 27
+fold-kv: UNFOLD fire @ q_pos 321: 3 hits (best layer 1, score 0.2782, row 16 pos 16), span_w=5, new = 6, active = 33
+fold-kv: UNFOLD fire @ q_pos 322: 3 hits (best layer 1, score 0.2028, row 54 pos 54), span_w=5, new = 12, active = 45
+fold-kv: UNFOLD fire @ q_pos 323: 3 hits (best layer 1, score 0.2358, row 38 pos 38), span_w=5, new = 10, active = 55
+fold-kv: UNFOLD fire @ q_pos 324: 3 hits (best layer 1, score 0.2401, row 19 pos 19), span_w=5, new = 6, active = 61
+llama_init_from_model: failed to initialize the context: fold-kv supports only a single sequence (n_seq_max = 1)
+llama_init_from_model: failed to initialize the context: fold-kv requires an iswa (SWA-pattern) model with full-attention base layers
+llama_context: fold-kv enabled: exact_window = 256, rung = floor
+llama_context: freq_scale    = 1
