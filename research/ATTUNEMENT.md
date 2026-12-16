@@ -60,3 +60,7 @@ Compare the best single donor chosen on validation, a wrong operation, shuffled 
 * A robust gain with no teacher at inference justifies a second run in the [isolated local runtime](../runtime/README.md) on full precision and quantized GGUF. Compare with spending the same total bytes on stronger stock quantization. Keep Fold and context extension fixed until the transfer effect is identified.
 
 The present replay establishes none of these prospective outcomes. It identifies which intervention is worth testing first.
+
+## Subsequent experimental check
+
+The [path and cache experiments](../movement/README.md) found a reason to separate forced choices from unrestricted answers. The same selective read could improve the former while damaging the latter. Require full-vocabulary and free-response tests in every arm, including a strong last-mention control and questions where it fails.
