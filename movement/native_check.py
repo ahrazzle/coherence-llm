@@ -75,13 +75,18 @@ def batch(examples, model, freq, refs):
             pos = torch.arange(origin,origin+ask.shape[1])[None,:]
             out = model.model(ask, cache=cache, position_ids=pos, use_cache=True)
         logits = model.lm_head(out.last_hidden_state[:, -1])
-        old = torch.tensor([x for ref in refs for x in ref[mode]])
         new = logits.gather(1,choices)
-        check((new-old).abs().max().item()<2e-4, "native check "+mode)
-        check(torch.equal(new.argmax(-1), old.argmax(-1)), "choice changed "+mode)
-        for r,t,e in zip(results, logits.argmax(-1).tolist(), (new-old).abs().amax(-1).tolist()):
+        if refs is not None:
+            old = torch.tensor([x for ref in refs for x in ref[mode]])
+            check((new-old).abs().max().item()<2e-4, "native check "+mode)
+            check(torch.equal(new.argmax(-1), old.argmax(-1)), "choice changed "+mode)
+            for r,e in zip(results, (new-old).abs().amax(-1).tolist()):
+                r["err"][mode] = e
+        else:
+            for r,pair in zip(results, new.tolist()):
+                r.setdefault("pair", {})[mode] = pair
+        for r,t in zip(results, logits.argmax(-1).tolist()):
             r["top"][mode] = t
-            r["err"][mode] = e
     return results
 
 

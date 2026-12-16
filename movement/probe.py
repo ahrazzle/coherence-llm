@@ -53,7 +53,7 @@ def encoder():
     return encode
 
 
-def stories(pairs=PAIRS, palette=COLORS, opening=OPEN, event=EVENT):
+def stories(pairs=PAIRS, palette=COLORS, opening=OPEN, event=EVENT, question=QUESTION):
     encode = encoder()
     prefix = [1] + encode(opening)
     for nouns, colors, rev in product(pairs, combinations(palette, 2), (False, True)):
@@ -67,7 +67,7 @@ def stories(pairs=PAIRS, palette=COLORS, opening=OPEN, event=EVENT):
         check(all(len(t) == r and t[-1] == prefix[-1] for t in page_ids), "closed rounds")
         prompts, queries = [], []
         for order, q in product(range(2), repeat=2):
-            text = QUESTION.format(objects[q])
+            text = question.format(objects[q])
             parts = [opening, pages[order], pages[1-order], text]
             h = prefix + page_ids[order] + page_ids[1-order]
             check(h + encode(text) == [1] + encode(" ".join(parts)), "fragment boundary")
