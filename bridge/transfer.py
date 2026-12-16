@@ -141,7 +141,9 @@ def prepare(folder, idx, schema, scores):
     direct = np.asarray(scores).mean(0).argmax(-1)
     roll = lambda transitions: [int(transitions[schema["order"][1]][transitions[schema["order"][0]][x]])
                                 for x in schema["starts"]]
-    summaries = dict(path=plain["pred"],git=git["pred"],reverse=git["reversed"],
+    observed = compose(folder,f"obs-{idx:03d}",
+                       fit_bank(np.asarray([schema["table"]]),True),schema)
+    summaries = dict(observed_git=observed["pred"],path=plain["pred"],git=git["pred"],reverse=git["reversed"],
                      lookup=roll(direct),literal=roll(schema["table"]))
     return {k:notes(schema,v) for k,v in summaries.items()},dict(
-        path=plain, git=git, witness=witness.tolist(), schema=schema, summaries=summaries)
+        path=plain, git=git, observed=observed, witness=witness.tolist(), schema=schema, summaries=summaries)

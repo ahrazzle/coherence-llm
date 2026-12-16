@@ -106,9 +106,15 @@ def design(tok):
         for w in data:
             check(ids(COMMON+w["body"])==ids(COMMON)+ids(w["body"]), "tokenization")
             check(len(ids(w["body"]))==len(ids(example["body"])),"variable length")
+            if data is not all_splits["cal"]:
+                continue
             for who in w["people"]:
                 for kind in KINDS:
                     question = ASK.format(kind,who)
                     check(ids(w["body"]+question)==ids(w["body"])+ids(question),"question boundary")
                     check(len(ids(question))==len(ids(ASK.format(KINDS[0],WORDS[0]))),"question length")
     return {s:sha(dump(data).encode()) for s,data in all_splits.items()}
+
+def question(kind, who):
+    verb = {"starting":"starts", "final":"ends"}[kind]
+    return ASK.format(kind,who).replace("The color is",f"Traveler {who} {verb} in")

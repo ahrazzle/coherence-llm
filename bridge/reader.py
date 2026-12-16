@@ -6,10 +6,10 @@ import time
 from common import (lock, load_model, calibration, extract, ids, torch, tok, name_tokens,
                     sha, dump, read, write, load_vault, cache_from, repeat, np, PREFIX)
 from transfer import Bridge, prepare, cold
-from worlds import COMMON, ROOT, ASK, KINDS, check, design, worlds, questions
+from worlds import COMMON, ROOT, check, design, worlds, questions, question
 
 ARMS = ("none","text","semantic","kv","path","git",
-        "opposite","cold","reverse","lookup","literal","notes_only")
+        "opposite","cold","reverse","lookup","literal","notes_only","unrelated","observed_git")
 
 
 def answer(model, cache, prompt, palette, label):
@@ -68,12 +68,13 @@ def run(folder):
         a = torch.cat((prefixes,translated[j:j+n]),2)
         b = torch.cat((prefixes,quantized[j:j+n]),2)
         control = a[torch.arange(n)^1]
+        outside = translated[(torch.arange(n)+j+2)%len(games)]
         entries = []
         for i,w in enumerate(batch,j):
             for name,kind,truth in questions(w["body"]):
                 entries.append(dict(world=i//2,variant=i%2,name=name,kind=kind,truth=truth,
                                     options=sorted(w["rooms"]),responses={}))
-        prompt = ids([ASK.format(e["kind"],e["name"]) for e in entries])
+        prompt = ids([question(e["kind"],e["name"]) for e in entries])
         palette = torch.tensor([name_tokens(tok,e["options"]) for e in entries])
         labels = torch.tensor(name_tokens(tok,[e["truth"] for e in entries]))
         # The translated prefix is shared by all six queries. Only suffix computation is rerun.
@@ -82,9 +83,9 @@ def run(folder):
                 inputs = native if arm=="text" else [COMMON+t for t in semantic]
                 c = model.model(ids(inputs),use_cache=True).cache
             else:
-                content = dict(none=prefixes, notes_only=prefixes, opposite=control,cold=b).get(arm,a)
+                content = dict(none=prefixes, notes_only=prefixes, opposite=control,cold=b,unrelated=torch.cat((prefixes,outside),2)).get(arm,a)
                 c = cache_from(content,freq)
-                if arm in ("path","git","reverse","lookup","literal","notes_only"):
+                if arm in ("path","git","reverse","lookup","literal","notes_only","observed_git"):
                     key = "git" if arm=="notes_only" else arm
                     c = model.model(ids([t[key] for t in notes[j:j+n]]),cache=c,use_cache=True).cache
             ans = answer(model,repeat(c,6),prompt,palette,labels)
