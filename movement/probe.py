@@ -53,12 +53,12 @@ def encoder():
     return encode
 
 
-def stories():
+def stories(pairs=PAIRS, palette=COLORS, opening=OPEN, event=EVENT):
     encode = encoder()
-    prefix = [1] + encode(OPEN)
-    for nouns, colors, rev in product(PAIRS, combinations(COLORS, 2), (False, True)):
+    prefix = [1] + encode(opening)
+    for nouns, colors, rev in product(pairs, combinations(palette, 2), (False, True)):
         objects = nouns[::-1] if rev else nouns
-        pages = [" ".join(EVENT.format(obj, col) for obj, col in zip(objects, pair))
+        pages = [" ".join(event.format(obj, col) for obj, col in zip(objects, pair))
                  for pair in (colors, colors[::-1])]
         answers = [encode(c) for c in colors]
         check(all(len(a) == 1 for a in answers), "single-token color")
@@ -68,7 +68,7 @@ def stories():
         prompts, queries = [], []
         for order, q in product(range(2), repeat=2):
             text = QUESTION.format(objects[q])
-            parts = [OPEN, pages[order], pages[1-order], text]
+            parts = [opening, pages[order], pages[1-order], text]
             h = prefix + page_ids[order] + page_ids[1-order]
             check(h + encode(text) == [1] + encode(" ".join(parts)), "fragment boundary")
             prompts.append(h)
@@ -149,7 +149,8 @@ def read(layer, hidden, kv, freq, pos):
     q = rotate(project(attn.q_proj, x), freq, pos)
     k = torch.cat((kv[0], rotate(project(attn.k_proj, x), freq, pos)), 2)
     v = torch.cat((kv[1], project(attn.v_proj, x)), 2)
-    mask = torch.ones(len(x[0]), k.shape[2], dtype=torch.bool).triu(pos+1)
+    # The number of visible past rows can differ from the absolute question position.
+    mask = torch.ones(len(x[0]), k.shape[2], dtype=torch.bool).triu(kv[0].shape[2]+1)
     scores = (q @ k.transpose(-1, -2)) * attn.scaling
     values = scores.masked_fill(mask, -torch.inf).softmax(-1) @ v
     y = hidden + attn.o_proj(values.transpose(1, 2).reshape_as(hidden))
