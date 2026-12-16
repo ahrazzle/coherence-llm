@@ -1,0 +1,422 @@
+{
+  "cold_bytes": 2090400,
+  "lock": {
+    "commit": "ea4fc769bae2fcc7c635e23e443f9240670b8d06",
+    "pre_run_bundle_sha256": "61ad510097279674cf7d48f4ead90725f62e42745afc4f2a92fce4c1fca309b7",
+    "seals": {
+      "cal": "27a056e8c39a4223b02a27f621e9dd37f14dc546f9472bedb47c4d79202f4b4d",
+      "dev": "5f4a6e37ae7f27664634ff300c81453bf2cea921c347e311aa60c16a72b1bf9c",
+      "test": "915241f6d8bd6b5fb8ac8b6598bc83fc0b088ea41d6da9a56c37cdb677a1aabd"
+    },
+    "split": "test"
+  },
+  "notes": {
+    "git": {
+      "both": 4,
+      "changed": 20,
+      "constant_trios": 4,
+      "correct": 36,
+      "followed": 60
+    },
+    "literal": {
+      "both": 54,
+      "changed": 54,
+      "constant_trios": 0,
+      "correct": 108,
+      "followed": 43
+    },
+    "lookup": {
+      "both": 1,
+      "changed": 15,
+      "constant_trios": 23,
+      "correct": 36,
+      "followed": 91
+    },
+    "observed_git": {
+      "both": 54,
+      "changed": 54,
+      "constant_trios": 0,
+      "correct": 108,
+      "followed": 43
+    },
+    "path": {
+      "both": 2,
+      "changed": 11,
+      "constant_trios": 2,
+      "correct": 36,
+      "followed": 57
+    },
+    "reverse": {
+      "both": 6,
+      "changed": 20,
+      "constant_trios": 4,
+      "correct": 38,
+      "followed": 61
+    }
+  },
+  "one_step_out_of_108": [
+    37,
+    48
+  ],
+  "parity": 2.86102294921875e-05,
+  "responses": {
+    "final": {
+      "cold": {
+        "both": 0,
+        "changed": 4,
+        "constant_trios": 28,
+        "correct": 35,
+        "in_palette": 108,
+        "mean_nll": 1.4619797443350155,
+        "restricted": 35
+      },
+      "git": {
+        "both": 3,
+        "changed": 15,
+        "constant_trios": 36,
+        "correct": 36,
+        "in_palette": 108,
+        "mean_nll": 1.8038692466086812,
+        "restricted": 36
+      },
+      "kv": {
+        "both": 2,
+        "changed": 3,
+        "constant_trios": 30,
+        "correct": 40,
+        "in_palette": 108,
+        "mean_nll": 1.4722281087327886,
+        "restricted": 40
+      },
+      "literal": {
+        "both": 9,
+        "changed": 35,
+        "constant_trios": 28,
+        "correct": 43,
+        "in_palette": 108,
+        "mean_nll": 1.1910846011230238,
+        "restricted": 43
+      },
+      "lookup": {
+        "both": 0,
+        "changed": 13,
+        "constant_trios": 32,
+        "correct": 33,
+        "in_palette": 108,
+        "mean_nll": 2.124767605456765,
+        "restricted": 33
+      },
+      "none": {
+        "both": 0,
+        "changed": 0,
+        "constant_trios": 36,
+        "correct": 0,
+        "in_palette": 0,
+        "mean_nll": 6.774384637673696,
+        "restricted": 34
+      },
+      "notes_only": {
+        "both": 4,
+        "changed": 19,
+        "constant_trios": 15,
+        "correct": 40,
+        "in_palette": 108,
+        "mean_nll": 3.0469005665293447,
+        "restricted": 40
+      },
+      "observed_git": {
+        "both": 9,
+        "changed": 35,
+        "constant_trios": 28,
+        "correct": 43,
+        "in_palette": 108,
+        "mean_nll": 1.1910846011230238,
+        "restricted": 43
+      },
+      "opposite": {
+        "both": 0,
+        "changed": 3,
+        "constant_trios": 30,
+        "correct": 35,
+        "in_palette": 108,
+        "mean_nll": 1.4717970171736345,
+        "restricted": 35
+      },
+      "path": {
+        "both": 3,
+        "changed": 10,
+        "constant_trios": 29,
+        "correct": 35,
+        "in_palette": 108,
+        "mean_nll": 1.7179324610365763,
+        "restricted": 35
+      },
+      "reverse": {
+        "both": 1,
+        "changed": 15,
+        "constant_trios": 35,
+        "correct": 35,
+        "in_palette": 108,
+        "mean_nll": 1.803393899704571,
+        "restricted": 35
+      },
+      "semantic": {
+        "both": 1,
+        "changed": 3,
+        "constant_trios": 24,
+        "correct": 35,
+        "in_palette": 108,
+        "mean_nll": 1.3995257375968828,
+        "restricted": 35
+      },
+      "text": {
+        "both": 1,
+        "changed": 3,
+        "constant_trios": 24,
+        "correct": 35,
+        "in_palette": 108,
+        "mean_nll": 1.3995257375968828,
+        "restricted": 35
+      },
+      "unrelated": {
+        "both": 0,
+        "changed": 3,
+        "constant_trios": 25,
+        "correct": 1,
+        "in_palette": 1,
+        "mean_nll": 4.417067112746062,
+        "restricted": 35
+      }
+    },
+    "starting": {
+      "cold": {
+        "both": 15,
+        "changed": 11,
+        "constant_trios": 29,
+        "correct": 38,
+        "in_palette": 107,
+        "mean_nll": 1.7729176459489044,
+        "restricted": 38
+      },
+      "git": {
+        "both": 17,
+        "changed": 11,
+        "constant_trios": 29,
+        "correct": 41,
+        "in_palette": 108,
+        "mean_nll": 1.544061758314018,
+        "restricted": 41
+      },
+      "kv": {
+        "both": 16,
+        "changed": 6,
+        "constant_trios": 34,
+        "correct": 35,
+        "in_palette": 108,
+        "mean_nll": 1.7388830968627222,
+        "restricted": 35
+      },
+      "literal": {
+        "both": 15,
+        "changed": 17,
+        "constant_trios": 28,
+        "correct": 42,
+        "in_palette": 108,
+        "mean_nll": 1.3590323684944048,
+        "restricted": 42
+      },
+      "lookup": {
+        "both": 17,
+        "changed": 15,
+        "constant_trios": 26,
+        "correct": 44,
+        "in_palette": 108,
+        "mean_nll": 1.5634738129598122,
+        "restricted": 44
+      },
+      "none": {
+        "both": 0,
+        "changed": 0,
+        "constant_trios": 36,
+        "correct": 0,
+        "in_palette": 0,
+        "mean_nll": 8.686091564319751,
+        "restricted": 36
+      },
+      "notes_only": {
+        "both": 10,
+        "changed": 25,
+        "constant_trios": 27,
+        "correct": 36,
+        "in_palette": 106,
+        "mean_nll": 2.927597028651723,
+        "restricted": 37
+      },
+      "observed_git": {
+        "both": 15,
+        "changed": 17,
+        "constant_trios": 28,
+        "correct": 42,
+        "in_palette": 108,
+        "mean_nll": 1.3590323684944048,
+        "restricted": 42
+      },
+      "opposite": {
+        "both": 16,
+        "changed": 6,
+        "constant_trios": 34,
+        "correct": 35,
+        "in_palette": 108,
+        "mean_nll": 1.7388830968627222,
+        "restricted": 35
+      },
+      "path": {
+        "both": 19,
+        "changed": 10,
+        "constant_trios": 26,
+        "correct": 46,
+        "in_palette": 108,
+        "mean_nll": 1.3646930928031604,
+        "restricted": 46
+      },
+      "reverse": {
+        "both": 17,
+        "changed": 11,
+        "constant_trios": 29,
+        "correct": 41,
+        "in_palette": 108,
+        "mean_nll": 1.544481859576923,
+        "restricted": 41
+      },
+      "semantic": {
+        "both": 30,
+        "changed": 4,
+        "constant_trios": 6,
+        "correct": 64,
+        "in_palette": 108,
+        "mean_nll": 0.9467202301516577,
+        "restricted": 64
+      },
+      "text": {
+        "both": 30,
+        "changed": 4,
+        "constant_trios": 6,
+        "correct": 64,
+        "in_palette": 108,
+        "mean_nll": 0.9467202301516577,
+        "restricted": 64
+      },
+      "unrelated": {
+        "both": 2,
+        "changed": 9,
+        "constant_trios": 30,
+        "correct": 6,
+        "in_palette": 21,
+        "mean_nll": 4.5356134799895464,
+        "restricted": 37
+      }
+    }
+  },
+  "same_word_as_kv": {
+    "cold": 87,
+    "git": 59,
+    "kv": 108,
+    "literal": 58,
+    "lookup": 33,
+    "none": 0,
+    "notes_only": 50,
+    "observed_git": 58,
+    "opposite": 102,
+    "path": 59,
+    "reverse": 60,
+    "semantic": 58,
+    "text": 58,
+    "unrelated": 0
+  },
+  "semantic_exact": 36,
+  "semantic_identical": 216,
+  "tests": {
+    "final git vs kv": {
+      "defeats": 3,
+      "fixes": 14,
+      "holm": 1.0,
+      "losses": 18,
+      "p": 0.25,
+      "ties": 15,
+      "wins": 0
+    },
+    "final git vs lookup": {
+      "defeats": 0,
+      "fixes": 17,
+      "holm": 1.0,
+      "losses": 14,
+      "p": 0.25,
+      "ties": 15,
+      "wins": 3
+    },
+    "final git vs notes_only": {
+      "defeats": 6,
+      "fixes": 5,
+      "holm": 1.0,
+      "losses": 9,
+      "p": 0.2890625,
+      "ties": 10,
+      "wins": 2
+    },
+    "final git vs reverse": {
+      "defeats": 0,
+      "fixes": 10,
+      "holm": 1.0,
+      "losses": 9,
+      "p": 1.0,
+      "ties": 17,
+      "wins": 1
+    },
+    "final git vs text": {
+      "defeats": 2,
+      "fixes": 21,
+      "holm": 1.0,
+      "losses": 20,
+      "p": 1.0,
+      "ties": 13,
+      "wins": 3
+    },
+    "final kv vs none": {
+      "defeats": 0,
+      "fixes": 40,
+      "holm": 6.866455078125e-05,
+      "losses": 0,
+      "p": 7.62939453125e-06,
+      "ties": 0,
+      "wins": 18
+    },
+    "final kv vs opposite": {
+      "defeats": 0,
+      "fixes": 5,
+      "holm": 1.0,
+      "losses": 0,
+      "p": 0.25,
+      "ties": 15,
+      "wins": 3
+    },
+    "final kv vs unrelated": {
+      "defeats": 0,
+      "fixes": 40,
+      "holm": 6.866455078125e-05,
+      "losses": 1,
+      "p": 7.62939453125e-06,
+      "ties": 0,
+      "wins": 18
+    },
+    "starting kv vs unrelated": {
+      "defeats": 0,
+      "fixes": 33,
+      "holm": 0.000213623046875,
+      "losses": 4,
+      "p": 3.0517578125e-05,
+      "ties": 2,
+      "wins": 16
+    }
+  },
+  "worlds": 18
+}
