@@ -129,7 +129,6 @@ def tests(predictions, labels):
     return out
 
 
-
 def score(folder):
     stamp = load(folder, "lock.json")
     games = check_split(stamp)
@@ -193,7 +192,7 @@ def main():
     result = score(args.folder)
     if args.replay:
         replay = manifest(args.replay)
-        original = manifest(args.folder)
+        original = (manifest(args.folder) if args.write else load(args.folder, "replay.json"))
         check(len(replay) == 156 and original == replay, "byte replay")
         check(score(args.replay) == result, "score replay")
         print(len(replay), "matching files", sum(x["bytes"] for x in replay.values()), "bytes")
@@ -204,7 +203,9 @@ def main():
     else:
         check(load(args.folder, "summary.json") == result, "summary")
         recorded = load(args.folder, "replay.json")
-        for name, record in manifest(args.folder).items():
+        present = manifest(args.folder)
+        check(set(present) == {key for key in recorded if not key.endswith(".npz")}, "evidence coverage")
+        for name, record in present.items():
             check(record == recorded[name], name)
     print("Verified", len(result["tests"]), "paired contrasts", result["worlds"], "worlds",
           len(ARMS), "arms")

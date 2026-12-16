@@ -1,0 +1,266 @@
+{
+  "commit": "b3dcf7e41de9d2f3000f89b6436453eab97ad995",
+  "conditions": {
+    "git.cache.all.same": {
+      "both": 3,
+      "changed": 15,
+      "constant_trios": 36,
+      "correct": 36,
+      "followed": 60,
+      "mean_nll": 1.8038692466086812,
+      "restricted": 36,
+      "supplied_correct": 36
+    },
+    "git.cache.all.twin": {
+      "both": 1,
+      "changed": 15,
+      "constant_trios": 35,
+      "correct": 35,
+      "followed": 61,
+      "mean_nll": 1.803393899704571,
+      "restricted": 35,
+      "supplied_correct": 38
+    },
+    "git.cache.last.same": {
+      "both": 3,
+      "changed": 10,
+      "constant_trios": 15,
+      "correct": 39,
+      "followed": 83,
+      "mean_nll": 1.8146983426478174,
+      "restricted": 39,
+      "supplied_correct": 36
+    },
+    "git.cache.last.twin": {
+      "both": 2,
+      "changed": 10,
+      "constant_trios": 15,
+      "correct": 36,
+      "followed": 83,
+      "mean_nll": 1.773440854416953,
+      "restricted": 36,
+      "supplied_correct": 38
+    },
+    "git.cache.one.same": {
+      "both": 4,
+      "changed": 20,
+      "constant_trios": 4,
+      "correct": 36,
+      "followed": 106,
+      "mean_nll": 1.9842767162696906,
+      "restricted": 36,
+      "supplied_correct": 36
+    },
+    "git.cache.one.twin": {
+      "both": 6,
+      "changed": 20,
+      "constant_trios": 4,
+      "correct": 38,
+      "followed": 106,
+      "mean_nll": 1.8678549090572805,
+      "restricted": 38,
+      "supplied_correct": 38
+    },
+    "git.prompt.all.same": {
+      "both": 4,
+      "changed": 19,
+      "constant_trios": 15,
+      "correct": 40,
+      "followed": 82,
+      "mean_nll": 3.0469005665293447,
+      "restricted": 40,
+      "supplied_correct": 36
+    },
+    "git.prompt.all.twin": {
+      "both": 2,
+      "changed": 19,
+      "constant_trios": 15,
+      "correct": 33,
+      "followed": 82,
+      "mean_nll": 3.0173476200930223,
+      "restricted": 33,
+      "supplied_correct": 38
+    },
+    "git.prompt.last.same": {
+      "both": 4,
+      "changed": 18,
+      "constant_trios": 6,
+      "correct": 37,
+      "followed": 102,
+      "mean_nll": 3.1422260426743716,
+      "restricted": 37,
+      "supplied_correct": 36
+    },
+    "git.prompt.last.twin": {
+      "both": 5,
+      "changed": 18,
+      "constant_trios": 6,
+      "correct": 38,
+      "followed": 102,
+      "mean_nll": 3.0800928829617247,
+      "restricted": 38,
+      "supplied_correct": 38
+    },
+    "git.prompt.one.same": {
+      "both": 4,
+      "changed": 20,
+      "constant_trios": 4,
+      "correct": 36,
+      "followed": 108,
+      "mean_nll": 4.7113198264743446,
+      "restricted": 36,
+      "supplied_correct": 36
+    },
+    "git.prompt.one.twin": {
+      "both": 6,
+      "changed": 20,
+      "constant_trios": 4,
+      "correct": 38,
+      "followed": 108,
+      "mean_nll": 4.481887005295397,
+      "restricted": 38,
+      "supplied_correct": 38
+    },
+    "observed_git.cache.all.same": {
+      "both": 9,
+      "changed": 35,
+      "constant_trios": 28,
+      "correct": 43,
+      "followed": 43,
+      "mean_nll": 1.1910846011230238,
+      "restricted": 43,
+      "supplied_correct": 108
+    },
+    "observed_git.cache.all.twin": {
+      "both": 2,
+      "changed": 35,
+      "constant_trios": 28,
+      "correct": 29,
+      "followed": 43,
+      "mean_nll": 1.5158937413383413,
+      "restricted": 29,
+      "supplied_correct": 0
+    },
+    "observed_git.cache.last.same": {
+      "both": 26,
+      "changed": 38,
+      "constant_trios": 5,
+      "correct": 79,
+      "followed": 79,
+      "mean_nll": 0.7716277187897099,
+      "restricted": 79,
+      "supplied_correct": 108
+    },
+    "observed_git.cache.last.twin": {
+      "both": 0,
+      "changed": 38,
+      "constant_trios": 6,
+      "correct": 14,
+      "followed": 78,
+      "mean_nll": 1.8010110143158171,
+      "restricted": 14,
+      "supplied_correct": 0
+    },
+    "observed_git.cache.one.same": {
+      "both": 51,
+      "changed": 53,
+      "constant_trios": 0,
+      "correct": 105,
+      "followed": 105,
+      "mean_nll": 0.37657759709421684,
+      "restricted": 105,
+      "supplied_correct": 108
+    },
+    "observed_git.cache.one.twin": {
+      "both": 0,
+      "changed": 53,
+      "constant_trios": 0,
+      "correct": 1,
+      "followed": 105,
+      "mean_nll": 2.6964007991331593,
+      "restricted": 1,
+      "supplied_correct": 0
+    },
+    "observed_git.prompt.all.same": {
+      "both": 33,
+      "changed": 47,
+      "constant_trios": 2,
+      "correct": 75,
+      "followed": 75,
+      "mean_nll": 0.6543517176544776,
+      "restricted": 75,
+      "supplied_correct": 108
+    },
+    "observed_git.prompt.all.twin": {
+      "both": 0,
+      "changed": 47,
+      "constant_trios": 2,
+      "correct": 19,
+      "followed": 75,
+      "mean_nll": 2.5664388028283915,
+      "restricted": 19,
+      "supplied_correct": 0
+    },
+    "observed_git.prompt.last.same": {
+      "both": 52,
+      "changed": 53,
+      "constant_trios": 0,
+      "correct": 106,
+      "followed": 106,
+      "mean_nll": 0.21263305798034976,
+      "restricted": 106,
+      "supplied_correct": 108
+    },
+    "observed_git.prompt.last.twin": {
+      "both": 0,
+      "changed": 53,
+      "constant_trios": 0,
+      "correct": 1,
+      "followed": 106,
+      "mean_nll": 3.4060463463818587,
+      "restricted": 1,
+      "supplied_correct": 0
+    },
+    "observed_git.prompt.one.same": {
+      "both": 54,
+      "changed": 54,
+      "constant_trios": 0,
+      "correct": 108,
+      "followed": 108,
+      "mean_nll": 0.0346553560467092,
+      "restricted": 108,
+      "supplied_correct": 108
+    },
+    "observed_git.prompt.one.twin": {
+      "both": 0,
+      "changed": 54,
+      "constant_trios": 0,
+      "correct": 0,
+      "followed": 108,
+      "mean_nll": 7.113096744925888,
+      "restricted": 0,
+      "supplied_correct": 0
+    }
+  },
+  "main_token_agreement": {
+    "git": 108,
+    "literal": 108,
+    "notes_only": 108,
+    "observed_git": 108,
+    "reverse": 108
+  },
+  "pre_run_bundle_sha256": "a3e09dc8cff0fb044ab5fa5628607059a7f21acefa19cafb02ec25658a7269d8",
+  "witnesses": {
+    "both_nonzero": 0,
+    "complete_tables": [
+      0,
+      0
+    ],
+    "higher_weight": [
+      16,
+      2
+    ],
+    "other_step_correct": 47,
+    "retained_step_correct": 38
+  }
+}
