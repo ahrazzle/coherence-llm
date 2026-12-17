@@ -1,0 +1,2588 @@
+{
+  "cases": [
+    {
+      "choices": {
+        "git": [
+          "green",
+          "red",
+          "white",
+          "blue"
+        ],
+        "mean_first_git": [
+          "green",
+          "red",
+          "white",
+          "blue"
+        ],
+        "single_0": [
+          "green",
+          "red",
+          "white",
+          "blue"
+        ],
+        "single_1": [
+          "green",
+          "red",
+          "white",
+          "blue"
+        ],
+        "table": [
+          "green",
+          "red",
+          "white",
+          "blue"
+        ]
+      },
+      "truth": [
+        "green",
+        "red",
+        "white",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "white",
+          "blue",
+          "green",
+          "red"
+        ],
+        "mean_first_git": [
+          "white",
+          "blue",
+          "green",
+          "red"
+        ],
+        "single_0": [
+          "white",
+          "blue",
+          "green",
+          "red"
+        ],
+        "single_1": [
+          "white",
+          "blue",
+          "green",
+          "red"
+        ],
+        "table": [
+          "white",
+          "blue",
+          "green",
+          "red"
+        ]
+      },
+      "truth": [
+        "white",
+        "blue",
+        "green",
+        "red"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "white",
+          "blue",
+          "red",
+          "red"
+        ],
+        "mean_first_git": [
+          "red",
+          "green",
+          "blue",
+          "blue"
+        ],
+        "single_0": [
+          "red",
+          "blue",
+          "green",
+          "green"
+        ],
+        "single_1": [
+          "white",
+          "blue",
+          "red",
+          "red"
+        ],
+        "table": [
+          "red",
+          "green",
+          "blue",
+          "blue"
+        ]
+      },
+      "truth": [
+        "red",
+        "green",
+        "white",
+        "white"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "white",
+          "blue",
+          "red",
+          "red"
+        ],
+        "mean_first_git": [
+          "green",
+          "white",
+          "blue",
+          "blue"
+        ],
+        "single_0": [
+          "white",
+          "green",
+          "blue",
+          "blue"
+        ],
+        "single_1": [
+          "white",
+          "blue",
+          "red",
+          "red"
+        ],
+        "table": [
+          "green",
+          "white",
+          "blue",
+          "blue"
+        ]
+      },
+      "truth": [
+        "green",
+        "red",
+        "blue",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ],
+        "mean_first_git": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ],
+        "single_0": [
+          "red",
+          "green",
+          "blue",
+          "white"
+        ],
+        "single_1": [
+          "blue",
+          "green",
+          "red",
+          "white"
+        ],
+        "table": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ]
+      },
+      "truth": [
+        "red",
+        "white",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "blue",
+          "red",
+          "green",
+          "white"
+        ],
+        "mean_first_git": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ],
+        "single_0": [
+          "blue",
+          "red",
+          "green",
+          "white"
+        ],
+        "single_1": [
+          "blue",
+          "green",
+          "red",
+          "white"
+        ],
+        "table": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ]
+      },
+      "truth": [
+        "green",
+        "blue",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "red",
+          "blue",
+          "green",
+          "red"
+        ],
+        "mean_first_git": [
+          "white",
+          "green",
+          "red",
+          "white"
+        ],
+        "single_0": [
+          "red",
+          "white",
+          "green",
+          "red"
+        ],
+        "single_1": [
+          "green",
+          "red",
+          "blue",
+          "green"
+        ],
+        "table": [
+          "white",
+          "green",
+          "red",
+          "white"
+        ]
+      },
+      "truth": [
+        "blue",
+        "green",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "white",
+          "blue",
+          "red"
+        ],
+        "mean_first_git": [
+          "blue",
+          "red",
+          "green",
+          "blue"
+        ],
+        "single_0": [
+          "green",
+          "white",
+          "blue",
+          "green"
+        ],
+        "single_1": [
+          "green",
+          "red",
+          "blue",
+          "green"
+        ],
+        "table": [
+          "blue",
+          "red",
+          "green",
+          "blue"
+        ]
+      },
+      "truth": [
+        "white",
+        "red",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "red",
+          "white",
+          "green",
+          "blue"
+        ],
+        "mean_first_git": [
+          "red",
+          "white",
+          "green",
+          "blue"
+        ],
+        "single_0": [
+          "red",
+          "white",
+          "green",
+          "blue"
+        ],
+        "single_1": [
+          "red",
+          "white",
+          "blue",
+          "green"
+        ],
+        "table": [
+          "red",
+          "white",
+          "green",
+          "blue"
+        ]
+      },
+      "truth": [
+        "red",
+        "white",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "white",
+          "red",
+          "blue",
+          "green"
+        ],
+        "mean_first_git": [
+          "white",
+          "red",
+          "blue",
+          "green"
+        ],
+        "single_0": [
+          "white",
+          "red",
+          "blue",
+          "green"
+        ],
+        "single_1": [
+          "red",
+          "white",
+          "blue",
+          "green"
+        ],
+        "table": [
+          "white",
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "truth": [
+        "white",
+        "red",
+        "blue",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "red",
+          "green",
+          "white",
+          "red"
+        ],
+        "mean_first_git": [
+          "red",
+          "green",
+          "white",
+          "red"
+        ],
+        "single_0": [
+          "red",
+          "green",
+          "white",
+          "red"
+        ],
+        "single_1": [
+          "white",
+          "red",
+          "green",
+          "white"
+        ],
+        "table": [
+          "red",
+          "green",
+          "white",
+          "red"
+        ]
+      },
+      "truth": [
+        "green",
+        "red",
+        "white",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "white",
+          "red",
+          "green",
+          "white"
+        ],
+        "mean_first_git": [
+          "white",
+          "red",
+          "green",
+          "white"
+        ],
+        "single_0": [
+          "white",
+          "red",
+          "green",
+          "white"
+        ],
+        "single_1": [
+          "red",
+          "white",
+          "blue",
+          "red"
+        ],
+        "table": [
+          "white",
+          "red",
+          "green",
+          "white"
+        ]
+      },
+      "truth": [
+        "white",
+        "blue",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "white",
+          "green",
+          "blue",
+          "green"
+        ],
+        "mean_first_git": [
+          "white",
+          "green",
+          "blue",
+          "red"
+        ],
+        "single_0": [
+          "white",
+          "green",
+          "blue",
+          "red"
+        ],
+        "single_1": [
+          "red",
+          "blue",
+          "white",
+          "green"
+        ],
+        "table": [
+          "white",
+          "green",
+          "blue",
+          "red"
+        ]
+      },
+      "truth": [
+        "white",
+        "green",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "blue",
+          "red",
+          "white",
+          "green"
+        ],
+        "mean_first_git": [
+          "blue",
+          "red",
+          "white",
+          "green"
+        ],
+        "single_0": [
+          "blue",
+          "red",
+          "white",
+          "green"
+        ],
+        "single_1": [
+          "white",
+          "blue",
+          "green",
+          "red"
+        ],
+        "table": [
+          "blue",
+          "red",
+          "white",
+          "green"
+        ]
+      },
+      "truth": [
+        "blue",
+        "red",
+        "white",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "green",
+          "white",
+          "red"
+        ],
+        "mean_first_git": [
+          "red",
+          "red",
+          "white",
+          "green"
+        ],
+        "single_0": [
+          "green",
+          "green",
+          "white",
+          "blue"
+        ],
+        "single_1": [
+          "green",
+          "green",
+          "white",
+          "blue"
+        ],
+        "table": [
+          "red",
+          "red",
+          "white",
+          "green"
+        ]
+      },
+      "truth": [
+        "green",
+        "green",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "green",
+          "red",
+          "blue"
+        ],
+        "mean_first_git": [
+          "red",
+          "red",
+          "blue",
+          "white"
+        ],
+        "single_0": [
+          "white",
+          "white",
+          "red",
+          "blue"
+        ],
+        "single_1": [
+          "red",
+          "red",
+          "white",
+          "green"
+        ],
+        "table": [
+          "red",
+          "red",
+          "blue",
+          "white"
+        ]
+      },
+      "truth": [
+        "red",
+        "red",
+        "blue",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "blue",
+          "white",
+          "green",
+          "red"
+        ],
+        "mean_first_git": [
+          "blue",
+          "red",
+          "white",
+          "green"
+        ],
+        "single_0": [
+          "red",
+          "white",
+          "blue",
+          "green"
+        ],
+        "single_1": [
+          "blue",
+          "white",
+          "green",
+          "red"
+        ],
+        "table": [
+          "blue",
+          "red",
+          "white",
+          "green"
+        ]
+      },
+      "truth": [
+        "white",
+        "blue",
+        "green",
+        "red"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "blue",
+          "green",
+          "red",
+          "white"
+        ],
+        "mean_first_git": [
+          "red",
+          "blue",
+          "green",
+          "white"
+        ],
+        "single_0": [
+          "green",
+          "blue",
+          "white",
+          "red"
+        ],
+        "single_1": [
+          "blue",
+          "green",
+          "red",
+          "white"
+        ],
+        "table": [
+          "red",
+          "blue",
+          "green",
+          "white"
+        ]
+      },
+      "truth": [
+        "red",
+        "green",
+        "blue",
+        "white"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "red",
+          "white",
+          "green"
+        ],
+        "mean_first_git": [
+          "green",
+          "red",
+          "white",
+          "green"
+        ],
+        "single_0": [
+          "green",
+          "red",
+          "white",
+          "green"
+        ],
+        "single_1": [
+          "blue",
+          "green",
+          "white",
+          "blue"
+        ],
+        "table": [
+          "green",
+          "red",
+          "white",
+          "green"
+        ]
+      },
+      "truth": [
+        "green",
+        "red",
+        "white",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "blue",
+          "white",
+          "red",
+          "blue"
+        ],
+        "mean_first_git": [
+          "blue",
+          "white",
+          "red",
+          "blue"
+        ],
+        "single_0": [
+          "blue",
+          "white",
+          "red",
+          "blue"
+        ],
+        "single_1": [
+          "blue",
+          "green",
+          "white",
+          "blue"
+        ],
+        "table": [
+          "blue",
+          "white",
+          "red",
+          "blue"
+        ]
+      },
+      "truth": [
+        "blue",
+        "white",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "blue",
+          "white",
+          "red"
+        ],
+        "mean_first_git": [
+          "red",
+          "green",
+          "white",
+          "blue"
+        ],
+        "single_0": [
+          "red",
+          "white",
+          "blue",
+          "green"
+        ],
+        "single_1": [
+          "green",
+          "blue",
+          "white",
+          "red"
+        ],
+        "table": [
+          "red",
+          "green",
+          "white",
+          "blue"
+        ]
+      },
+      "truth": [
+        "green",
+        "red",
+        "white",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "white",
+          "blue",
+          "red",
+          "green"
+        ],
+        "mean_first_git": [
+          "blue",
+          "white",
+          "green",
+          "red"
+        ],
+        "single_0": [
+          "red",
+          "white",
+          "blue",
+          "green"
+        ],
+        "single_1": [
+          "white",
+          "blue",
+          "red",
+          "green"
+        ],
+        "table": [
+          "blue",
+          "white",
+          "green",
+          "red"
+        ]
+      },
+      "truth": [
+        "blue",
+        "white",
+        "red",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "red",
+          "white",
+          "blue",
+          "red"
+        ],
+        "mean_first_git": [
+          "red",
+          "white",
+          "green",
+          "red"
+        ],
+        "single_0": [
+          "red",
+          "white",
+          "green",
+          "red"
+        ],
+        "single_1": [
+          "red",
+          "green",
+          "blue",
+          "red"
+        ],
+        "table": [
+          "red",
+          "white",
+          "green",
+          "red"
+        ]
+      },
+      "truth": [
+        "red",
+        "white",
+        "green",
+        "red"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "blue",
+          "blue",
+          "green"
+        ],
+        "mean_first_git": [
+          "green",
+          "blue",
+          "red",
+          "green"
+        ],
+        "single_0": [
+          "green",
+          "blue",
+          "red",
+          "green"
+        ],
+        "single_1": [
+          "red",
+          "green",
+          "blue",
+          "red"
+        ],
+        "table": [
+          "green",
+          "blue",
+          "red",
+          "green"
+        ]
+      },
+      "truth": [
+        "green",
+        "blue",
+        "red",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "white",
+          "red",
+          "green",
+          "green"
+        ],
+        "mean_first_git": [
+          "white",
+          "blue",
+          "green",
+          "red"
+        ],
+        "single_0": [
+          "white",
+          "blue",
+          "red",
+          "green"
+        ],
+        "single_1": [
+          "white",
+          "red",
+          "blue",
+          "green"
+        ],
+        "table": [
+          "white",
+          "blue",
+          "green",
+          "red"
+        ]
+      },
+      "truth": [
+        "white",
+        "blue",
+        "green",
+        "red"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "white",
+          "red",
+          "blue",
+          "green"
+        ],
+        "mean_first_git": [
+          "blue",
+          "white",
+          "red",
+          "green"
+        ],
+        "single_0": [
+          "blue",
+          "red",
+          "white",
+          "green"
+        ],
+        "single_1": [
+          "white",
+          "red",
+          "blue",
+          "green"
+        ],
+        "table": [
+          "blue",
+          "white",
+          "red",
+          "green"
+        ]
+      },
+      "truth": [
+        "blue",
+        "white",
+        "red",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "blue",
+          "red",
+          "blue",
+          "green"
+        ],
+        "mean_first_git": [
+          "blue",
+          "red",
+          "blue",
+          "green"
+        ],
+        "single_0": [
+          "blue",
+          "red",
+          "blue",
+          "green"
+        ],
+        "single_1": [
+          "blue",
+          "red",
+          "blue",
+          "green"
+        ],
+        "table": [
+          "blue",
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "truth": [
+        "blue",
+        "red",
+        "blue",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "white",
+          "green",
+          "blue"
+        ],
+        "mean_first_git": [
+          "green",
+          "white",
+          "green",
+          "blue"
+        ],
+        "single_0": [
+          "green",
+          "white",
+          "green",
+          "blue"
+        ],
+        "single_1": [
+          "green",
+          "white",
+          "green",
+          "blue"
+        ],
+        "table": [
+          "green",
+          "white",
+          "green",
+          "blue"
+        ]
+      },
+      "truth": [
+        "green",
+        "white",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "blue",
+          "red",
+          "green",
+          "white"
+        ],
+        "mean_first_git": [
+          "blue",
+          "red",
+          "white",
+          "green"
+        ],
+        "single_0": [
+          "red",
+          "blue",
+          "white",
+          "green"
+        ],
+        "single_1": [
+          "blue",
+          "red",
+          "green",
+          "white"
+        ],
+        "table": [
+          "blue",
+          "red",
+          "white",
+          "green"
+        ]
+      },
+      "truth": [
+        "blue",
+        "red",
+        "white",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ],
+        "mean_first_git": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ],
+        "single_0": [
+          "red",
+          "white",
+          "green",
+          "blue"
+        ],
+        "single_1": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ],
+        "table": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ]
+      },
+      "truth": [
+        "green",
+        "white",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "green",
+          "blue",
+          "white"
+        ],
+        "mean_first_git": [
+          "red",
+          "red",
+          "blue",
+          "green"
+        ],
+        "single_0": [
+          "red",
+          "red",
+          "green",
+          "white"
+        ],
+        "single_1": [
+          "green",
+          "green",
+          "blue",
+          "white"
+        ],
+        "table": [
+          "red",
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "truth": [
+        "red",
+        "red",
+        "blue",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "green",
+          "red",
+          "blue"
+        ],
+        "mean_first_git": [
+          "white",
+          "white",
+          "green",
+          "blue"
+        ],
+        "single_0": [
+          "red",
+          "red",
+          "green",
+          "white"
+        ],
+        "single_1": [
+          "green",
+          "green",
+          "red",
+          "blue"
+        ],
+        "table": [
+          "white",
+          "white",
+          "green",
+          "blue"
+        ]
+      },
+      "truth": [
+        "white",
+        "white",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "blue",
+          "green",
+          "white",
+          "red"
+        ],
+        "mean_first_git": [
+          "blue",
+          "green",
+          "white",
+          "red"
+        ],
+        "single_0": [
+          "blue",
+          "green",
+          "white",
+          "red"
+        ],
+        "single_1": [
+          "blue",
+          "green",
+          "white",
+          "red"
+        ],
+        "table": [
+          "blue",
+          "green",
+          "white",
+          "red"
+        ]
+      },
+      "truth": [
+        "white",
+        "green",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "white",
+          "green",
+          "white",
+          "red"
+        ],
+        "mean_first_git": [
+          "white",
+          "green",
+          "red",
+          "blue"
+        ],
+        "single_0": [
+          "blue",
+          "green",
+          "white",
+          "red"
+        ],
+        "single_1": [
+          "white",
+          "green",
+          "red",
+          "blue"
+        ],
+        "table": [
+          "white",
+          "green",
+          "red",
+          "blue"
+        ]
+      },
+      "truth": [
+        "green",
+        "white",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "blue",
+          "blue",
+          "white"
+        ],
+        "mean_first_git": [
+          "red",
+          "blue",
+          "blue",
+          "white"
+        ],
+        "single_0": [
+          "red",
+          "blue",
+          "blue",
+          "green"
+        ],
+        "single_1": [
+          "green",
+          "blue",
+          "blue",
+          "white"
+        ],
+        "table": [
+          "red",
+          "blue",
+          "blue",
+          "white"
+        ]
+      },
+      "truth": [
+        "blue",
+        "red",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "blue",
+          "red",
+          "red",
+          "green"
+        ],
+        "mean_first_git": [
+          "white",
+          "blue",
+          "blue",
+          "green"
+        ],
+        "single_0": [
+          "red",
+          "blue",
+          "blue",
+          "green"
+        ],
+        "single_1": [
+          "white",
+          "red",
+          "red",
+          "green"
+        ],
+        "table": [
+          "white",
+          "blue",
+          "blue",
+          "green"
+        ]
+      },
+      "truth": [
+        "red",
+        "blue",
+        "blue",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "red",
+          "blue",
+          "green",
+          "white"
+        ],
+        "mean_first_git": [
+          "red",
+          "green",
+          "white",
+          "blue"
+        ],
+        "single_0": [
+          "red",
+          "blue",
+          "green",
+          "white"
+        ],
+        "single_1": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ],
+        "table": [
+          "red",
+          "green",
+          "white",
+          "blue"
+        ]
+      },
+      "truth": [
+        "red",
+        "green",
+        "blue",
+        "white"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "blue",
+          "green",
+          "red",
+          "white"
+        ],
+        "mean_first_git": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ],
+        "single_0": [
+          "blue",
+          "green",
+          "red",
+          "white"
+        ],
+        "single_1": [
+          "green",
+          "blue",
+          "white",
+          "red"
+        ],
+        "table": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ]
+      },
+      "truth": [
+        "blue",
+        "white",
+        "red",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "white",
+          "white",
+          "red",
+          "blue"
+        ],
+        "mean_first_git": [
+          "blue",
+          "blue",
+          "red",
+          "green"
+        ],
+        "single_0": [
+          "white",
+          "white",
+          "green",
+          "blue"
+        ],
+        "single_1": [
+          "white",
+          "white",
+          "red",
+          "blue"
+        ],
+        "table": [
+          "blue",
+          "blue",
+          "red",
+          "green"
+        ]
+      },
+      "truth": [
+        "white",
+        "white",
+        "red",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "red",
+          "red",
+          "green",
+          "blue"
+        ],
+        "mean_first_git": [
+          "red",
+          "red",
+          "white",
+          "green"
+        ],
+        "single_0": [
+          "white",
+          "white",
+          "green",
+          "blue"
+        ],
+        "single_1": [
+          "red",
+          "red",
+          "green",
+          "blue"
+        ],
+        "table": [
+          "red",
+          "red",
+          "white",
+          "green"
+        ]
+      },
+      "truth": [
+        "blue",
+        "blue",
+        "green",
+        "red"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "red",
+          "green",
+          "white",
+          "blue"
+        ],
+        "mean_first_git": [
+          "red",
+          "blue",
+          "white",
+          "green"
+        ],
+        "single_0": [
+          "white",
+          "blue",
+          "red",
+          "green"
+        ],
+        "single_1": [
+          "red",
+          "green",
+          "white",
+          "blue"
+        ],
+        "table": [
+          "red",
+          "blue",
+          "white",
+          "green"
+        ]
+      },
+      "truth": [
+        "red",
+        "green",
+        "white",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "blue",
+          "white",
+          "green",
+          "red"
+        ],
+        "mean_first_git": [
+          "blue",
+          "white",
+          "red",
+          "green"
+        ],
+        "single_0": [
+          "white",
+          "blue",
+          "red",
+          "green"
+        ],
+        "single_1": [
+          "blue",
+          "white",
+          "green",
+          "red"
+        ],
+        "table": [
+          "blue",
+          "white",
+          "red",
+          "green"
+        ]
+      },
+      "truth": [
+        "blue",
+        "white",
+        "green",
+        "red"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "white",
+          "blue",
+          "blue",
+          "green"
+        ],
+        "mean_first_git": [
+          "white",
+          "blue",
+          "blue",
+          "red"
+        ],
+        "single_0": [
+          "white",
+          "blue",
+          "blue",
+          "green"
+        ],
+        "single_1": [
+          "green",
+          "white",
+          "white",
+          "blue"
+        ],
+        "table": [
+          "white",
+          "blue",
+          "blue",
+          "red"
+        ]
+      },
+      "truth": [
+        "white",
+        "red",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "red",
+          "blue",
+          "blue",
+          "white"
+        ],
+        "mean_first_git": [
+          "green",
+          "blue",
+          "blue",
+          "white"
+        ],
+        "single_0": [
+          "red",
+          "blue",
+          "blue",
+          "white"
+        ],
+        "single_1": [
+          "white",
+          "green",
+          "green",
+          "red"
+        ],
+        "table": [
+          "green",
+          "blue",
+          "blue",
+          "white"
+        ]
+      },
+      "truth": [
+        "green",
+        "blue",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "blue",
+          "white",
+          "red",
+          "green"
+        ],
+        "mean_first_git": [
+          "blue",
+          "white",
+          "red",
+          "green"
+        ],
+        "single_0": [
+          "blue",
+          "white",
+          "red",
+          "green"
+        ],
+        "single_1": [
+          "blue",
+          "white",
+          "red",
+          "green"
+        ],
+        "table": [
+          "blue",
+          "white",
+          "red",
+          "green"
+        ]
+      },
+      "truth": [
+        "blue",
+        "red",
+        "white",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ],
+        "mean_first_git": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ],
+        "single_0": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ],
+        "single_1": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ],
+        "table": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ]
+      },
+      "truth": [
+        "green",
+        "white",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "blue",
+          "blue",
+          "green",
+          "white"
+        ],
+        "mean_first_git": [
+          "blue",
+          "blue",
+          "red",
+          "green"
+        ],
+        "single_0": [
+          "blue",
+          "blue",
+          "white",
+          "green"
+        ],
+        "single_1": [
+          "blue",
+          "blue",
+          "green",
+          "white"
+        ],
+        "table": [
+          "blue",
+          "blue",
+          "red",
+          "green"
+        ]
+      },
+      "truth": [
+        "white",
+        "white",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "white",
+          "white",
+          "red",
+          "blue"
+        ],
+        "mean_first_git": [
+          "white",
+          "white",
+          "red",
+          "blue"
+        ],
+        "single_0": [
+          "blue",
+          "blue",
+          "white",
+          "green"
+        ],
+        "single_1": [
+          "white",
+          "white",
+          "red",
+          "blue"
+        ],
+        "table": [
+          "white",
+          "white",
+          "red",
+          "blue"
+        ]
+      },
+      "truth": [
+        "green",
+        "green",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "red",
+          "green",
+          "white",
+          "blue"
+        ],
+        "mean_first_git": [
+          "red",
+          "green",
+          "white",
+          "blue"
+        ],
+        "single_0": [
+          "red",
+          "blue",
+          "white",
+          "green"
+        ],
+        "single_1": [
+          "red",
+          "green",
+          "white",
+          "blue"
+        ],
+        "table": [
+          "red",
+          "green",
+          "white",
+          "blue"
+        ]
+      },
+      "truth": [
+        "blue",
+        "green",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ],
+        "mean_first_git": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ],
+        "single_0": [
+          "white",
+          "green",
+          "red",
+          "blue"
+        ],
+        "single_1": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ],
+        "table": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ]
+      },
+      "truth": [
+        "green",
+        "blue",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "white",
+          "white",
+          "red",
+          "white"
+        ],
+        "mean_first_git": [
+          "red",
+          "white",
+          "blue",
+          "white"
+        ],
+        "single_0": [
+          "white",
+          "blue",
+          "red",
+          "blue"
+        ],
+        "single_1": [
+          "white",
+          "red",
+          "blue",
+          "red"
+        ],
+        "table": [
+          "red",
+          "white",
+          "blue",
+          "white"
+        ]
+      },
+      "truth": [
+        "white",
+        "blue",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "red",
+          "white",
+          "green",
+          "white"
+        ],
+        "mean_first_git": [
+          "red",
+          "white",
+          "blue",
+          "white"
+        ],
+        "single_0": [
+          "blue",
+          "white",
+          "green",
+          "white"
+        ],
+        "single_1": [
+          "white",
+          "red",
+          "blue",
+          "red"
+        ],
+        "table": [
+          "red",
+          "white",
+          "blue",
+          "white"
+        ]
+      },
+      "truth": [
+        "blue",
+        "white",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "white",
+          "red",
+          "green",
+          "blue"
+        ],
+        "mean_first_git": [
+          "white",
+          "blue",
+          "green",
+          "red"
+        ],
+        "single_0": [
+          "white",
+          "red",
+          "green",
+          "blue"
+        ],
+        "single_1": [
+          "white",
+          "blue",
+          "green",
+          "red"
+        ],
+        "table": [
+          "white",
+          "blue",
+          "green",
+          "red"
+        ]
+      },
+      "truth": [
+        "red",
+        "blue",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "blue",
+          "green",
+          "red",
+          "white"
+        ],
+        "mean_first_git": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ],
+        "single_0": [
+          "blue",
+          "green",
+          "red",
+          "white"
+        ],
+        "single_1": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ],
+        "table": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ]
+      },
+      "truth": [
+        "green",
+        "white",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "red",
+          "blue",
+          "white",
+          "white"
+        ],
+        "mean_first_git": [
+          "red",
+          "green",
+          "blue",
+          "blue"
+        ],
+        "single_0": [
+          "red",
+          "blue",
+          "white",
+          "white"
+        ],
+        "single_1": [
+          "red",
+          "blue",
+          "white",
+          "white"
+        ],
+        "table": [
+          "red",
+          "green",
+          "blue",
+          "blue"
+        ]
+      },
+      "truth": [
+        "red",
+        "green",
+        "white",
+        "white"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "blue",
+          "white",
+          "white"
+        ],
+        "mean_first_git": [
+          "white",
+          "red",
+          "blue",
+          "blue"
+        ],
+        "single_0": [
+          "green",
+          "red",
+          "white",
+          "white"
+        ],
+        "single_1": [
+          "red",
+          "blue",
+          "white",
+          "white"
+        ],
+        "table": [
+          "white",
+          "red",
+          "blue",
+          "blue"
+        ]
+      },
+      "truth": [
+        "blue",
+        "white",
+        "green",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "white",
+          "green",
+          "blue",
+          "red"
+        ],
+        "mean_first_git": [
+          "white",
+          "green",
+          "blue",
+          "red"
+        ],
+        "single_0": [
+          "white",
+          "green",
+          "blue",
+          "red"
+        ],
+        "single_1": [
+          "white",
+          "green",
+          "red",
+          "blue"
+        ],
+        "table": [
+          "white",
+          "green",
+          "blue",
+          "red"
+        ]
+      },
+      "truth": [
+        "white",
+        "green",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ],
+        "mean_first_git": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ],
+        "single_0": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ],
+        "single_1": [
+          "white",
+          "green",
+          "red",
+          "blue"
+        ],
+        "table": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ]
+      },
+      "truth": [
+        "green",
+        "white",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "blue",
+          "green",
+          "red",
+          "blue"
+        ],
+        "mean_first_git": [
+          "red",
+          "green",
+          "blue",
+          "red"
+        ],
+        "single_0": [
+          "white",
+          "blue",
+          "green",
+          "white"
+        ],
+        "single_1": [
+          "blue",
+          "green",
+          "red",
+          "blue"
+        ],
+        "table": [
+          "red",
+          "green",
+          "blue",
+          "red"
+        ]
+      },
+      "truth": [
+        "blue",
+        "green",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "blue",
+          "white",
+          "green"
+        ],
+        "mean_first_git": [
+          "red",
+          "blue",
+          "white",
+          "red"
+        ],
+        "single_0": [
+          "blue",
+          "white",
+          "red",
+          "blue"
+        ],
+        "single_1": [
+          "green",
+          "blue",
+          "white",
+          "green"
+        ],
+        "table": [
+          "red",
+          "blue",
+          "white",
+          "red"
+        ]
+      },
+      "truth": [
+        "green",
+        "blue",
+        "white",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "red",
+          "blue",
+          "white"
+        ],
+        "mean_first_git": [
+          "blue",
+          "red",
+          "white",
+          "green"
+        ],
+        "single_0": [
+          "red",
+          "green",
+          "blue",
+          "white"
+        ],
+        "single_1": [
+          "green",
+          "red",
+          "blue",
+          "white"
+        ],
+        "table": [
+          "blue",
+          "red",
+          "white",
+          "green"
+        ]
+      },
+      "truth": [
+        "white",
+        "green",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "red",
+          "blue",
+          "white"
+        ],
+        "mean_first_git": [
+          "white",
+          "red",
+          "green",
+          "blue"
+        ],
+        "single_0": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ],
+        "single_1": [
+          "green",
+          "red",
+          "blue",
+          "white"
+        ],
+        "table": [
+          "white",
+          "red",
+          "green",
+          "blue"
+        ]
+      },
+      "truth": [
+        "blue",
+        "red",
+        "white",
+        "green"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "red",
+          "green",
+          "blue",
+          "blue"
+        ],
+        "mean_first_git": [
+          "blue",
+          "green",
+          "red",
+          "red"
+        ],
+        "single_0": [
+          "red",
+          "green",
+          "blue",
+          "blue"
+        ],
+        "single_1": [
+          "blue",
+          "green",
+          "red",
+          "red"
+        ],
+        "table": [
+          "blue",
+          "green",
+          "red",
+          "red"
+        ]
+      },
+      "truth": [
+        "white",
+        "green",
+        "blue",
+        "blue"
+      ]
+    },
+    {
+      "choices": {
+        "git": [
+          "green",
+          "red",
+          "white",
+          "white"
+        ],
+        "mean_first_git": [
+          "green",
+          "white",
+          "red",
+          "red"
+        ],
+        "single_0": [
+          "green",
+          "red",
+          "white",
+          "white"
+        ],
+        "single_1": [
+          "green",
+          "white",
+          "red",
+          "red"
+        ],
+        "table": [
+          "green",
+          "white",
+          "red",
+          "red"
+        ]
+      },
+      "truth": [
+        "red",
+        "blue",
+        "green",
+        "green"
+      ]
+    }
+  ],
+  "scope": "post hoc, four-color scores only",
+  "summary": {
+    "git": {
+      "correct": 134,
+      "matches_table": 143
+    },
+    "mean_first_git": {
+      "correct": 150,
+      "matches_table": 256
+    },
+    "single_0": {
+      "correct": 122,
+      "matches_table": 133
+    },
+    "single_1": {
+      "correct": 103,
+      "matches_table": 116
+    },
+    "table": {
+      "correct": 150,
+      "matches_table": 256
+    }
+  },
+  "tier": "PRELIMINARY / EXPLORATORY"
+}

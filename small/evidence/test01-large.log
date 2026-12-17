@@ -1,0 +1,9 @@
+worlds 4 8.5
+worlds 8 16.7
+worlds 12 24.7
+worlds 16 41.0
+worlds 20 51.6
+worlds 24 60.0
+worlds 28 69.3
+worlds 32 77.2
+{'stage': 'large', 'seconds': 77.382, 'peak_rss': 2932441088, 'platform': 'darwin', 'tokens': 28832}
