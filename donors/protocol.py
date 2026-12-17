@@ -12,7 +12,7 @@ ROOT = Path(".local/donors")
 SEEDS = {"dev": 3801051, "test": 8670223}
 N = {"dev": 1, "test": 16}
 DONORS = ("smol","qwen","liquid")
-ARMS = DONORS+("pooled","mean","vote")+tuple(k+"6" for k in DONORS)
+ARMS = DONORS+("pooled","mean","vote","action_mean")+tuple(k+"6" for k in DONORS)
 
 
 def signature(table,n):
