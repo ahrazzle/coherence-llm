@@ -85,7 +85,31 @@ def lifted(model,question_ids,keys,projection,boilerplate):
     tokens,field=focus(question_ids,boilerplate)
     cues=model.model.embed_tokens(tokens)
     tags=torch.cat(keys,dim=-1).double()@projection
-    scores=affinities(cues,tags[: ,field:field+1]).mean(1).squeeze(-1)
-    raw=route(model,tokens,tuple(v[:,field:field+1] for v in keys))
+    scores=affinities(cues,tags[:,field:field+1]).mean(1).squeeze(-1)
+    layer=model.model.layers[0]
+    h=layer.input_layernorm(cues)
+    raw=sum(affinities(proj(h),t[:,field:field+1]) for proj,t in zip(
+        (layer.self_attn.k_proj,layer.self_attn.v_proj),keys))/2
     require(torch.isfinite(scores).all().item(),"bad projection")
-    return scores,raw["joint"]
+    return scores,raw.mean(1).squeeze(-1)
+
+
+def vocabulary(model):
+    """Form a label-free inverse codebook from all input embeddings, without a task shortlist."""
+    layer=model.model.layers[0]
+    h=layer.input_layernorm(model.model.embed_tokens.weight)
+    return torch.cat([normalize(proj(h),dim=-1)
+                      for proj in (layer.self_attn.k_proj,layer.self_attn.v_proj)],dim=-1)
+
+
+def recover(keys,codebook):
+    joined=torch.cat([normalize(x,dim=-1) for x in keys],dim=-1)
+    cosine=(joined@codebook.T)/2
+    require(torch.isfinite(cosine).all().item(),"codebook")
+    return cosine.max(-1)
+
+
+def match(model,question_ids,boilerplate,decoded):
+    tokens,field=focus(question_ids,boilerplate)
+    embed=model.model.embed_tokens
+    return affinities(embed(tokens),embed(decoded[:,field:field+1])).mean(1).squeeze(-1)

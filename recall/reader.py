@@ -13,7 +13,7 @@ from scenes import GAP, LAYER, READ_LAYER
 from cache_ops import allocate, branch, read_slot, size
 from coherence_llm.memory import attach_fold_memory
 from panel import ARCHIVE, NOTICE, KINDS, TAIL, dictionaries, scenes, questions, seals
-from router import cold_rows, index_keys, route, baselines, lifted, focus, inverse_projection, affinities
+from router import cold_rows, index_keys, route, baselines, lifted, inverse_projection, vocabulary, recover, match
 from writer import ROOT, lock
 
 WRITES=("native","aligned","table","local")
@@ -126,24 +126,24 @@ def generate(model,cache,text):
     return output
 
 
-def ask_group(model,projection,g,keys,tags,steps,kind):
+def ask_group(model,projection,g,keys,decoded,tags,steps,kind):
     prompts=questions(g,kind)
     q=ids(prompts)
     sims=route(model,q,keys)
     boilerplate=[ids([s])[0] for s in ("What is the final room color of"," the traveler who","?")]
     sims["lifted"],sims["focused"]=lifted(model,q,keys,projection,boilerplate)
-    chosen=sims["lifted"].argmax(-1).tolist()
+    sims["automatic"]=match(model,q,boilerplate,decoded)
+    chosen=sims["automatic"].argmax(-1).tolist()
     literal,sims["unfiltered_embedding"]=baselines(model,q,tags)
-    tokens,field=focus(q,boilerplate)
-    embed=model.model.embed_tokens
-    embedding=affinities(embed(tokens),embed(tags[:,field:field+1])).mean(1).squeeze(-1)
+    embedding=match(model,q,boilerplate,tags)
     require(kind=="name" or not (q[:,:,None,None]==tags[None,None]).any().item(),"token shortcut")
     # The ground-truth address is confined to one positive control, after automatic routing.
     positions=[steps[-1]["order"].index(j) for j in g["queries"]]
     previous=steps[-2]["order"]
     stale=[previous.index(steps[-1]["order"][i]) for i in chosen]
     specs={"native":(0,None),"ambient":(1,None),"neutral":(1,None),
-           "automatic":(1,chosen),"raw":(1,sims["focused"].argmax(-1).tolist()),
+           "automatic":(1,chosen),"continuous":(1,sims["lifted"].argmax(-1).tolist()),
+           "raw":(1,sims["focused"].argmax(-1).tolist()),
            "embedding":(1,embedding.argmax(-1).tolist()),"literal":(1,literal.tolist()),"address":(1,positions),
            "other_question":(1,chosen[1:]+chosen[:1]),"stale":(1,stale),
            "table":(2,chosen),"local":(3,chosen)}
@@ -206,6 +206,7 @@ def main(folder):
             teacher["books"]==digest(dictionaries(split)),"teacher stamp")
     model=load_model(135)
     frame=Alignment(model,read(Path(ARCHIVE)))
+    codebook=vocabulary(model)
     projection=inverse_projection(model)
     splits=seals()
     for i,g in enumerate(scenes(split)):
@@ -213,16 +214,19 @@ def main(folder):
         cache,steps,keys,tags=write_history(model,frame,g,bank)
         layer=cache.layers[0]
         before=(layer.total_tokens,layer.num_archived_blocks,size(cache))
-        groups={kind:ask_group(model,projection,g,keys,tags,steps,kind) for kind in KINDS}
+        strength,decoded=recover(keys,codebook)
+        groups={kind:ask_group(model,projection,g,keys,decoded,tags,steps,kind) for kind in KINDS}
         notes=run_questions(model,frame,cache,groups)
         require(before==(layer.total_tokens,layer.num_archived_blocks,size(cache)),"branch mutation")
         write(folder/f"book-{i:02d}.json",dict(index=i,bank=bank,steps=steps,notes=notes,
-              groups=groups,cache=before,tag_ids=tags.tolist()))
+              groups=groups,cache=before,tag_ids=tags.tolist(),compressed_tags=[x.tolist() for x in keys],
+              recovered=decoded.tolist(),cosine=strength.tolist()))
         print("book",i,round(time.perf_counter()-start,2),flush=True)
         del cache
     require(lock()==stamp,"source changed")
     write(folder/"index.json",dict(**stamp,split=split,panels=splits,teacher=digest(teacher),
-                                   chart=sha(Path(ARCHIVE).read_bytes()),matches=frame.matches))
+                                   chart=sha(Path(ARCHIVE).read_bytes()),matches=frame.matches,
+                                   codebook_bytes=codebook.untyped_storage().nbytes()))
     log_cost(start,"reader",{})
 
 

@@ -18,7 +18,7 @@ ROLES = {
 }
 NOTICE = "The final room color is there.\n"
 TAIL = "<|im_end|>\n<|im_start|>assistant\nThe final room color is"
-ARMS = ("native", "ambient", "neutral", "automatic", "raw", "embedding", "literal", "address",
+ARMS = ("native", "ambient", "neutral", "automatic", "continuous", "raw", "embedding", "literal", "address",
         "other_question", "stale", "table", "local")
 KINDS = ("name", "description")
 
