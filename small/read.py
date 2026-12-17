@@ -2,7 +2,7 @@
 import argparse
 from cases import (ROOT, PROMPT, MOVE, ARMS, GATES, games, books, require, digest,
                    query, split_seals)
-from support import (ids, stamp, load_model, read, write, witnesses, log_cost, time, np,
+from support import (ids, tok, stamp, load_model, read, write, witnesses, log_cost, time, np,
                      torch, repeat)
 from memory import retrieve, address_features
 from heads import Head
@@ -22,6 +22,7 @@ def states(model, game, choices, counts):
             for idx,route in enumerate([[]]+game["routes"]):
                 text=facts[j]+"".join(MOVE.format(GATES[k]) for k in route)+query(name,idx==0)
                 x=ids([text])[0]
+                require(p[0].tolist()+x.tolist()==tok.encode(PROMPT+game["rules"]+text).ids,"prompt boundary")
                 requests.setdefault(len(x),[]).append(((mode,idx,j),x))
         for batch in requests.values():
             key,x=zip(*batch)

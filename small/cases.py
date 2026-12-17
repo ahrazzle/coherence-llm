@@ -79,7 +79,7 @@ def games(split):
 def split_seals():
     sets = [games(s) for s in SEEDS]
     books_used = [b["table"] for s in SEEDS for b in books(s)]
-    require(len({tuple(t) for t in books_used}) == len(books_used), "rulebook overlap")
+    require(len({tuple(sorted(t)) for t in books_used}) == len(books_used), "rulebook overlap")
     require(len({g["rules"] for group in sets for g in group}) == len(books_used), "text overlap")
     require(not {x for g in sets[0] for x in g["names"]} & {x for g in sets[1] for x in g["names"]},
             "traveler overlap")

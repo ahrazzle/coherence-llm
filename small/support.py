@@ -1,7 +1,4 @@
 """Common offline CPU utilities for the frozen model arms."""
-import importlib.metadata
-import os
-from pathlib import Path
 import resource
 import subprocess
 import sys
@@ -31,6 +28,9 @@ def log_cost(start, stage, counters):
 
 def hidden(model, prefixes, queries, counts):
     """Share each prefix among its four questions. Uniform lengths per call."""
+    for prefix,group in zip(prefixes,queries,strict=True):
+        ids0=tok.encode(prefix).ids
+        require(all(ids0+tok.encode(x).ids==tok.encode(prefix+x).ids for x in group),"probe boundary")
     inp = ids(prefixes)
     q = ids([x for group in queries for x in group])
     require(len(q)==4*len(inp), "question count")

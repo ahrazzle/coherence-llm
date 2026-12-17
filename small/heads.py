@@ -1,6 +1,6 @@
 """Readout interventions for the static transformer. All arms still choose over the full vocabulary."""
 from cases import require
-from support import COLORS, np, torch, tok
+from support import COLORS, torch, tok
 
 
 def centered(x):
