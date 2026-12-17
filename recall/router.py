@@ -57,3 +57,35 @@ def baselines(model, question_ids, tag_ids):
     hits=literal.long().argmax(-1)
     recent=torch.full_like(hits,len(tag_ids)-1)
     return torch.where(literal.any(-1),hits,recent),rank(affinities(emb(question_ids),emb(tag_ids)))
+
+
+def inverse_projection(model):
+    """Regularized minimum-norm preimage of layer-zero content K,V, up to RMS scale."""
+    layer=model.model.layers[0]
+    w=torch.cat((layer.self_attn.k_proj.weight,layer.self_attn.v_proj.weight)).double()
+    w=w*layer.input_layernorm.weight.double()
+    gram=w@w.T
+    lam=0.01*gram.diagonal().mean()
+    return torch.linalg.solve(gram+lam*torch.eye(len(gram),dtype=w.dtype),w)
+
+
+def focus(question_ids, boilerplate):
+    """Remove only fixed prompt tokens. Decide which tag to compare from the wording."""
+    prefix,descriptor,suffix=boilerplate
+    require((question_ids[:,:len(prefix)]==prefix).all().item() and
+            (question_ids[:,-len(suffix):]==suffix).all().item(),"unexpected question format")
+    middle=question_ids[:,len(prefix):-len(suffix)]
+    if middle.shape[1]==1:
+        return middle,0
+    require((middle[:,:len(descriptor)]==descriptor).all().item(),"unexpected description")
+    return middle[:,len(descriptor):],1
+
+
+def lifted(model,question_ids,keys,projection,boilerplate):
+    tokens,field=focus(question_ids,boilerplate)
+    cues=model.model.embed_tokens(tokens)
+    tags=torch.cat(keys,dim=-1).double()@projection
+    scores=affinities(cues,tags[: ,field:field+1]).mean(1).squeeze(-1)
+    raw=route(model,tokens,tuple(v[:,field:field+1] for v in keys))
+    require(torch.isfinite(scores).all().item(),"bad projection")
+    return scores,raw["joint"]

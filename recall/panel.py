@@ -16,9 +16,9 @@ ROLES = {
              "photographer takes photos", "actor plays characters", "baker makes bread",
              "mechanic repairs engines"),
 }
-NOTICE = "The record says the room is there.\n"
-TAIL = "<|im_end|>\n<|im_start|>assistant\nThe answer is"
-ARMS = ("native", "ambient", "neutral", "automatic", "literal", "address",
+NOTICE = "The final room color is there.\n"
+TAIL = "<|im_end|>\n<|im_start|>assistant\nThe final room color is"
+ARMS = ("native", "ambient", "neutral", "automatic", "raw", "embedding", "literal", "address",
         "other_question", "stale", "table", "local")
 KINDS = ("name", "description")
 
