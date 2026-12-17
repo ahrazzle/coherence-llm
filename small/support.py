@@ -8,7 +8,7 @@ import sys
 import time
 
 from common import (ids, repeat, tok, load_model, name_tokens, read, write, np, torch, sha)
-from cases import GATES, ROOMS, NAMES, books, require, ROOT, step_probes
+from cases import GATES, ROOMS, NAMES, books, require, ROOT, calibration_probe
 
 COLORS = name_tokens(tok, ROOMS)
 name_tokens(tok, NAMES)
@@ -45,7 +45,7 @@ def witnesses(model, split, counts):
     logits = np.empty((len(rules),2,3,4,4))
     for view in range(2):
         for i in range(0,len(rules),4):
-            prompts = [step_probes(b, gate, view) for b in rules[i:i+4] for gate in range(3)]
+            prompts = [calibration_probe(b, gate, view) for b in rules[i:i+4] for gate in range(3)]
             prefix, queries = zip(*prompts)
             h = hidden(model,prefix,queries,counts)
             color_scores = h @ model.lm_head.weight[COLORS].T

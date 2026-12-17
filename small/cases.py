@@ -101,3 +101,11 @@ def step_probes(book, gate, view):
     prefix = "<|im_start|>user\nUse these rules.\n" + "".join(
         template.format(g, ROOMS[j])+" "+ROOMS[table[j]]+".\n" for j in book["order"][gate])
     return prefix, [template.format(g, r) for r in ROOMS]
+
+
+def calibration_probe(book, gate, view):
+    # The instruction variant selected on the dev split, with both list orders.
+    order=book["order"][gate][::1 if view==0 else -1]
+    prefix="<|im_start|>user\nAnswer with just the matching color from the list.\n"
+    prefix+="".join(f"{ROOMS[j]} -> {ROOMS[book['table'][gate][j]]}\n" for j in order)
+    return prefix, [f"What comes after {r}?<|im_end|>\n<|im_start|>assistant\nThe answer is" for r in ROOMS]
