@@ -4,7 +4,7 @@ import subprocess
 import numpy as np
 from coherence_llm.portable import CrossModelAligner
 from common import ids, tok, torch, name_tokens, sha, read, write, load_model
-from scenes import ANCHORS, CAL_NAMES, LAYER, ROOT, require
+from scenes import ANCHORS, CAL_NAMES, LAYER, READ_LAYER, ROOT, require
 
 
 def stamp():
@@ -27,7 +27,7 @@ def measure(model):
             x=ids(text)
             require(x[:,-3].tolist()==name_tokens(tok,ANCHORS),"calibration slot")
             cache=model.model(x,use_cache=True).cache
-            v=cache.layers[LAYER].values[:,:,-3,:].flatten(1)
+            v=cache.layers[READ_LAYER].values[:,:,-3,:].flatten(1)
             vals.append(v.numpy())
             prior.append(seen[0])
         finally:
@@ -40,7 +40,7 @@ class Alignment:
         source=np.asarray(donor["values"])
         target,states=measure(model)
         self.frame=CrossModelAligner.fit(source,target,dim=24,allow_reflection=True,
-                                          src_name="360M-v1",dst_name="135M-v1")
+                                          src_name="360M-v2",dst_name="135M-v2")
         self.anchors=self.frame.project_src_to_dst(source[:4])
         self.local=self.frame.project_dst(target[:4])
         self.states=states[:4].double()

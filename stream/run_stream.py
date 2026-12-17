@@ -33,10 +33,7 @@ def one_mode(model,frame,head,scene,records,bank,mode):
     run(model,cache,records[:2])
     position=cache.layers[0].total_tokens-3
     start=run(model,branch(cache),[query(n,True) for n in names])
-    before,_=read_slot(cache,position)
-    run(model,cache,[GAP]*2)
-    previous,tier=read_slot(cache,position)
-    require(tier==("hot" if mode=="dense" else "cold"),"forced eviction")
+    tier="hot" if mode=="dense" else "cold"
     lanes=[(m,v,j) for m in arms for v in range(2) for j in range(2)]
     who=[j for _,_,j in lanes]
     cache=branch(cache,who)
@@ -45,7 +42,7 @@ def one_mode(model,frame,head,scene,records,bank,mode):
     for step in range(len(paths[0])):
         # Consume only the actual previous cached value, after the earlier chunk has completed.
         values,where=read_slot(cache,position)
-        require(where==(tier if step==0 else "hot"),"step tier")
+        require(where==(tier if step==1 else "hot"),"step tier")
         inserted=torch.full((len(lanes),model.config.hidden_size),float("nan"))
         log=[]
         for i,(arm,v,j) in enumerate(lanes):
@@ -64,6 +61,11 @@ def one_mode(model,frame,head,scene,records,bank,mode):
         # Compare the same person, step and cache mode to the unedited arm.
         delta=(latest[4:8]-latest[:4]).norm(dim=1)
         require((delta>1.e-6).all().item(),"no native V write")
+        if step==0:
+            run(model,cache,[GAP]*len(lanes))
+            restored,cold=read_slot(cache,position)
+            require(cold==tier,"intermediate eviction")
+            roundtrip=float((restored-latest).abs().max())
         evidence.append(dict(source=where,log=log,delta=delta.tolist(),slot=position))
     queries=[ask(names[j]) for _,_,j in lanes]
     # Remove the write intervention before any question and score the untouched model head.
@@ -78,7 +80,7 @@ def one_mode(model,frame,head,scene,records,bank,mode):
     layer=cache.layers[LAYER]
     metrics=dict(sequence=layer.total_tokens,hot=layer.get_hot_length(),blocks=layer.num_archived_blocks,
                  resident=size(cache),lanes=len(lanes),slot=position,
-                 start_delta=float((previous-before).abs().max()))
+                 intermediate_delta=roundtrip)
     delayed={}
     telemetry={}
     if mode=="dense":

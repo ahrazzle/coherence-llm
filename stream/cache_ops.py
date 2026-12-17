@@ -4,7 +4,7 @@ from contextlib import contextmanager
 
 from common import ids, torch
 from coherence_llm.memory import FoldKVCache, FoldKVConfig, attach_fold_memory
-from scenes import K, SINK, WINDOW, BLOCK, LAYER, require
+from scenes import K, SINK, WINDOW, BLOCK, LAYER, READ_LAYER, require
 
 
 def allocate(model,mode):
@@ -82,7 +82,7 @@ def run(model,cache,texts,insert=None):
     calls=[]
     def replace(module,inputs):
         h=inputs[0].clone()
-        require(h.shape[0]==len(insert) and h.shape[1]==16,"marker layout")
+        require(h.shape[0]==len(insert) and h.shape[1]==15,"marker layout")
         calls.append(1)
         h[:,-3]=torch.where(torch.isfinite(insert),insert,h[:,-3])
         return (h,)+inputs[1:]
@@ -105,7 +105,7 @@ def run(model,cache,texts,insert=None):
 
 def read_slot(cache,pos):
     """Read a known event position, never its text or token ID, from native V."""
-    layer=cache.layers[LAYER]
+    layer=cache.layers[READ_LAYER]
     rel=pos-SINK
     require(rel>=0 and pos<layer.total_tokens,"slot index")
     if rel<layer.archived_tokens:

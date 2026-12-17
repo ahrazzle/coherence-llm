@@ -7,6 +7,7 @@ from worlds import WORDS
 
 ROOT=Path(".local/stream")
 LAYER=1
+READ_LAYER=2
 WINDOW=24
 BLOCK=16
 SINK=4
@@ -49,8 +50,9 @@ def check_splits():
 
 
 def moves(gate,person):
-    return MOVE.format(GATES[gate])+f"Traveler {person} is now in transit.\n"
+    return MOVE.format(GATES[gate])+f"Traveler {person} is now inside.\n"
 
 
 def ask(name):
-    return query(name,False).replace("ends in","is now in")
+    return (f"What is the final room color of {name}? Choose blue, green, red or white."
+            f"<|im_end|>\n<|im_start|>assistant\nThe final room color of {name} is")
