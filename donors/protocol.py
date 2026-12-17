@@ -43,12 +43,16 @@ def dictionaries(split):
 
 
 def panel(split):
+    return build_panel(split,dictionaries(split),SEEDS[split]+807)
+
+
+def build_panel(split,source,seed):
     # Reuse the previous task grammar, but draw new casts, starts, posting orders and rules.
-    rng=random.Random(SEEDS[split]+807)
+    rng=random.Random(seed)
     pool=WORDS[4:20] if split=="dev" else WORDS[20:]
     jobs=[]
     result=[]
-    for i,b in enumerate(dictionaries(split)):
+    for i,b in enumerate(source):
         if not jobs:
             jobs=rng.sample(ROLES[split],len(ROLES[split]))
         roles,jobs=jobs[:4],jobs[4:]

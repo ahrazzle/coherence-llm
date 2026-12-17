@@ -162,11 +162,18 @@ def one(w,g,samples,totals,gate_counts,notes,selection,agreement_counts):
     truth,exact=reference(g)
     assigned=inputs(samples)
     weights=verify_bank(w,assigned)
-    predictions={k:response_map(w["actions"][k]) for k in ARMS}
-    agreement(predictions,exact,agreement_counts)
+    return score_history(w,g,truth,exact,ARMS,assigned,weights,totals,gate_counts,notes,
+                         selection,agreement_counts)
+
+
+def score_history(w,g,truth,exact,arms,assigned,weights,totals,gate_counts,notes,
+                  selection,agreement_counts=None):
+    predictions={k:response_map(w["actions"][k]) for k in arms}
+    if agreement_counts is not None:
+        agreement(predictions,exact,agreement_counts)
     move={}
     cold={}
-    for arm in ARMS:
+    for arm in arms:
         table=predictions[arm]
         move[arm]=[int(x==y) for a,b in zip(table,exact,strict=True) for x,y in zip(a,b,strict=True)]
         count=gate_counts[arm]
@@ -187,7 +194,7 @@ def one(w,g,samples,totals,gate_counts,notes,selection,agreement_counts):
         selected[kind]=chosen
         selection[kind].update(n=4,correct=sum(x==y for x,y in zip(chosen,g["queries"],strict=True)))
         answers={}
-        for arm in ("native",)+ARMS:
+        for arm in ("native",)+arms:
             lane=w["lanes"][w["refs"][arm]] if arm!="native" else arm
             out=totals[kind+"."+arm]
             words=[]

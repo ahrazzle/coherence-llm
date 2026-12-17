@@ -16,12 +16,12 @@ def mixture(raw,action):
     return w/w.sum(axis=1,keepdims=True)
 
 
-def audit(folder):
+def audit(folder, games=None):
     objectives=[]
     actions=[]
     mixes=[]
     orth=[]
-    for i,g in enumerate(panel("test")):
+    for i,g in enumerate(panel("test") if games is None else games):
         w=load(folder,f"book-{i:02d}")
         for key,bank in w["banks"].items():
             archive=FoldCoreArchive(FoldCoreArchiveConfig(dim=10))

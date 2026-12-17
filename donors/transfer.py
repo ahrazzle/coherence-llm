@@ -38,11 +38,11 @@ def operations(samples):
     return banks,vote,matrices
 
 
-def history(model,frame,game,actions):
+def history(model,frame,game,actions,arms=ARMS):
     # Share a lane only if ALL of its induced matrices are identical.
     lanes=["native"]
     references={}
-    for arm in ARMS:
+    for arm in arms:
         same=next((i for i,k in enumerate(lanes[1:],1) if np.array_equal(actions[k],actions[arm])),None)
         if same is None:
             same=len(lanes)
