@@ -125,16 +125,14 @@ def answer(model,frame,cache,game,records,lanes,codebook):
                        for i,arm in enumerate(lanes[1:])})
 
 
-def run(folder,split,development=False):
+def run(folder,split):
     t=time.perf_counter()
     stamp=lock()
     inputs={name:read(folder/(name+".json")) for name in DONORS}
     for k,data in inputs.items():
         require(data["name"]==k and data["split"]==split and
                 data["books"]==digest(dictionaries(split)),"teacher")
-        require(all(data[a]==v for a,v in stamp.items()) or
-                (development and split=="dev" and data["commit"]=="62471539de15b7bfb95954e94de02cb652ca0bb8"),
-                "source mismatch")
+        require(all(data[a]==v for a,v in stamp.items()),"source mismatch")
     model=load_model(135)
     frame=Alignment(model,read(Path(ARCHIVE)))
     codebook=vocabulary(model)
@@ -155,4 +153,4 @@ def run(folder,split,development=False):
 
 
 if __name__=="__main__":
-    run(ROOT/sys.argv[1],sys.argv[2],sys.argv[2]=="dev")
+    run(ROOT/sys.argv[1],sys.argv[2])
