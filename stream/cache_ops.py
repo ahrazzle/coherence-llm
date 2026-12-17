@@ -82,7 +82,7 @@ def run(model,cache,texts,insert=None):
     calls=[]
     def replace(module,inputs):
         h=inputs[0].clone()
-        require(h.shape[0]==len(insert) and h.shape[1]==15,"marker layout")
+        require(h.shape[0]==len(insert) and h.shape[1] in (9,15),"marker layout")
         calls.append(1)
         h[:,-3]=torch.where(torch.isfinite(insert),insert,h[:,-3])
         return (h,)+inputs[1:]

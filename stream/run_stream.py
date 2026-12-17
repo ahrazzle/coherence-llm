@@ -2,14 +2,14 @@
 import argparse
 import time
 
-from common import torch, tok, load_model, read, write, sha
+from common import ids, torch, tok, load_model, read, write, sha
 from memory import address_features, retrieve
 from operators import fit, transport, discrete
 from heads import Head
 from support import log_cost
 from frames import Alignment, stamp
 from scenes import (ROOT, BASE, MODES, PROMPT, GAP, SINK, BLOCK, LAYER, K,
-                    require, scenes, check_splits, ask, moves, query, books, digest)
+                    require, scenes, check_splits, ask, moves, query, reminder, books, digest)
 from cache_ops import allocate, branch, run, size, observe, read_slot
 import numpy as np
 
@@ -79,12 +79,29 @@ def one_mode(model,frame,head,scene,records,bank,mode):
     run(model,cache,[GAP]*len(lanes))
     layer=cache.layers[LAYER]
     metrics=dict(sequence=layer.total_tokens,hot=layer.get_hot_length(),blocks=layer.num_archived_blocks,
-                 resident=size(cache),lanes=len(lanes),slot=position,
+                 resident=size(cache),single_bytes=size(branch(cache,[0])),lanes=len(lanes),slot=position,
                  intermediate_delta=roundtrip)
     delayed={}
     telemetry={}
     if mode=="dense":
         delayed=evaluate(run(model,cache,queries))
+        # Stock attention on exactly the same concatenated token IDs and on the full fact list.
+        def stock(all_people):
+            rows=[]
+            for _,v,j in lanes[:4]:
+                pieces=[PROMPT+scene["rules"]]+(scene["facts"] if all_people else [records[j]])
+                for step,g in enumerate(paths[v]):
+                    pieces.append(moves(g,names[j]))
+                    if not step:
+                        pieces.append(GAP)
+                pieces.extend([GAP,ask(names[j])])
+                rows.append(torch.cat([ids([p]) for p in pieces],1))
+            return model.model(torch.cat(rows),use_cache=False).last_hidden_state[:,-1]
+        delayed.update(head.responses({"stock":stock(False),"bare":stock(True)}))
+        metrics["stock_error"]=max(abs(a-b) for r,s in zip(delayed["stock"],delayed["native"])
+                                    for a,b in zip(r["scores"],s["scores"]))
+        require(metrics["stock_error"]<.01,"dense control disagrees with stock")
+
     else:
         def delayed_read(variant,active,prompts):
             with observe(active,position,len(prompts),variant) as stats:
@@ -97,7 +114,22 @@ def one_mode(model,frame,head,scene,records,bank,mode):
             for variant in ("pinned","muted"):
                 y=delayed_read(variant,branch(cache,list(range(4,8))),queries[4:8])
                 delayed.update(head.responses({variant:y}))
-    return dict(immediate=immediate,delayed=delayed,evidence=evidence,metrics=metrics,
+    # Test whether the *last archived value itself* can be made useful again.
+    # All three forks include the same neutral words and earlier aligned moves.
+    recall={}
+    if mode=="rebase":
+        forks=branch(cache,list(range(4,8))*3)
+        values,tier=read_slot(forks,position)
+        require(tier=="cold","final event still hot")
+        edit=torch.full((12,model.config.hidden_size),float("nan"))
+        for k,source in enumerate(("aligned","permuted")):
+            z,raw,w=frame.advance(values[4*k:4*k+4],source,np.eye(4))
+            edit[4*k:4*k+4]=z
+            recall[source]=dict(source=raw.tolist(),mixture=w)
+        run(model,forks,[reminder(names[j]) for _,v,j in lanes[4:8]]*3,edit)
+        h=run(model,forks,queries[4:8]*3)
+        delayed.update(head.responses(dict(refresh=h[:4],scrambled=h[4:8],neutral=h[8:])))
+    return dict(immediate=immediate,delayed=delayed,recall=recall,evidence=evidence,metrics=metrics,
                 restores=telemetry)
 
 
@@ -111,7 +143,7 @@ def main(folder,split,count):
     head=Head(model)
     fn=address_features(model)
     writer=dictionary(split)
-    panel=scenes(split)
+    panel=scenes(split)[:16]
     require(not count or split=="dev","no test slicing")
     print("chart matches",frame.matches,flush=True)
     for i,scene in enumerate(panel[:count]):

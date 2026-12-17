@@ -54,5 +54,8 @@ def moves(gate,person):
 
 
 def ask(name):
-    return (f"What is the final room color of {name}? Choose blue, green, red or white."
-            f"<|im_end|>\n<|im_start|>assistant\nThe final room color of {name} is")
+    return query(name,False)
+
+
+def reminder(name):
+    return f"Traveler {name} is now in there.\n"
