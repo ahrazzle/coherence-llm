@@ -1,0 +1,7712 @@
+{
+  "agreement": {
+    "majority": {
+      "action_mean": 54,
+      "all_right": 0,
+      "any_right": 70,
+      "liquid": 23,
+      "liquid6": 25,
+      "lost_unanimous": 0,
+      "mean": 55,
+      "n": 90,
+      "new_correct": 0,
+      "pooled": 54,
+      "qwen": 55,
+      "qwen6": 61,
+      "smol": 46,
+      "smol6": 58,
+      "vote": 54
+    },
+    "split": {
+      "action_mean": 12,
+      "all_right": 0,
+      "any_right": 15,
+      "liquid": 3,
+      "liquid6": 4,
+      "lost_unanimous": 0,
+      "mean": 12,
+      "n": 16,
+      "new_correct": 0,
+      "pooled": 8,
+      "qwen": 8,
+      "qwen6": 10,
+      "smol": 4,
+      "smol6": 9,
+      "vote": 6
+    },
+    "unanimous": {
+      "action_mean": 72,
+      "all_right": 72,
+      "any_right": 72,
+      "liquid": 72,
+      "liquid6": 72,
+      "lost_unanimous": 0,
+      "mean": 72,
+      "n": 86,
+      "new_correct": 0,
+      "pooled": 72,
+      "qwen": 72,
+      "qwen6": 67,
+      "smol": 72,
+      "smol6": 72,
+      "vote": 72
+    }
+  },
+  "answers": {
+    "description.action_mean": {
+      "copied": 64,
+      "correct": 18,
+      "first": 18,
+      "mean_nll": 2.3056312203407288,
+      "n": 64,
+      "restricted": 18,
+      "selected_true": 18,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.liquid": {
+      "copied": 64,
+      "correct": 14,
+      "first": 14,
+      "mean_nll": 2.4420359134674072,
+      "n": 64,
+      "restricted": 14,
+      "selected_true": 14,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.liquid6": {
+      "copied": 64,
+      "correct": 15,
+      "first": 15,
+      "mean_nll": 2.4998901784420013,
+      "n": 64,
+      "restricted": 15,
+      "selected_true": 15,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.mean": {
+      "copied": 64,
+      "correct": 23,
+      "first": 23,
+      "mean_nll": 2.06097611784935,
+      "n": 64,
+      "restricted": 23,
+      "selected_true": 23,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.native": {
+      "correct": 17,
+      "first": 17,
+      "mean_nll": 1.875579982995987,
+      "n": 64,
+      "restricted": 17,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.pooled": {
+      "copied": 64,
+      "correct": 21,
+      "first": 21,
+      "mean_nll": 2.242152750492096,
+      "n": 64,
+      "restricted": 21,
+      "selected_true": 21,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.qwen": {
+      "copied": 63,
+      "correct": 25,
+      "first": 25,
+      "mean_nll": 2.0253866612911224,
+      "n": 64,
+      "restricted": 25,
+      "selected_true": 25,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.qwen6": {
+      "copied": 63,
+      "correct": 27,
+      "first": 27,
+      "mean_nll": 1.9003553688526154,
+      "n": 64,
+      "restricted": 27,
+      "selected_true": 28,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.smol": {
+      "copied": 64,
+      "correct": 19,
+      "first": 19,
+      "mean_nll": 2.403719872236252,
+      "n": 64,
+      "restricted": 19,
+      "selected_true": 19,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.smol6": {
+      "copied": 64,
+      "correct": 21,
+      "first": 21,
+      "mean_nll": 2.1916827261447906,
+      "n": 64,
+      "restricted": 21,
+      "selected_true": 21,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.vote": {
+      "copied": 64,
+      "correct": 23,
+      "first": 23,
+      "mean_nll": 2.0152191519737244,
+      "n": 64,
+      "restricted": 23,
+      "selected_true": 23,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.action_mean": {
+      "copied": 64,
+      "correct": 18,
+      "first": 18,
+      "mean_nll": 2.4530397951602936,
+      "n": 64,
+      "restricted": 18,
+      "selected_true": 18,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.liquid": {
+      "copied": 64,
+      "correct": 17,
+      "first": 17,
+      "mean_nll": 2.4860416054725647,
+      "n": 64,
+      "restricted": 17,
+      "selected_true": 17,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.liquid6": {
+      "copied": 64,
+      "correct": 18,
+      "first": 18,
+      "mean_nll": 2.536878854036331,
+      "n": 64,
+      "restricted": 18,
+      "selected_true": 18,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.mean": {
+      "copied": 64,
+      "correct": 27,
+      "first": 27,
+      "mean_nll": 2.0021723806858063,
+      "n": 64,
+      "restricted": 27,
+      "selected_true": 27,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.native": {
+      "correct": 16,
+      "first": 16,
+      "mean_nll": 1.9586123824119568,
+      "n": 64,
+      "restricted": 16,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.pooled": {
+      "copied": 63,
+      "correct": 26,
+      "first": 26,
+      "mean_nll": 2.1742767691612244,
+      "n": 64,
+      "restricted": 26,
+      "selected_true": 25,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.qwen": {
+      "copied": 64,
+      "correct": 27,
+      "first": 27,
+      "mean_nll": 2.0709618031978607,
+      "n": 64,
+      "restricted": 27,
+      "selected_true": 27,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.qwen6": {
+      "copied": 62,
+      "correct": 29,
+      "first": 29,
+      "mean_nll": 1.8859306573867798,
+      "n": 64,
+      "restricted": 29,
+      "selected_true": 30,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.smol": {
+      "copied": 64,
+      "correct": 22,
+      "first": 22,
+      "mean_nll": 2.373819500207901,
+      "n": 64,
+      "restricted": 22,
+      "selected_true": 22,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.smol6": {
+      "copied": 63,
+      "correct": 27,
+      "first": 27,
+      "mean_nll": 2.1747995615005493,
+      "n": 64,
+      "restricted": 27,
+      "selected_true": 27,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.vote": {
+      "copied": 63,
+      "correct": 28,
+      "first": 28,
+      "mean_nll": 1.9821062684059143,
+      "n": 64,
+      "restricted": 28,
+      "selected_true": 28,
+      "terminated": 64,
+      "valid": 64
+    }
+  },
+  "books": [
+    {
+      "answer": {
+        "action_mean": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "liquid": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "liquid6": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "mean": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "native": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pooled": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "qwen": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "qwen6": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "smol": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "smol6": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "vote": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "cold": {
+        "action_mean": [
+          "blue",
+          "white",
+          "white",
+          "white"
+        ],
+        "liquid": [
+          "green",
+          "white",
+          "blue",
+          "red"
+        ],
+        "liquid6": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ],
+        "mean": [
+          "red",
+          "green",
+          "white",
+          "blue"
+        ],
+        "pooled": [
+          "red",
+          "white",
+          "white",
+          "blue"
+        ],
+        "qwen": [
+          "blue",
+          "red",
+          "white",
+          "green"
+        ],
+        "qwen6": [
+          "blue",
+          "red",
+          "green",
+          "white"
+        ],
+        "smol": [
+          "red",
+          "green",
+          "white",
+          "blue"
+        ],
+        "smol6": [
+          "green",
+          "white",
+          "blue",
+          "red"
+        ],
+        "vote": [
+          "blue",
+          "green",
+          "white",
+          "red"
+        ]
+      },
+      "index": 0,
+      "move": {
+        "action_mean": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "liquid": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "liquid6": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "mean": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pooled": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "qwen": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "qwen6": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "smol": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "smol6": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "vote": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "action_mean": [
+            "white",
+            "white",
+            "white",
+            "white"
+          ],
+          "liquid": [
+            "red",
+            "red",
+            "red",
+            "blue"
+          ],
+          "liquid6": [
+            "blue",
+            "blue",
+            "blue",
+            "red"
+          ],
+          "mean": [
+            "blue",
+            "blue",
+            "blue",
+            "white"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "red",
+            "blue"
+          ],
+          "pooled": [
+            "blue",
+            "blue",
+            "blue",
+            "white"
+          ],
+          "qwen": [
+            "green",
+            "green",
+            "green",
+            "white"
+          ],
+          "qwen6": [
+            "white",
+            "white",
+            "white",
+            "green"
+          ],
+          "smol": [
+            "blue",
+            "blue",
+            "blue",
+            "white"
+          ],
+          "smol6": [
+            "red",
+            "red",
+            "red",
+            "blue"
+          ],
+          "vote": [
+            "red",
+            "red",
+            "red",
+            "white"
+          ]
+        },
+        "name": {
+          "action_mean": [
+            "white",
+            "white",
+            "blue",
+            "white"
+          ],
+          "liquid": [
+            "white",
+            "red",
+            "green",
+            "blue"
+          ],
+          "liquid6": [
+            "white",
+            "blue",
+            "green",
+            "red"
+          ],
+          "mean": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "native": [
+            "blue",
+            "red",
+            "blue",
+            "blue"
+          ],
+          "pooled": [
+            "white",
+            "blue",
+            "green",
+            "white"
+          ],
+          "qwen": [
+            "red",
+            "green",
+            "blue",
+            "white"
+          ],
+          "qwen6": [
+            "green",
+            "white",
+            "blue",
+            "green"
+          ],
+          "smol": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "smol6": [
+            "white",
+            "red",
+            "green",
+            "blue"
+          ],
+          "vote": [
+            "green",
+            "green",
+            "blue",
+            "white"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "name": [
+          1,
+          3,
+          0,
+          2
+        ]
+      },
+      "truth": [
+        "white",
+        "blue",
+        "green",
+        "red"
+      ],
+      "weights": [
+        0.38459585996179524,
+        0.2951230670526575,
+        0.32028107298554725
+      ]
+    },
+    {
+      "answer": {
+        "action_mean": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "liquid": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "liquid6": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "mean": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pooled": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "qwen": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "qwen6": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "smol": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "smol6": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "vote": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "cold": {
+        "action_mean": [
+          "green",
+          "blue",
+          "white",
+          "blue"
+        ],
+        "liquid": [
+          "red",
+          "blue",
+          "white",
+          "blue"
+        ],
+        "liquid6": [
+          "white",
+          "blue",
+          "red",
+          "blue"
+        ],
+        "mean": [
+          "green",
+          "blue",
+          "white",
+          "blue"
+        ],
+        "pooled": [
+          "green",
+          "blue",
+          "white",
+          "blue"
+        ],
+        "qwen": [
+          "green",
+          "blue",
+          "white",
+          "blue"
+        ],
+        "qwen6": [
+          "blue",
+          "green",
+          "white",
+          "green"
+        ],
+        "smol": [
+          "green",
+          "blue",
+          "red",
+          "blue"
+        ],
+        "smol6": [
+          "green",
+          "blue",
+          "white",
+          "blue"
+        ],
+        "vote": [
+          "green",
+          "blue",
+          "white",
+          "blue"
+        ]
+      },
+      "index": 1,
+      "move": {
+        "action_mean": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "liquid": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "liquid6": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "mean": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "pooled": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "qwen": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "qwen6": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "smol": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "smol6": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "vote": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "action_mean": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "liquid": [
+            "blue",
+            "blue",
+            "blue",
+            "red"
+          ],
+          "liquid6": [
+            "blue",
+            "blue",
+            "blue",
+            "white"
+          ],
+          "mean": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "native": [
+            "white",
+            "white",
+            "white",
+            "white"
+          ],
+          "pooled": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "qwen": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "qwen6": [
+            "green",
+            "green",
+            "green",
+            "blue"
+          ],
+          "smol": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "smol6": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "vote": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ]
+        },
+        "name": {
+          "action_mean": [
+            "white",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "liquid": [
+            "white",
+            "blue",
+            "blue",
+            "red"
+          ],
+          "liquid6": [
+            "red",
+            "blue",
+            "blue",
+            "white"
+          ],
+          "mean": [
+            "white",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "native": [
+            "red",
+            "white",
+            "white",
+            "red"
+          ],
+          "pooled": [
+            "white",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "qwen": [
+            "white",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "qwen6": [
+            "white",
+            "green",
+            "green",
+            "blue"
+          ],
+          "smol": [
+            "red",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "smol6": [
+            "white",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "vote": [
+            "white",
+            "blue",
+            "blue",
+            "green"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          1,
+          3,
+          1,
+          0
+        ],
+        "name": [
+          2,
+          3,
+          1,
+          0
+        ]
+      },
+      "truth": [
+        "white",
+        "blue",
+        "blue",
+        "green"
+      ],
+      "weights": [
+        0.3282607996156478,
+        0.3474171780571864,
+        0.3243220223271657
+      ]
+    },
+    {
+      "answer": {
+        "action_mean": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "liquid": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "liquid6": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "mean": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "native": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "pooled": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "qwen": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "qwen6": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "smol": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "smol6": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "vote": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "cold": {
+        "action_mean": [
+          "green",
+          "red",
+          "green",
+          "green"
+        ],
+        "liquid": [
+          "red",
+          "white",
+          "green",
+          "green"
+        ],
+        "liquid6": [
+          "red",
+          "blue",
+          "green",
+          "white"
+        ],
+        "mean": [
+          "blue",
+          "red",
+          "green",
+          "white"
+        ],
+        "pooled": [
+          "blue",
+          "red",
+          "green",
+          "white"
+        ],
+        "qwen": [
+          "blue",
+          "red",
+          "green",
+          "white"
+        ],
+        "qwen6": [
+          "white",
+          "green",
+          "blue",
+          "red"
+        ],
+        "smol": [
+          "green",
+          "red",
+          "blue",
+          "white"
+        ],
+        "smol6": [
+          "white",
+          "red",
+          "green",
+          "blue"
+        ],
+        "vote": [
+          "green",
+          "red",
+          "blue",
+          "white"
+        ]
+      },
+      "index": 2,
+      "move": {
+        "action_mean": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "liquid": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "liquid6": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "mean": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pooled": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "qwen": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "qwen6": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "smol": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "smol6": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "vote": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "action_mean": [
+            "green",
+            "green",
+            "green",
+            "red"
+          ],
+          "liquid": [
+            "green",
+            "green",
+            "red",
+            "white"
+          ],
+          "liquid6": [
+            "white",
+            "green",
+            "red",
+            "blue"
+          ],
+          "mean": [
+            "white",
+            "green",
+            "blue",
+            "red"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "pooled": [
+            "white",
+            "green",
+            "blue",
+            "red"
+          ],
+          "qwen": [
+            "white",
+            "green",
+            "blue",
+            "red"
+          ],
+          "qwen6": [
+            "red",
+            "blue",
+            "white",
+            "green"
+          ],
+          "smol": [
+            "white",
+            "blue",
+            "green",
+            "red"
+          ],
+          "smol6": [
+            "blue",
+            "green",
+            "white",
+            "red"
+          ],
+          "vote": [
+            "white",
+            "blue",
+            "green",
+            "red"
+          ]
+        },
+        "name": {
+          "action_mean": [
+            "green",
+            "green",
+            "green",
+            "red"
+          ],
+          "liquid": [
+            "green",
+            "green",
+            "red",
+            "white"
+          ],
+          "liquid6": [
+            "white",
+            "green",
+            "red",
+            "blue"
+          ],
+          "mean": [
+            "white",
+            "green",
+            "blue",
+            "red"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "pooled": [
+            "white",
+            "green",
+            "blue",
+            "red"
+          ],
+          "qwen": [
+            "white",
+            "green",
+            "blue",
+            "red"
+          ],
+          "qwen6": [
+            "red",
+            "blue",
+            "white",
+            "green"
+          ],
+          "smol": [
+            "white",
+            "blue",
+            "green",
+            "red"
+          ],
+          "smol6": [
+            "blue",
+            "green",
+            "white",
+            "red"
+          ],
+          "vote": [
+            "white",
+            "blue",
+            "green",
+            "red"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "name": [
+          3,
+          2,
+          0,
+          1
+        ]
+      },
+      "truth": [
+        "blue",
+        "green",
+        "white",
+        "red"
+      ],
+      "weights": [
+        0.5,
+        0.5,
+        0.0
+      ]
+    },
+    {
+      "answer": {
+        "action_mean": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "liquid": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "liquid6": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "native": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "pooled": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "qwen": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "qwen6": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "smol": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "smol6": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "vote": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "cold": {
+        "action_mean": [
+          "white",
+          "white",
+          "blue",
+          "white"
+        ],
+        "liquid": [
+          "green",
+          "blue",
+          "green",
+          "blue"
+        ],
+        "liquid6": [
+          "green",
+          "blue",
+          "green",
+          "blue"
+        ],
+        "mean": [
+          "white",
+          "red",
+          "blue",
+          "red"
+        ],
+        "pooled": [
+          "blue",
+          "white",
+          "blue",
+          "white"
+        ],
+        "qwen": [
+          "white",
+          "red",
+          "blue",
+          "red"
+        ],
+        "qwen6": [
+          "white",
+          "red",
+          "blue",
+          "red"
+        ],
+        "smol": [
+          "blue",
+          "white",
+          "red",
+          "white"
+        ],
+        "smol6": [
+          "blue",
+          "white",
+          "red",
+          "white"
+        ],
+        "vote": [
+          "white",
+          "red",
+          "blue",
+          "red"
+        ]
+      },
+      "index": 3,
+      "move": {
+        "action_mean": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "liquid": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "liquid6": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "mean": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "pooled": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "qwen": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "qwen6": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "smol": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "smol6": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "vote": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "action_mean": [
+            "white",
+            "white",
+            "white",
+            "white"
+          ],
+          "liquid": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "liquid6": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "mean": [
+            "red",
+            "red",
+            "red",
+            "red"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "pooled": [
+            "white",
+            "white",
+            "white",
+            "white"
+          ],
+          "qwen": [
+            "red",
+            "red",
+            "red",
+            "red"
+          ],
+          "qwen6": [
+            "red",
+            "red",
+            "red",
+            "red"
+          ],
+          "smol": [
+            "white",
+            "white",
+            "white",
+            "white"
+          ],
+          "smol6": [
+            "white",
+            "white",
+            "white",
+            "white"
+          ],
+          "vote": [
+            "red",
+            "red",
+            "red",
+            "red"
+          ]
+        },
+        "name": {
+          "action_mean": [
+            "white",
+            "blue",
+            "white",
+            "white"
+          ],
+          "liquid": [
+            "green",
+            "green",
+            "blue",
+            "blue"
+          ],
+          "liquid6": [
+            "green",
+            "green",
+            "blue",
+            "blue"
+          ],
+          "mean": [
+            "white",
+            "blue",
+            "red",
+            "red"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "pooled": [
+            "blue",
+            "blue",
+            "white",
+            "white"
+          ],
+          "qwen": [
+            "white",
+            "blue",
+            "red",
+            "red"
+          ],
+          "qwen6": [
+            "white",
+            "blue",
+            "red",
+            "red"
+          ],
+          "smol": [
+            "blue",
+            "red",
+            "white",
+            "white"
+          ],
+          "smol6": [
+            "blue",
+            "red",
+            "white",
+            "white"
+          ],
+          "vote": [
+            "white",
+            "blue",
+            "red",
+            "red"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          3,
+          3,
+          1,
+          3
+        ],
+        "name": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "truth": [
+        "blue",
+        "white",
+        "red",
+        "red"
+      ],
+      "weights": [
+        0.4984458572173659,
+        0.5015541427826342,
+        0.0
+      ]
+    },
+    {
+      "answer": {
+        "action_mean": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "liquid": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "liquid6": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "mean": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "native": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "pooled": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "qwen": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "qwen6": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "smol": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "smol6": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "vote": [
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "cold": {
+        "action_mean": [
+          "white",
+          "green",
+          "green",
+          "blue"
+        ],
+        "liquid": [
+          "green",
+          "green",
+          "blue",
+          "green"
+        ],
+        "liquid6": [
+          "green",
+          "green",
+          "blue",
+          "green"
+        ],
+        "mean": [
+          "white",
+          "blue",
+          "red",
+          "green"
+        ],
+        "pooled": [
+          "white",
+          "blue",
+          "red",
+          "green"
+        ],
+        "qwen": [
+          "white",
+          "blue",
+          "red",
+          "green"
+        ],
+        "qwen6": [
+          "white",
+          "blue",
+          "red",
+          "green"
+        ],
+        "smol": [
+          "white",
+          "blue",
+          "red",
+          "green"
+        ],
+        "smol6": [
+          "green",
+          "red",
+          "blue",
+          "green"
+        ],
+        "vote": [
+          "white",
+          "blue",
+          "red",
+          "green"
+        ]
+      },
+      "index": 4,
+      "move": {
+        "action_mean": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "liquid": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "liquid6": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "mean": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "pooled": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "qwen": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "qwen6": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "smol": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "smol6": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "vote": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "action_mean": [
+            "green",
+            "green",
+            "blue",
+            "green"
+          ],
+          "liquid": [
+            "green",
+            "blue",
+            "green",
+            "blue"
+          ],
+          "liquid6": [
+            "green",
+            "blue",
+            "green",
+            "blue"
+          ],
+          "mean": [
+            "blue",
+            "red",
+            "green",
+            "red"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "pooled": [
+            "blue",
+            "red",
+            "green",
+            "red"
+          ],
+          "qwen": [
+            "blue",
+            "red",
+            "green",
+            "red"
+          ],
+          "qwen6": [
+            "blue",
+            "red",
+            "green",
+            "red"
+          ],
+          "smol": [
+            "blue",
+            "red",
+            "green",
+            "red"
+          ],
+          "smol6": [
+            "red",
+            "blue",
+            "green",
+            "blue"
+          ],
+          "vote": [
+            "blue",
+            "red",
+            "green",
+            "red"
+          ]
+        },
+        "name": {
+          "action_mean": [
+            "green",
+            "green",
+            "blue",
+            "white"
+          ],
+          "liquid": [
+            "green",
+            "blue",
+            "green",
+            "green"
+          ],
+          "liquid6": [
+            "green",
+            "blue",
+            "green",
+            "green"
+          ],
+          "mean": [
+            "blue",
+            "red",
+            "green",
+            "white"
+          ],
+          "native": [
+            "red",
+            "red",
+            "blue",
+            "red"
+          ],
+          "pooled": [
+            "blue",
+            "red",
+            "green",
+            "white"
+          ],
+          "qwen": [
+            "blue",
+            "red",
+            "green",
+            "white"
+          ],
+          "qwen6": [
+            "blue",
+            "red",
+            "green",
+            "white"
+          ],
+          "smol": [
+            "blue",
+            "red",
+            "green",
+            "white"
+          ],
+          "smol6": [
+            "red",
+            "blue",
+            "green",
+            "green"
+          ],
+          "vote": [
+            "blue",
+            "red",
+            "green",
+            "white"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          1,
+          2,
+          3,
+          2
+        ],
+        "name": [
+          1,
+          2,
+          3,
+          0
+        ]
+      },
+      "truth": [
+        "blue",
+        "red",
+        "white",
+        "green"
+      ],
+      "weights": [
+        0.515038776450867,
+        0.48496122354913296,
+        0.0
+      ]
+    },
+    {
+      "answer": {
+        "action_mean": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "liquid": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "liquid6": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "mean": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "native": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "pooled": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "qwen": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "qwen6": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "smol": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "smol6": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "vote": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "cold": {
+        "action_mean": [
+          "red",
+          "blue",
+          "blue",
+          "white"
+        ],
+        "liquid": [
+          "green",
+          "blue",
+          "blue",
+          "white"
+        ],
+        "liquid6": [
+          "green",
+          "blue",
+          "blue",
+          "white"
+        ],
+        "mean": [
+          "green",
+          "blue",
+          "blue",
+          "white"
+        ],
+        "pooled": [
+          "white",
+          "blue",
+          "blue",
+          "white"
+        ],
+        "qwen": [
+          "white",
+          "green",
+          "green",
+          "blue"
+        ],
+        "qwen6": [
+          "white",
+          "green",
+          "green",
+          "blue"
+        ],
+        "smol": [
+          "green",
+          "white",
+          "white",
+          "white"
+        ],
+        "smol6": [
+          "white",
+          "green",
+          "green",
+          "blue"
+        ],
+        "vote": [
+          "green",
+          "blue",
+          "blue",
+          "white"
+        ]
+      },
+      "index": 5,
+      "move": {
+        "action_mean": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "liquid": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "liquid6": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "mean": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "pooled": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "qwen": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "qwen6": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "smol": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "smol6": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "vote": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "action_mean": [
+            "red",
+            "blue",
+            "red",
+            "blue"
+          ],
+          "liquid": [
+            "green",
+            "blue",
+            "green",
+            "blue"
+          ],
+          "liquid6": [
+            "green",
+            "blue",
+            "green",
+            "blue"
+          ],
+          "mean": [
+            "green",
+            "blue",
+            "green",
+            "blue"
+          ],
+          "native": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "pooled": [
+            "white",
+            "blue",
+            "white",
+            "blue"
+          ],
+          "qwen": [
+            "white",
+            "green",
+            "white",
+            "green"
+          ],
+          "qwen6": [
+            "white",
+            "green",
+            "white",
+            "green"
+          ],
+          "smol": [
+            "green",
+            "white",
+            "green",
+            "white"
+          ],
+          "smol6": [
+            "white",
+            "green",
+            "white",
+            "green"
+          ],
+          "vote": [
+            "green",
+            "blue",
+            "green",
+            "blue"
+          ]
+        },
+        "name": {
+          "action_mean": [
+            "red",
+            "blue",
+            "white",
+            "blue"
+          ],
+          "liquid": [
+            "green",
+            "blue",
+            "white",
+            "blue"
+          ],
+          "liquid6": [
+            "green",
+            "blue",
+            "white",
+            "blue"
+          ],
+          "mean": [
+            "green",
+            "blue",
+            "white",
+            "blue"
+          ],
+          "native": [
+            "green",
+            "green",
+            "blue",
+            "green"
+          ],
+          "pooled": [
+            "white",
+            "blue",
+            "white",
+            "blue"
+          ],
+          "qwen": [
+            "white",
+            "green",
+            "blue",
+            "green"
+          ],
+          "qwen6": [
+            "white",
+            "green",
+            "blue",
+            "green"
+          ],
+          "smol": [
+            "green",
+            "white",
+            "white",
+            "white"
+          ],
+          "smol6": [
+            "white",
+            "green",
+            "blue",
+            "green"
+          ],
+          "vote": [
+            "green",
+            "blue",
+            "white",
+            "blue"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          0,
+          2,
+          0,
+          1
+        ],
+        "name": [
+          0,
+          2,
+          3,
+          1
+        ]
+      },
+      "truth": [
+        "blue",
+        "green",
+        "white",
+        "green"
+      ],
+      "weights": [
+        0.0,
+        0.5254948438242218,
+        0.4745051561757781
+      ]
+    },
+    {
+      "answer": {
+        "action_mean": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "liquid": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "liquid6": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "native": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "pooled": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "qwen": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "qwen6": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "smol": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "smol6": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "vote": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "cold": {
+        "action_mean": [
+          "white",
+          "white",
+          "green",
+          "green"
+        ],
+        "liquid": [
+          "white",
+          "green",
+          "green",
+          "blue"
+        ],
+        "liquid6": [
+          "red",
+          "green",
+          "white",
+          "blue"
+        ],
+        "mean": [
+          "white",
+          "green",
+          "red",
+          "blue"
+        ],
+        "pooled": [
+          "green",
+          "green",
+          "white",
+          "red"
+        ],
+        "qwen": [
+          "green",
+          "blue",
+          "white",
+          "red"
+        ],
+        "qwen6": [
+          "green",
+          "blue",
+          "red",
+          "white"
+        ],
+        "smol": [
+          "white",
+          "green",
+          "red",
+          "blue"
+        ],
+        "smol6": [
+          "white",
+          "red",
+          "green",
+          "blue"
+        ],
+        "vote": [
+          "white",
+          "blue",
+          "green",
+          "red"
+        ]
+      },
+      "index": 6,
+      "move": {
+        "action_mean": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "liquid": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "liquid6": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "mean": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "pooled": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "qwen": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "qwen6": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "smol": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "smol6": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "vote": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "predicted": {
+        "description": {
+          "action_mean": [
+            "green",
+            "white",
+            "white",
+            "white"
+          ],
+          "liquid": [
+            "blue",
+            "green",
+            "green",
+            "green"
+          ],
+          "liquid6": [
+            "blue",
+            "green",
+            "green",
+            "green"
+          ],
+          "mean": [
+            "blue",
+            "green",
+            "green",
+            "green"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "pooled": [
+            "red",
+            "green",
+            "green",
+            "green"
+          ],
+          "qwen": [
+            "red",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "qwen6": [
+            "white",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "smol": [
+            "blue",
+            "green",
+            "green",
+            "green"
+          ],
+          "smol6": [
+            "blue",
+            "red",
+            "red",
+            "red"
+          ],
+          "vote": [
+            "red",
+            "blue",
+            "blue",
+            "blue"
+          ]
+        },
+        "name": {
+          "action_mean": [
+            "green",
+            "green",
+            "white",
+            "white"
+          ],
+          "liquid": [
+            "blue",
+            "green",
+            "white",
+            "green"
+          ],
+          "liquid6": [
+            "blue",
+            "white",
+            "red",
+            "green"
+          ],
+          "mean": [
+            "blue",
+            "red",
+            "white",
+            "green"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "pooled": [
+            "red",
+            "white",
+            "green",
+            "green"
+          ],
+          "qwen": [
+            "red",
+            "white",
+            "green",
+            "blue"
+          ],
+          "qwen6": [
+            "white",
+            "red",
+            "green",
+            "blue"
+          ],
+          "smol": [
+            "blue",
+            "red",
+            "white",
+            "green"
+          ],
+          "smol6": [
+            "blue",
+            "green",
+            "white",
+            "red"
+          ],
+          "vote": [
+            "red",
+            "green",
+            "white",
+            "blue"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "name": [
+          3,
+          2,
+          0,
+          1
+        ]
+      },
+      "truth": [
+        "white",
+        "blue",
+        "green",
+        "red"
+      ],
+      "weights": [
+        0.4960697426976742,
+        0.5039302573023258,
+        0.0
+      ]
+    },
+    {
+      "answer": {
+        "action_mean": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "liquid": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "liquid6": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "mean": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "native": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "pooled": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "qwen": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "qwen6": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "smol": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "smol6": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "vote": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "cold": {
+        "action_mean": [
+          "white",
+          "green",
+          "white",
+          "green"
+        ],
+        "liquid": [
+          "white",
+          "green",
+          "white",
+          "green"
+        ],
+        "liquid6": [
+          "green",
+          "green",
+          "white",
+          "green"
+        ],
+        "mean": [
+          "green",
+          "green",
+          "white",
+          "green"
+        ],
+        "pooled": [
+          "white",
+          "green",
+          "white",
+          "green"
+        ],
+        "qwen": [
+          "green",
+          "green",
+          "white",
+          "green"
+        ],
+        "qwen6": [
+          "green",
+          "green",
+          "white",
+          "green"
+        ],
+        "smol": [
+          "green",
+          "green",
+          "white",
+          "green"
+        ],
+        "smol6": [
+          "green",
+          "green",
+          "white",
+          "green"
+        ],
+        "vote": [
+          "blue",
+          "green",
+          "white",
+          "green"
+        ]
+      },
+      "index": 7,
+      "move": {
+        "action_mean": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "liquid": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "liquid6": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "mean": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pooled": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "qwen": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "qwen6": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "smol": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "smol6": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "vote": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "predicted": {
+        "description": {
+          "action_mean": [
+            "green",
+            "green",
+            "white",
+            "white"
+          ],
+          "liquid": [
+            "green",
+            "green",
+            "white",
+            "white"
+          ],
+          "liquid6": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "mean": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "pooled": [
+            "green",
+            "green",
+            "white",
+            "white"
+          ],
+          "qwen": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "qwen6": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "smol": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "smol6": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "vote": [
+            "green",
+            "green",
+            "blue",
+            "blue"
+          ]
+        },
+        "name": {
+          "action_mean": [
+            "green",
+            "green",
+            "white",
+            "white"
+          ],
+          "liquid": [
+            "green",
+            "green",
+            "white",
+            "white"
+          ],
+          "liquid6": [
+            "green",
+            "green",
+            "white",
+            "green"
+          ],
+          "mean": [
+            "green",
+            "green",
+            "white",
+            "green"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "pooled": [
+            "green",
+            "green",
+            "white",
+            "white"
+          ],
+          "qwen": [
+            "green",
+            "green",
+            "white",
+            "green"
+          ],
+          "qwen6": [
+            "green",
+            "green",
+            "white",
+            "green"
+          ],
+          "smol": [
+            "green",
+            "green",
+            "white",
+            "green"
+          ],
+          "smol6": [
+            "green",
+            "green",
+            "white",
+            "green"
+          ],
+          "vote": [
+            "green",
+            "green",
+            "white",
+            "blue"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          1,
+          3,
+          0,
+          0
+        ],
+        "name": [
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      "truth": [
+        "blue",
+        "blue",
+        "white",
+        "green"
+      ],
+      "weights": [
+        0.2800547789636212,
+        0.3698767206923257,
+        0.350068500344053
+      ]
+    },
+    {
+      "answer": {
+        "action_mean": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "liquid": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "liquid6": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "mean": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "native": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "pooled": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "qwen": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "qwen6": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "smol": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "smol6": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "vote": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "cold": {
+        "action_mean": [
+          "red",
+          "red",
+          "green",
+          "red"
+        ],
+        "liquid": [
+          "white",
+          "red",
+          "blue",
+          "green"
+        ],
+        "liquid6": [
+          "blue",
+          "green",
+          "green",
+          "green"
+        ],
+        "mean": [
+          "white",
+          "red",
+          "green",
+          "blue"
+        ],
+        "pooled": [
+          "red",
+          "white",
+          "green",
+          "blue"
+        ],
+        "qwen": [
+          "red",
+          "white",
+          "green",
+          "blue"
+        ],
+        "qwen6": [
+          "white",
+          "red",
+          "green",
+          "blue"
+        ],
+        "smol": [
+          "white",
+          "blue",
+          "green",
+          "red"
+        ],
+        "smol6": [
+          "white",
+          "red",
+          "green",
+          "blue"
+        ],
+        "vote": [
+          "white",
+          "red",
+          "green",
+          "blue"
+        ]
+      },
+      "index": 8,
+      "move": {
+        "action_mean": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "liquid": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "liquid6": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "mean": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "pooled": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "qwen": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "qwen6": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "smol": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "smol6": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "vote": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "action_mean": [
+            "green",
+            "red",
+            "red",
+            "red"
+          ],
+          "liquid": [
+            "blue",
+            "green",
+            "white",
+            "red"
+          ],
+          "liquid6": [
+            "green",
+            "green",
+            "blue",
+            "green"
+          ],
+          "mean": [
+            "green",
+            "blue",
+            "white",
+            "red"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "green",
+            "blue"
+          ],
+          "pooled": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "qwen": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "qwen6": [
+            "green",
+            "blue",
+            "white",
+            "red"
+          ],
+          "smol": [
+            "green",
+            "red",
+            "white",
+            "blue"
+          ],
+          "smol6": [
+            "green",
+            "blue",
+            "white",
+            "red"
+          ],
+          "vote": [
+            "green",
+            "blue",
+            "white",
+            "red"
+          ]
+        },
+        "name": {
+          "action_mean": [
+            "green",
+            "red",
+            "red",
+            "red"
+          ],
+          "liquid": [
+            "blue",
+            "green",
+            "white",
+            "red"
+          ],
+          "liquid6": [
+            "green",
+            "green",
+            "blue",
+            "green"
+          ],
+          "mean": [
+            "green",
+            "blue",
+            "white",
+            "red"
+          ],
+          "native": [
+            "green",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "pooled": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "qwen": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "qwen6": [
+            "green",
+            "blue",
+            "white",
+            "red"
+          ],
+          "smol": [
+            "green",
+            "red",
+            "white",
+            "blue"
+          ],
+          "smol6": [
+            "green",
+            "blue",
+            "white",
+            "red"
+          ],
+          "vote": [
+            "green",
+            "blue",
+            "white",
+            "red"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          2,
+          3,
+          0,
+          1
+        ],
+        "name": [
+          2,
+          3,
+          0,
+          1
+        ]
+      },
+      "truth": [
+        "green",
+        "white",
+        "blue",
+        "red"
+      ],
+      "weights": [
+        0.4866062712033827,
+        0.5133937287966173,
+        0.0
+      ]
+    },
+    {
+      "answer": {
+        "action_mean": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "liquid": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "liquid6": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "mean": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "pooled": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "qwen": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "qwen6": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "smol": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "smol6": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "vote": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "cold": {
+        "action_mean": [
+          "green",
+          "green",
+          "green",
+          "blue"
+        ],
+        "liquid": [
+          "white",
+          "green",
+          "white",
+          "blue"
+        ],
+        "liquid6": [
+          "white",
+          "green",
+          "white",
+          "blue"
+        ],
+        "mean": [
+          "white",
+          "green",
+          "white",
+          "blue"
+        ],
+        "pooled": [
+          "blue",
+          "green",
+          "blue",
+          "green"
+        ],
+        "qwen": [
+          "red",
+          "green",
+          "red",
+          "blue"
+        ],
+        "qwen6": [
+          "white",
+          "blue",
+          "white",
+          "green"
+        ],
+        "smol": [
+          "blue",
+          "green",
+          "blue",
+          "white"
+        ],
+        "smol6": [
+          "blue",
+          "white",
+          "blue",
+          "green"
+        ],
+        "vote": [
+          "white",
+          "green",
+          "white",
+          "blue"
+        ]
+      },
+      "index": 9,
+      "move": {
+        "action_mean": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "liquid": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "liquid6": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "mean": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pooled": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "qwen": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "qwen6": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "smol": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "smol6": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "vote": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "action_mean": [
+            "blue",
+            "green",
+            "green",
+            "green"
+          ],
+          "liquid": [
+            "blue",
+            "green",
+            "white",
+            "white"
+          ],
+          "liquid6": [
+            "blue",
+            "green",
+            "white",
+            "white"
+          ],
+          "mean": [
+            "blue",
+            "green",
+            "white",
+            "white"
+          ],
+          "native": [
+            "blue",
+            "green",
+            "blue",
+            "blue"
+          ],
+          "pooled": [
+            "green",
+            "green",
+            "blue",
+            "blue"
+          ],
+          "qwen": [
+            "blue",
+            "green",
+            "green",
+            "red"
+          ],
+          "qwen6": [
+            "green",
+            "green",
+            "white",
+            "white"
+          ],
+          "smol": [
+            "white",
+            "green",
+            "blue",
+            "blue"
+          ],
+          "smol6": [
+            "green",
+            "white",
+            "blue",
+            "blue"
+          ],
+          "vote": [
+            "blue",
+            "green",
+            "white",
+            "white"
+          ]
+        },
+        "name": {
+          "action_mean": [
+            "blue",
+            "green",
+            "green",
+            "green"
+          ],
+          "liquid": [
+            "blue",
+            "green",
+            "white",
+            "white"
+          ],
+          "liquid6": [
+            "blue",
+            "green",
+            "white",
+            "white"
+          ],
+          "mean": [
+            "blue",
+            "green",
+            "white",
+            "white"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "red"
+          ],
+          "pooled": [
+            "green",
+            "green",
+            "blue",
+            "blue"
+          ],
+          "qwen": [
+            "blue",
+            "green",
+            "red",
+            "red"
+          ],
+          "qwen6": [
+            "green",
+            "green",
+            "white",
+            "white"
+          ],
+          "smol": [
+            "white",
+            "green",
+            "blue",
+            "blue"
+          ],
+          "smol6": [
+            "green",
+            "white",
+            "blue",
+            "blue"
+          ],
+          "vote": [
+            "blue",
+            "green",
+            "white",
+            "white"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          3,
+          1,
+          2,
+          2
+        ],
+        "name": [
+          3,
+          1,
+          2,
+          0
+        ]
+      },
+      "truth": [
+        "green",
+        "blue",
+        "white",
+        "white"
+      ],
+      "weights": [
+        0.38152155189472375,
+        0.35403042898927817,
+        0.264448019115998
+      ]
+    },
+    {
+      "answer": {
+        "action_mean": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "liquid": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "liquid6": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "mean": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "native": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "pooled": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "qwen": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "qwen6": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "smol": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "smol6": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "vote": [
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "cold": {
+        "action_mean": [
+          "white",
+          "white",
+          "white",
+          "blue"
+        ],
+        "liquid": [
+          "green",
+          "green",
+          "green",
+          "white"
+        ],
+        "liquid6": [
+          "green",
+          "green",
+          "green",
+          "white"
+        ],
+        "mean": [
+          "red",
+          "blue",
+          "red",
+          "blue"
+        ],
+        "pooled": [
+          "red",
+          "blue",
+          "red",
+          "blue"
+        ],
+        "qwen": [
+          "red",
+          "blue",
+          "red",
+          "blue"
+        ],
+        "qwen6": [
+          "red",
+          "blue",
+          "red",
+          "blue"
+        ],
+        "smol": [
+          "white",
+          "blue",
+          "red",
+          "blue"
+        ],
+        "smol6": [
+          "blue",
+          "red",
+          "red",
+          "red"
+        ],
+        "vote": [
+          "green",
+          "blue",
+          "white",
+          "red"
+        ]
+      },
+      "index": 10,
+      "move": {
+        "action_mean": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "liquid": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "liquid6": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "mean": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "pooled": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "qwen": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "qwen6": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "smol": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "smol6": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "vote": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "action_mean": [
+            "white",
+            "white",
+            "white",
+            "blue"
+          ],
+          "liquid": [
+            "green",
+            "green",
+            "green",
+            "white"
+          ],
+          "liquid6": [
+            "green",
+            "green",
+            "green",
+            "white"
+          ],
+          "mean": [
+            "red",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "native": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "pooled": [
+            "red",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "qwen": [
+            "red",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "qwen6": [
+            "red",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "smol": [
+            "white",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "smol6": [
+            "blue",
+            "red",
+            "red",
+            "red"
+          ],
+          "vote": [
+            "green",
+            "blue",
+            "blue",
+            "red"
+          ]
+        },
+        "name": {
+          "action_mean": [
+            "white",
+            "white",
+            "white",
+            "blue"
+          ],
+          "liquid": [
+            "green",
+            "green",
+            "green",
+            "white"
+          ],
+          "liquid6": [
+            "green",
+            "green",
+            "green",
+            "white"
+          ],
+          "mean": [
+            "red",
+            "red",
+            "blue",
+            "blue"
+          ],
+          "native": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "pooled": [
+            "red",
+            "red",
+            "blue",
+            "blue"
+          ],
+          "qwen": [
+            "red",
+            "red",
+            "blue",
+            "blue"
+          ],
+          "qwen6": [
+            "red",
+            "red",
+            "blue",
+            "blue"
+          ],
+          "smol": [
+            "white",
+            "red",
+            "blue",
+            "blue"
+          ],
+          "smol6": [
+            "blue",
+            "red",
+            "red",
+            "red"
+          ],
+          "vote": [
+            "green",
+            "white",
+            "blue",
+            "red"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          0,
+          1,
+          1,
+          3
+        ],
+        "name": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "truth": [
+        "green",
+        "white",
+        "red",
+        "blue"
+      ],
+      "weights": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "answer": {
+        "action_mean": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "liquid": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "liquid6": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "pooled": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "qwen": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "qwen6": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "smol": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "smol6": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "vote": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "cold": {
+        "action_mean": [
+          "blue",
+          "blue",
+          "blue",
+          "blue"
+        ],
+        "liquid": [
+          "green",
+          "white",
+          "white",
+          "red"
+        ],
+        "liquid6": [
+          "green",
+          "white",
+          "white",
+          "red"
+        ],
+        "mean": [
+          "red",
+          "red",
+          "red",
+          "blue"
+        ],
+        "pooled": [
+          "red",
+          "red",
+          "red",
+          "blue"
+        ],
+        "qwen": [
+          "red",
+          "red",
+          "red",
+          "blue"
+        ],
+        "qwen6": [
+          "red",
+          "white",
+          "white",
+          "green"
+        ],
+        "smol": [
+          "red",
+          "red",
+          "red",
+          "blue"
+        ],
+        "smol6": [
+          "blue",
+          "red",
+          "red",
+          "blue"
+        ],
+        "vote": [
+          "white",
+          "red",
+          "red",
+          "blue"
+        ]
+      },
+      "index": 11,
+      "move": {
+        "action_mean": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "liquid": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "liquid6": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "mean": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "pooled": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "qwen": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "qwen6": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "smol": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "smol6": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "vote": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "predicted": {
+        "description": {
+          "action_mean": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "liquid": [
+            "white",
+            "white",
+            "white",
+            "white"
+          ],
+          "liquid6": [
+            "white",
+            "white",
+            "white",
+            "white"
+          ],
+          "mean": [
+            "red",
+            "red",
+            "red",
+            "red"
+          ],
+          "native": [
+            "green",
+            "blue",
+            "green",
+            "green"
+          ],
+          "pooled": [
+            "red",
+            "red",
+            "red",
+            "red"
+          ],
+          "qwen": [
+            "red",
+            "red",
+            "red",
+            "red"
+          ],
+          "qwen6": [
+            "white",
+            "white",
+            "white",
+            "white"
+          ],
+          "smol": [
+            "red",
+            "red",
+            "red",
+            "red"
+          ],
+          "smol6": [
+            "red",
+            "red",
+            "red",
+            "red"
+          ],
+          "vote": [
+            "red",
+            "red",
+            "red",
+            "red"
+          ]
+        },
+        "name": {
+          "action_mean": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "liquid": [
+            "red",
+            "green",
+            "white",
+            "white"
+          ],
+          "liquid6": [
+            "red",
+            "green",
+            "white",
+            "white"
+          ],
+          "mean": [
+            "blue",
+            "red",
+            "red",
+            "red"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "green",
+            "green"
+          ],
+          "pooled": [
+            "blue",
+            "red",
+            "red",
+            "red"
+          ],
+          "qwen": [
+            "blue",
+            "red",
+            "red",
+            "red"
+          ],
+          "qwen6": [
+            "green",
+            "red",
+            "white",
+            "white"
+          ],
+          "smol": [
+            "blue",
+            "red",
+            "red",
+            "red"
+          ],
+          "smol6": [
+            "blue",
+            "blue",
+            "red",
+            "red"
+          ],
+          "vote": [
+            "blue",
+            "white",
+            "red",
+            "red"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          2,
+          2,
+          2,
+          1
+        ],
+        "name": [
+          3,
+          0,
+          2,
+          1
+        ]
+      },
+      "truth": [
+        "green",
+        "blue",
+        "red",
+        "red"
+      ],
+      "weights": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "answer": {
+        "action_mean": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "liquid": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "liquid6": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "mean": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pooled": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "qwen": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "qwen6": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "smol": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "smol6": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "vote": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "cold": {
+        "action_mean": [
+          "red",
+          "white",
+          "green",
+          "red"
+        ],
+        "liquid": [
+          "red",
+          "red",
+          "blue",
+          "red"
+        ],
+        "liquid6": [
+          "red",
+          "red",
+          "blue",
+          "red"
+        ],
+        "mean": [
+          "blue",
+          "white",
+          "green",
+          "red"
+        ],
+        "pooled": [
+          "blue",
+          "white",
+          "green",
+          "red"
+        ],
+        "qwen": [
+          "blue",
+          "white",
+          "green",
+          "red"
+        ],
+        "qwen6": [
+          "blue",
+          "white",
+          "green",
+          "red"
+        ],
+        "smol": [
+          "blue",
+          "white",
+          "green",
+          "red"
+        ],
+        "smol6": [
+          "green",
+          "red",
+          "blue",
+          "red"
+        ],
+        "vote": [
+          "blue",
+          "white",
+          "green",
+          "red"
+        ]
+      },
+      "index": 12,
+      "move": {
+        "action_mean": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "liquid": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "liquid6": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pooled": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "qwen": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "qwen6": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "smol": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "smol6": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "vote": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "predicted": {
+        "description": {
+          "action_mean": [
+            "green",
+            "red",
+            "red",
+            "white"
+          ],
+          "liquid": [
+            "blue",
+            "red",
+            "red",
+            "red"
+          ],
+          "liquid6": [
+            "blue",
+            "red",
+            "red",
+            "red"
+          ],
+          "mean": [
+            "green",
+            "red",
+            "red",
+            "white"
+          ],
+          "native": [
+            "blue",
+            "green",
+            "green",
+            "red"
+          ],
+          "pooled": [
+            "green",
+            "red",
+            "red",
+            "white"
+          ],
+          "qwen": [
+            "green",
+            "red",
+            "red",
+            "white"
+          ],
+          "qwen6": [
+            "green",
+            "red",
+            "red",
+            "white"
+          ],
+          "smol": [
+            "green",
+            "red",
+            "red",
+            "white"
+          ],
+          "smol6": [
+            "blue",
+            "red",
+            "red",
+            "red"
+          ],
+          "vote": [
+            "green",
+            "red",
+            "red",
+            "white"
+          ]
+        },
+        "name": {
+          "action_mean": [
+            "green",
+            "red",
+            "red",
+            "white"
+          ],
+          "liquid": [
+            "blue",
+            "red",
+            "red",
+            "red"
+          ],
+          "liquid6": [
+            "blue",
+            "red",
+            "red",
+            "red"
+          ],
+          "mean": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "native": [
+            "red",
+            "green",
+            "blue",
+            "red"
+          ],
+          "pooled": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "qwen": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "qwen6": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "smol": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "smol6": [
+            "blue",
+            "green",
+            "red",
+            "blue"
+          ],
+          "vote": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          2,
+          3,
+          3,
+          1
+        ],
+        "name": [
+          2,
+          0,
+          3,
+          1
+        ]
+      },
+      "truth": [
+        "green",
+        "blue",
+        "red",
+        "white"
+      ],
+      "weights": [
+        0.5169640432171752,
+        0.4830359567828249,
+        0.0
+      ]
+    },
+    {
+      "answer": {
+        "action_mean": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "liquid": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "liquid6": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "mean": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "native": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "pooled": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "qwen": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "qwen6": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "smol": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "smol6": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "vote": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "cold": {
+        "action_mean": [
+          "blue",
+          "green",
+          "green",
+          "green"
+        ],
+        "liquid": [
+          "white",
+          "blue",
+          "red",
+          "blue"
+        ],
+        "liquid6": [
+          "blue",
+          "green",
+          "white",
+          "blue"
+        ],
+        "mean": [
+          "blue",
+          "green",
+          "white",
+          "blue"
+        ],
+        "pooled": [
+          "blue",
+          "green",
+          "green",
+          "green"
+        ],
+        "qwen": [
+          "blue",
+          "green",
+          "green",
+          "blue"
+        ],
+        "qwen6": [
+          "white",
+          "red",
+          "red",
+          "blue"
+        ],
+        "smol": [
+          "blue",
+          "red",
+          "red",
+          "green"
+        ],
+        "smol6": [
+          "red",
+          "green",
+          "white",
+          "blue"
+        ],
+        "vote": [
+          "white",
+          "red",
+          "red",
+          "blue"
+        ]
+      },
+      "index": 13,
+      "move": {
+        "action_mean": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "liquid": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "liquid6": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "mean": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "pooled": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "qwen": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "qwen6": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "smol": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "smol6": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "vote": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "predicted": {
+        "description": {
+          "action_mean": [
+            "blue",
+            "green",
+            "green",
+            "green"
+          ],
+          "liquid": [
+            "white",
+            "blue",
+            "red",
+            "blue"
+          ],
+          "liquid6": [
+            "blue",
+            "blue",
+            "white",
+            "green"
+          ],
+          "mean": [
+            "blue",
+            "blue",
+            "white",
+            "green"
+          ],
+          "native": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "pooled": [
+            "blue",
+            "green",
+            "green",
+            "green"
+          ],
+          "qwen": [
+            "blue",
+            "blue",
+            "green",
+            "green"
+          ],
+          "qwen6": [
+            "white",
+            "blue",
+            "red",
+            "red"
+          ],
+          "smol": [
+            "blue",
+            "green",
+            "red",
+            "red"
+          ],
+          "smol6": [
+            "red",
+            "blue",
+            "white",
+            "green"
+          ],
+          "vote": [
+            "white",
+            "blue",
+            "red",
+            "red"
+          ]
+        },
+        "name": {
+          "action_mean": [
+            "blue",
+            "green",
+            "green",
+            "green"
+          ],
+          "liquid": [
+            "white",
+            "blue",
+            "red",
+            "blue"
+          ],
+          "liquid6": [
+            "blue",
+            "blue",
+            "white",
+            "green"
+          ],
+          "mean": [
+            "blue",
+            "blue",
+            "white",
+            "green"
+          ],
+          "native": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "pooled": [
+            "blue",
+            "green",
+            "green",
+            "green"
+          ],
+          "qwen": [
+            "blue",
+            "blue",
+            "green",
+            "green"
+          ],
+          "qwen6": [
+            "white",
+            "blue",
+            "red",
+            "red"
+          ],
+          "smol": [
+            "blue",
+            "green",
+            "red",
+            "red"
+          ],
+          "smol6": [
+            "red",
+            "blue",
+            "white",
+            "green"
+          ],
+          "vote": [
+            "white",
+            "blue",
+            "red",
+            "red"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          0,
+          3,
+          2,
+          1
+        ],
+        "name": [
+          0,
+          3,
+          2,
+          1
+        ]
+      },
+      "truth": [
+        "white",
+        "blue",
+        "red",
+        "red"
+      ],
+      "weights": [
+        0.32657642223073063,
+        0.323209707408795,
+        0.3502138703604743
+      ]
+    },
+    {
+      "answer": {
+        "action_mean": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "liquid": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "liquid6": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "native": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "pooled": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "qwen": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "qwen6": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "smol": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "smol6": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "vote": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "cold": {
+        "action_mean": [
+          "blue",
+          "green",
+          "white",
+          "white"
+        ],
+        "liquid": [
+          "blue",
+          "blue",
+          "red",
+          "white"
+        ],
+        "liquid6": [
+          "blue",
+          "blue",
+          "red",
+          "white"
+        ],
+        "mean": [
+          "blue",
+          "blue",
+          "red",
+          "white"
+        ],
+        "pooled": [
+          "blue",
+          "green",
+          "blue",
+          "white"
+        ],
+        "qwen": [
+          "green",
+          "red",
+          "blue",
+          "white"
+        ],
+        "qwen6": [
+          "green",
+          "red",
+          "blue",
+          "white"
+        ],
+        "smol": [
+          "blue",
+          "blue",
+          "red",
+          "white"
+        ],
+        "smol6": [
+          "blue",
+          "blue",
+          "red",
+          "white"
+        ],
+        "vote": [
+          "blue",
+          "green",
+          "red",
+          "white"
+        ]
+      },
+      "index": 14,
+      "move": {
+        "action_mean": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "liquid": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "liquid6": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "mean": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "pooled": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "qwen": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "qwen6": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "smol": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "smol6": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "vote": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "action_mean": [
+            "white",
+            "white",
+            "green",
+            "white"
+          ],
+          "liquid": [
+            "white",
+            "red",
+            "blue",
+            "red"
+          ],
+          "liquid6": [
+            "white",
+            "red",
+            "blue",
+            "red"
+          ],
+          "mean": [
+            "white",
+            "red",
+            "blue",
+            "red"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "pooled": [
+            "white",
+            "blue",
+            "green",
+            "blue"
+          ],
+          "qwen": [
+            "white",
+            "blue",
+            "red",
+            "blue"
+          ],
+          "qwen6": [
+            "white",
+            "blue",
+            "red",
+            "blue"
+          ],
+          "smol": [
+            "white",
+            "red",
+            "blue",
+            "red"
+          ],
+          "smol6": [
+            "white",
+            "red",
+            "blue",
+            "red"
+          ],
+          "vote": [
+            "white",
+            "red",
+            "green",
+            "red"
+          ]
+        },
+        "name": {
+          "action_mean": [
+            "white",
+            "blue",
+            "green",
+            "white"
+          ],
+          "liquid": [
+            "white",
+            "blue",
+            "blue",
+            "red"
+          ],
+          "liquid6": [
+            "white",
+            "blue",
+            "blue",
+            "red"
+          ],
+          "mean": [
+            "white",
+            "blue",
+            "blue",
+            "red"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "pooled": [
+            "white",
+            "blue",
+            "green",
+            "blue"
+          ],
+          "qwen": [
+            "white",
+            "green",
+            "red",
+            "blue"
+          ],
+          "qwen6": [
+            "white",
+            "green",
+            "red",
+            "blue"
+          ],
+          "smol": [
+            "white",
+            "blue",
+            "blue",
+            "red"
+          ],
+          "smol6": [
+            "white",
+            "blue",
+            "blue",
+            "red"
+          ],
+          "vote": [
+            "white",
+            "blue",
+            "green",
+            "red"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          3,
+          2,
+          1,
+          2
+        ],
+        "name": [
+          3,
+          0,
+          1,
+          2
+        ]
+      },
+      "truth": [
+        "green",
+        "white",
+        "red",
+        "blue"
+      ],
+      "weights": [
+        0.298112527212383,
+        0.4037749455751447,
+        0.29811252721247233
+      ]
+    },
+    {
+      "answer": {
+        "action_mean": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "liquid": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "liquid6": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "native": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "pooled": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "qwen": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "qwen6": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "smol": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "smol6": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "vote": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "cold": {
+        "action_mean": [
+          "blue",
+          "green",
+          "white",
+          "blue"
+        ],
+        "liquid": [
+          "red",
+          "green",
+          "blue",
+          "red"
+        ],
+        "liquid6": [
+          "red",
+          "green",
+          "blue",
+          "red"
+        ],
+        "mean": [
+          "blue",
+          "green",
+          "white",
+          "blue"
+        ],
+        "pooled": [
+          "blue",
+          "green",
+          "white",
+          "blue"
+        ],
+        "qwen": [
+          "blue",
+          "green",
+          "white",
+          "blue"
+        ],
+        "qwen6": [
+          "blue",
+          "green",
+          "red",
+          "blue"
+        ],
+        "smol": [
+          "blue",
+          "green",
+          "white",
+          "blue"
+        ],
+        "smol6": [
+          "blue",
+          "green",
+          "white",
+          "blue"
+        ],
+        "vote": [
+          "blue",
+          "green",
+          "white",
+          "blue"
+        ]
+      },
+      "index": 15,
+      "move": {
+        "action_mean": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "liquid": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "liquid6": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "mean": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "pooled": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "qwen": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "qwen6": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "smol": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "smol6": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "vote": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "action_mean": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "liquid": [
+            "red",
+            "red",
+            "red",
+            "green"
+          ],
+          "liquid6": [
+            "red",
+            "red",
+            "red",
+            "green"
+          ],
+          "mean": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "native": [
+            "green",
+            "blue",
+            "green",
+            "blue"
+          ],
+          "pooled": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "qwen": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "qwen6": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "smol": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "smol6": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "vote": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ]
+        },
+        "name": {
+          "action_mean": [
+            "blue",
+            "white",
+            "blue",
+            "green"
+          ],
+          "liquid": [
+            "red",
+            "blue",
+            "red",
+            "green"
+          ],
+          "liquid6": [
+            "red",
+            "blue",
+            "red",
+            "green"
+          ],
+          "mean": [
+            "blue",
+            "white",
+            "blue",
+            "green"
+          ],
+          "native": [
+            "green",
+            "blue",
+            "blue",
+            "red"
+          ],
+          "pooled": [
+            "blue",
+            "white",
+            "blue",
+            "green"
+          ],
+          "qwen": [
+            "blue",
+            "white",
+            "blue",
+            "green"
+          ],
+          "qwen6": [
+            "blue",
+            "red",
+            "blue",
+            "green"
+          ],
+          "smol": [
+            "blue",
+            "white",
+            "blue",
+            "green"
+          ],
+          "smol6": [
+            "blue",
+            "white",
+            "blue",
+            "green"
+          ],
+          "vote": [
+            "blue",
+            "white",
+            "blue",
+            "green"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          3,
+          0,
+          0,
+          1
+        ],
+        "name": [
+          3,
+          2,
+          0,
+          1
+        ]
+      },
+      "truth": [
+        "green",
+        "white",
+        "green",
+        "blue"
+      ],
+      "weights": [
+        0.3462240245049813,
+        0.3462239913318983,
+        0.3075519841631205
+      ]
+    }
+  ],
+  "claims": {
+    "matched": false,
+    "singles": false,
+    "smol": false,
+    "specific": false
+  },
+  "gates": {
+    "action_mean": {
+      "bijections": 39,
+      "correct": 138,
+      "n": 192,
+      "perfect": 20
+    },
+    "liquid": {
+      "assigned_correct": 98,
+      "bijections": 48,
+      "correct": 98,
+      "n": 192,
+      "perfect": 12
+    },
+    "liquid6": {
+      "assigned_correct": 101,
+      "bijections": 48,
+      "correct": 101,
+      "n": 192,
+      "perfect": 10
+    },
+    "mean": {
+      "assigned_correct": 139,
+      "bijections": 48,
+      "correct": 139,
+      "n": 192,
+      "perfect": 22
+    },
+    "pooled": {
+      "bijections": 46,
+      "correct": 134,
+      "n": 192,
+      "perfect": 21
+    },
+    "qwen": {
+      "assigned_correct": 135,
+      "bijections": 48,
+      "correct": 135,
+      "n": 192,
+      "perfect": 22
+    },
+    "qwen6": {
+      "assigned_correct": 138,
+      "bijections": 48,
+      "correct": 138,
+      "n": 192,
+      "perfect": 25
+    },
+    "smol": {
+      "assigned_correct": 122,
+      "bijections": 48,
+      "correct": 122,
+      "n": 192,
+      "perfect": 15
+    },
+    "smol6": {
+      "assigned_correct": 139,
+      "bijections": 48,
+      "correct": 139,
+      "n": 192,
+      "perfect": 22
+    },
+    "vote": {
+      "assigned_correct": 132,
+      "bijections": 48,
+      "correct": 132,
+      "n": 192,
+      "perfect": 20
+    }
+  },
+  "index": {
+    "chart": "19a7e48b5fb1235ae6001749f43807088f0dde49bc05272de0e186a8e048ea73",
+    "commit": "4aaa004a08c1a498448c74516a541d7912cc94c8",
+    "panels": {
+      "dev": "3a1623b423eb5c7f11fa5463e87e4929e24d143a9c3112a75246331b1a8a4f94",
+      "test": "5e8beefd969a9cb6f0c8f681a8bc1e3391eb893cc56538336ec623668ee6b946"
+    },
+    "pre_run_bundle_sha256": "7ef5b2141255dcb9f5a5a149c26941e43fa7a58c832d8821bbcd21c19b434661",
+    "split": "test",
+    "teachers": {
+      "liquid": "d8977b9b6776ca5495111e80e271ae42edcd9549085790c48295d5233444b05a",
+      "qwen": "79061e3cf408de6aec6466b5c0fd75bbfcad8a0fda5452a572194605fb6f2d27",
+      "smol": "34ce2c85671031aebdb87f63a41ed59c596dc86eac1eb28c8ef8c6e9d4ccec37"
+    }
+  },
+  "selection": {
+    "description": {
+      "correct": 47,
+      "n": 64
+    },
+    "name": {
+      "correct": 64,
+      "n": 64
+    }
+  },
+  "states": {
+    "action_mean": {
+      "cold_truth": 18,
+      "final_n": 64,
+      "final_truth": 18,
+      "read_same": 160,
+      "retained": 63,
+      "steps": 160,
+      "write_true": 72
+    },
+    "liquid": {
+      "cold_truth": 17,
+      "final_n": 64,
+      "final_truth": 19,
+      "read_same": 157,
+      "retained": 62,
+      "steps": 160,
+      "write_true": 61
+    },
+    "liquid6": {
+      "cold_truth": 18,
+      "final_n": 64,
+      "final_truth": 19,
+      "read_same": 159,
+      "retained": 61,
+      "steps": 160,
+      "write_true": 57
+    },
+    "mean": {
+      "cold_truth": 27,
+      "final_n": 64,
+      "final_truth": 27,
+      "read_same": 157,
+      "retained": 62,
+      "steps": 160,
+      "write_true": 97
+    },
+    "pooled": {
+      "cold_truth": 25,
+      "final_n": 64,
+      "final_truth": 24,
+      "read_same": 157,
+      "retained": 63,
+      "steps": 160,
+      "write_true": 86
+    },
+    "qwen": {
+      "cold_truth": 27,
+      "final_n": 64,
+      "final_truth": 27,
+      "read_same": 157,
+      "retained": 63,
+      "steps": 160,
+      "write_true": 100
+    },
+    "qwen6": {
+      "cold_truth": 30,
+      "final_n": 64,
+      "final_truth": 29,
+      "read_same": 158,
+      "retained": 62,
+      "steps": 160,
+      "write_true": 98
+    },
+    "smol": {
+      "cold_truth": 22,
+      "final_n": 64,
+      "final_truth": 22,
+      "read_same": 156,
+      "retained": 64,
+      "steps": 160,
+      "write_true": 75
+    },
+    "smol6": {
+      "cold_truth": 27,
+      "final_n": 64,
+      "final_truth": 27,
+      "read_same": 159,
+      "retained": 62,
+      "steps": 160,
+      "write_true": 88
+    },
+    "vote": {
+      "cold_truth": 28,
+      "final_n": 64,
+      "final_truth": 28,
+      "read_same": 160,
+      "retained": 64,
+      "steps": 160,
+      "write_true": 90
+    }
+  },
+  "tests": {
+    "answer.action_mean": {
+      "defeats": 2,
+      "gains": 11,
+      "holm": 1.0,
+      "losses": 3,
+      "net": 8,
+      "p": 0.109375,
+      "passed": false,
+      "ties": 6,
+      "wins": 8
+    },
+    "answer.liquid": {
+      "defeats": 2,
+      "gains": 17,
+      "holm": 0.6171875,
+      "losses": 8,
+      "net": 9,
+      "p": 0.03857421875,
+      "passed": false,
+      "ties": 4,
+      "wins": 10
+    },
+    "answer.liquid6": {
+      "defeats": 5,
+      "gains": 16,
+      "holm": 1.0,
+      "losses": 8,
+      "net": 8,
+      "p": 0.4239501953125,
+      "passed": false,
+      "ties": 2,
+      "wins": 9
+    },
+    "answer.mean": {
+      "defeats": 5,
+      "gains": 6,
+      "holm": 1.0,
+      "losses": 7,
+      "net": -1,
+      "p": 0.7265625,
+      "passed": false,
+      "ties": 8,
+      "wins": 3
+    },
+    "answer.qwen": {
+      "defeats": 5,
+      "gains": 6,
+      "holm": 1.0,
+      "losses": 7,
+      "net": -1,
+      "p": 0.453125,
+      "passed": false,
+      "ties": 9,
+      "wins": 2
+    },
+    "answer.qwen6": {
+      "defeats": 8,
+      "gains": 13,
+      "holm": 1.0,
+      "losses": 16,
+      "net": -3,
+      "p": 0.5810546875,
+      "passed": false,
+      "ties": 3,
+      "wins": 5
+    },
+    "answer.smol": {
+      "defeats": 2,
+      "gains": 7,
+      "holm": 1.0,
+      "losses": 3,
+      "net": 4,
+      "p": 0.2890625,
+      "passed": false,
+      "ties": 8,
+      "wins": 6
+    },
+    "answer.smol6": {
+      "defeats": 6,
+      "gains": 10,
+      "holm": 1.0,
+      "losses": 11,
+      "net": -1,
+      "p": 0.75390625,
+      "passed": false,
+      "ties": 6,
+      "wins": 4
+    },
+    "answer.vote": {
+      "defeats": 5,
+      "gains": 9,
+      "holm": 1.0,
+      "losses": 11,
+      "net": -2,
+      "p": 1.0,
+      "passed": false,
+      "ties": 7,
+      "wins": 4
+    },
+    "move.action_mean": {
+      "defeats": 5,
+      "gains": 6,
+      "holm": 1.0,
+      "losses": 10,
+      "net": -4,
+      "p": 0.7265625,
+      "passed": false,
+      "ties": 8,
+      "wins": 3
+    },
+    "move.liquid": {
+      "defeats": 1,
+      "gains": 50,
+      "holm": 0.10791015625,
+      "losses": 14,
+      "net": 36,
+      "p": 0.00634765625,
+      "passed": false,
+      "ties": 4,
+      "wins": 11
+    },
+    "move.liquid6": {
+      "defeats": 0,
+      "gains": 47,
+      "holm": 0.03515625,
+      "losses": 14,
+      "net": 33,
+      "p": 0.001953125,
+      "passed": true,
+      "ties": 6,
+      "wins": 10
+    },
+    "move.mean": {
+      "defeats": 4,
+      "gains": 5,
+      "holm": 1.0,
+      "losses": 10,
+      "net": -5,
+      "p": 0.375,
+      "passed": false,
+      "ties": 11,
+      "wins": 1
+    },
+    "move.qwen": {
+      "defeats": 2,
+      "gains": 6,
+      "holm": 1.0,
+      "losses": 7,
+      "net": -1,
+      "p": 1.0,
+      "passed": false,
+      "ties": 11,
+      "wins": 3
+    },
+    "move.qwen6": {
+      "defeats": 6,
+      "gains": 16,
+      "holm": 1.0,
+      "losses": 20,
+      "net": -4,
+      "p": 1.0,
+      "passed": false,
+      "ties": 5,
+      "wins": 5
+    },
+    "move.smol": {
+      "defeats": 1,
+      "gains": 19,
+      "holm": 0.6171875,
+      "losses": 7,
+      "net": 12,
+      "p": 0.0390625,
+      "passed": false,
+      "ties": 7,
+      "wins": 8
+    },
+    "move.smol6": {
+      "defeats": 7,
+      "gains": 18,
+      "holm": 1.0,
+      "losses": 23,
+      "net": -5,
+      "p": 0.7744140625,
+      "passed": false,
+      "ties": 4,
+      "wins": 5
+    },
+    "move.vote": {
+      "defeats": 4,
+      "gains": 10,
+      "holm": 1.0,
+      "losses": 8,
+      "net": 2,
+      "p": 1.0,
+      "passed": false,
+      "ties": 7,
+      "wins": 5
+    }
+  },
+  "weights": {
+    "liquid": {
+      "mean": 0.1680939470427881,
+      "positive": 8
+    },
+    "qwen": {
+      "mean": 0.43450163700906513,
+      "positive": 15
+    },
+    "smol": {
+      "mean": 0.3974044159481468,
+      "positive": 14
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "commit": "4aaa004a08c1a498448c74516a541d7912cc94c8",
+  "identical_bytes": 2688133,
+  "identical_files": {
+    "book-00.json": "7d494c683b3ae3e8198468e5ea4874810fa619b64e147e8b724674d6310ea84a",
+    "book-01.json": "fc8d9a04ca73861a8f67b03567ad96b00a37b6af5e70b3d5b754c6d496faf80c",
+    "book-02.json": "063c735a9ff083c886e583efd3f4daff3f48befcefd01a2775ddeaabc018ebca",
+    "book-03.json": "1b349050f1aec0fab317cd98fa941e6dfc622ed28901c2b92418da249f0acb3a",
+    "book-04.json": "51b1c4cf14df10851a2a7f1d8927eb4ceb73e15e05eab2fa28d3d0805dabb411",
+    "book-05.json": "76d80c3e4a66cd15b0cbe13661511557d7667f0cfc17c960e71c0eb8bab331f8",
+    "book-06.json": "96a27ecffc41e478ddf268be8ad37d4d1460d9267d53c7a555983cfd878101d0",
+    "book-07.json": "03905de70f21b1d401df97dc65648dc82ec15d62d28beb57c6f86ada1ef69a58",
+    "book-08.json": "14db61f03a1b480dad15c412ddea2387742f99c82a502c40b4c777a9d44e9527",
+    "book-09.json": "d2c608c6de5f798d231fd65fb760cfafc660edaed45ed272c334d46d7956f021",
+    "book-10.json": "fa10d7689389c7be3fc4de899827eeef9e141b733897db966757918c5fc3b649",
+    "book-11.json": "3ba2832e94444adb749b80f07a50d40ac892070c3f62296ef86145e95d9a9670",
+    "book-12.json": "76ad656e5f00be6d32ffa578ef9f8e21a99ed07b4526edf71186e98d1be74996",
+    "book-13.json": "92f9ff13371342944849f21e6f5c5895069c6462c9099401eb3a8352171b7447",
+    "book-14.json": "ad729bbe5961666479087197662dc0ca9cf3536d360a74cb3dbf30d285b7e808",
+    "book-15.json": "8599a4fe82482582d261c074eed6ab1f1714242d9c39cd9b9732978c5ee0840d",
+    "index.json": "0e8ac5ce33671bb73d0eb60fe2e5b47e478f96104d7ea54135d17c4dbf136e72",
+    "liquid.json": "af16eca9ee890d838abc53b8d63c23a202c8a43f46398f65dd2c3efbd28bdad3",
+    "qwen.json": "44ced896d44a4237a3189c2b23636f75e754ae25dd0b97cf2486a8dc3b2a3a77",
+    "smol.json": "4cb299df19076c55b5624454262965b2b77b9b7bc306a834479abda35d498011"
+  },
+  "observed_seconds": {
+    "normal": {
+      "liquid": 195.379,
+      "qwen": 196.061,
+      "reader": 500.59,
+      "smol": 130.167
+    },
+    "optimized": {
+      "liquid": 142.429,
+      "qwen": 76.372,
+      "reader": 579.41,
+      "smol": 68.824
+    }
+  },
+  "pre_run_bundle_sha256": "7ef5b2141255dcb9f5a5a149c26941e43fa7a58c832d8821bbcd21c19b434661",
+  "scope": "Same local CPU, Python normal and -O. Timings exclude process startup and imports."
+}
