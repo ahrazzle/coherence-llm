@@ -1,0 +1,39 @@
+{
+  "commit": "a21b4b10edd34e0a2028d7210044cd6d087b4e54",
+  "identical_bytes": 1595900,
+  "identical_files": {
+    "book-00.json": "f77cd35379fc4a6fdfc547b0572e9d9c50468d64380e650dc5321158956ae186",
+    "book-01.json": "a7e30a12af0b9448f854ebb70465d1c82fe47901029fcb8f8ec0cda9f62b598a",
+    "book-02.json": "43d374523004a66fb2e08e14bc3092070aff7550bbbad10174d2f100e6d5474b",
+    "book-03.json": "8ccf05d7254f6962a325694fe8178f13462b52a86d9ef8fee59f10e89ae666c9",
+    "book-04.json": "e5a684ee62a87954ac5718e537b2da09404c82bea4f0227b7cbf33828e26bc5f",
+    "book-05.json": "5b995260d2375c7f7aa0b7faef53b7fb1fc32255540d2999f47cb77563c5793d",
+    "book-06.json": "0b0c8f1e963bd4968f7a6cd437c132a6e5b74dbb9a60be32e9c76e1a71755fe3",
+    "book-07.json": "1360afadad951e76522b5ff76db74091207e8ee7182ff4365681dbaa112d0237",
+    "book-08.json": "f6c7aae5710150d2b93433768510163bcfab3b31d7860dc7b91ae3812fe7f126",
+    "book-09.json": "c82ea56b37ca1705acfaa31be4a870882b63cf26ba6fc6ddb86ca6fc6742a2bd",
+    "book-10.json": "dbf228c82ac2b61a701fff5b48b05ca0bd728d08ff73906157374fb013398a54",
+    "book-11.json": "0c0fb1ff46d27475581ccbe6605c52b83ac2642fca25027fb346edee4a021e3b",
+    "book-12.json": "609943b24e8025408e9f91ccc731d3f100e12b3b4e8248a9205cffa515d48112",
+    "book-13.json": "982ce1e67b8027ad03f564cfcbe997d5535689a0930fbd89b27cdd898384331d",
+    "book-14.json": "2e98c67e1b8694e341f7e7bd5d06576f53aff60ac00e09fe825e82e821de83dd",
+    "book-15.json": "f36266278f755ea465cb976c7dceb0349773d12b7cf5b13c9fed559f3e67c16e",
+    "donor.json": "e59e1f8f81c22bfe529aea0d1510b7bdb467a3adb3b69b8837209fd451152f96",
+    "index.json": "e9feafc9ca9a73faaddc192672724c171288ea8e7cce231d2ec5e5af7eb267e4",
+    "self.json": "2e849b6ecade0f94ca0d0cf99612a0d73a5234b8c7b1c2c0f572fc73c8aa8489"
+  },
+  "observed_seconds": {
+    "normal": {
+      "donor": 131.904,
+      "reader": 515.112,
+      "self": 156.81
+    },
+    "optimized": {
+      "donor": 108.402,
+      "reader": 449.263,
+      "self": 129.728
+    }
+  },
+  "pre_run_bundle_sha256": "e5bd3bf2612c27cf51497261b4cd58ace6eafb53b03158e9cad14f5f7538b3fd",
+  "scope": "Same local CPU, Python normal and -O. Timings exclude process startup and imports."
+}

@@ -1,0 +1,4913 @@
+{
+  "answers": {
+    "description.donor": {
+      "copied": 62,
+      "correct": 37,
+      "first": 37,
+      "mean_nll": 1.6630682051181793,
+      "n": 64,
+      "restricted": 37,
+      "selected_true": 37,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.donor_fixed": {
+      "copied": 62,
+      "correct": 50,
+      "first": 50,
+      "mean_nll": 1.1234129667282104,
+      "n": 64,
+      "restricted": 50,
+      "selected_true": 50,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.donor_table": {
+      "copied": 62,
+      "correct": 51,
+      "first": 51,
+      "mean_nll": 1.0666178166866302,
+      "n": 64,
+      "restricted": 51,
+      "selected_true": 51,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.native": {
+      "correct": 14,
+      "first": 14,
+      "mean_nll": 1.863749623298645,
+      "n": 64,
+      "restricted": 14,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.self": {
+      "copied": 64,
+      "correct": 20,
+      "first": 20,
+      "mean_nll": 2.2163906395435333,
+      "n": 64,
+      "restricted": 20,
+      "selected_true": 20,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.self_fixed": {
+      "copied": 62,
+      "correct": 25,
+      "first": 25,
+      "mean_nll": 2.076808214187622,
+      "n": 64,
+      "restricted": 25,
+      "selected_true": 25,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.self_table": {
+      "copied": 62,
+      "correct": 26,
+      "first": 26,
+      "mean_nll": 2.0296997725963593,
+      "n": 64,
+      "restricted": 26,
+      "selected_true": 26,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.donor": {
+      "copied": 64,
+      "correct": 42,
+      "first": 42,
+      "mean_nll": 1.4566797614097595,
+      "n": 64,
+      "restricted": 42,
+      "selected_true": 42,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.donor_fixed": {
+      "copied": 64,
+      "correct": 62,
+      "first": 62,
+      "mean_nll": 0.5763667821884155,
+      "n": 64,
+      "restricted": 62,
+      "selected_true": 62,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.donor_table": {
+      "copied": 64,
+      "correct": 64,
+      "first": 64,
+      "mean_nll": 0.5002461969852448,
+      "n": 64,
+      "restricted": 64,
+      "selected_true": 64,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.native": {
+      "correct": 16,
+      "first": 16,
+      "mean_nll": 1.91048464179039,
+      "n": 64,
+      "restricted": 16,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.self": {
+      "copied": 62,
+      "correct": 23,
+      "first": 23,
+      "mean_nll": 2.1813211143016815,
+      "n": 64,
+      "restricted": 23,
+      "selected_true": 24,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.self_fixed": {
+      "copied": 63,
+      "correct": 25,
+      "first": 25,
+      "mean_nll": 2.203802853822708,
+      "n": 64,
+      "restricted": 25,
+      "selected_true": 26,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.self_table": {
+      "copied": 63,
+      "correct": 26,
+      "first": 26,
+      "mean_nll": 2.1626451909542084,
+      "n": 64,
+      "restricted": 26,
+      "selected_true": 27,
+      "terminated": 64,
+      "valid": 64
+    }
+  },
+  "books": [
+    {
+      "answer": {
+        "donor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "self_fixed": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "self_table": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "cold": {
+        "donor": [
+          "blue",
+          "green",
+          "red",
+          "white"
+        ],
+        "donor_fixed": [
+          "blue",
+          "green",
+          "red",
+          "white"
+        ],
+        "donor_table": [
+          "blue",
+          "green",
+          "red",
+          "white"
+        ],
+        "self": [
+          "blue",
+          "green",
+          "white",
+          "red"
+        ],
+        "self_fixed": [
+          "white",
+          "green",
+          "red",
+          "blue"
+        ],
+        "self_table": [
+          "white",
+          "green",
+          "red",
+          "blue"
+        ]
+      },
+      "index": 0,
+      "move": {
+        "donor": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "self_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "donor": [
+            "green",
+            "white",
+            "red",
+            "blue"
+          ],
+          "donor_fixed": [
+            "green",
+            "white",
+            "red",
+            "blue"
+          ],
+          "donor_table": [
+            "green",
+            "white",
+            "red",
+            "blue"
+          ],
+          "native": [
+            "red",
+            "green",
+            "green",
+            "green"
+          ],
+          "self": [
+            "green",
+            "red",
+            "white",
+            "blue"
+          ],
+          "self_fixed": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "self_table": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ]
+        },
+        "name": {
+          "donor": [
+            "green",
+            "white",
+            "red",
+            "blue"
+          ],
+          "donor_fixed": [
+            "green",
+            "white",
+            "red",
+            "blue"
+          ],
+          "donor_table": [
+            "green",
+            "white",
+            "red",
+            "blue"
+          ],
+          "native": [
+            "blue",
+            "red",
+            "green",
+            "red"
+          ],
+          "self": [
+            "green",
+            "red",
+            "white",
+            "blue"
+          ],
+          "self_fixed": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "self_table": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          1,
+          3,
+          2,
+          0
+        ],
+        "name": [
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      "truth": [
+        "green",
+        "white",
+        "red",
+        "blue"
+      ],
+      "weights": []
+    },
+    {
+      "answer": {
+        "donor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "self": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "self_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_table": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "cold": {
+        "donor": [
+          "white",
+          "red",
+          "red",
+          "blue"
+        ],
+        "donor_fixed": [
+          "white",
+          "red",
+          "red",
+          "blue"
+        ],
+        "donor_table": [
+          "white",
+          "red",
+          "red",
+          "blue"
+        ],
+        "self": [
+          "green",
+          "red",
+          "red",
+          "blue"
+        ],
+        "self_fixed": [
+          "white",
+          "red",
+          "red",
+          "blue"
+        ],
+        "self_table": [
+          "white",
+          "red",
+          "red",
+          "blue"
+        ]
+      },
+      "index": 1,
+      "move": {
+        "donor": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "self_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "donor": [
+            "blue",
+            "red",
+            "white",
+            "red"
+          ],
+          "donor_fixed": [
+            "blue",
+            "red",
+            "white",
+            "red"
+          ],
+          "donor_table": [
+            "blue",
+            "red",
+            "white",
+            "red"
+          ],
+          "native": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "self": [
+            "blue",
+            "red",
+            "green",
+            "red"
+          ],
+          "self_fixed": [
+            "blue",
+            "red",
+            "white",
+            "red"
+          ],
+          "self_table": [
+            "blue",
+            "red",
+            "white",
+            "red"
+          ]
+        },
+        "name": {
+          "donor": [
+            "blue",
+            "red",
+            "white",
+            "red"
+          ],
+          "donor_fixed": [
+            "blue",
+            "red",
+            "white",
+            "red"
+          ],
+          "donor_table": [
+            "blue",
+            "red",
+            "white",
+            "red"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "self": [
+            "blue",
+            "red",
+            "green",
+            "red"
+          ],
+          "self_fixed": [
+            "blue",
+            "red",
+            "white",
+            "red"
+          ],
+          "self_table": [
+            "blue",
+            "red",
+            "white",
+            "red"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          3,
+          2,
+          0,
+          1
+        ],
+        "name": [
+          3,
+          2,
+          0,
+          1
+        ]
+      },
+      "truth": [
+        "blue",
+        "red",
+        "white",
+        "red"
+      ],
+      "weights": []
+    },
+    {
+      "answer": {
+        "donor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "self": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_fixed": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "self_table": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "cold": {
+        "donor": [
+          "white",
+          "red",
+          "blue",
+          "green"
+        ],
+        "donor_fixed": [
+          "white",
+          "red",
+          "blue",
+          "green"
+        ],
+        "donor_table": [
+          "white",
+          "red",
+          "blue",
+          "green"
+        ],
+        "self": [
+          "green",
+          "blue",
+          "white",
+          "red"
+        ],
+        "self_fixed": [
+          "white",
+          "red",
+          "green",
+          "blue"
+        ],
+        "self_table": [
+          "white",
+          "red",
+          "green",
+          "blue"
+        ]
+      },
+      "index": 2,
+      "move": {
+        "donor": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "self_fixed": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_table": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "donor": [
+            "blue",
+            "red",
+            "green",
+            "green"
+          ],
+          "donor_fixed": [
+            "blue",
+            "red",
+            "green",
+            "green"
+          ],
+          "donor_table": [
+            "blue",
+            "red",
+            "green",
+            "green"
+          ],
+          "native": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "self": [
+            "white",
+            "blue",
+            "red",
+            "red"
+          ],
+          "self_fixed": [
+            "green",
+            "green",
+            "blue",
+            "blue"
+          ],
+          "self_table": [
+            "green",
+            "green",
+            "blue",
+            "blue"
+          ]
+        },
+        "name": {
+          "donor": [
+            "blue",
+            "red",
+            "white",
+            "green"
+          ],
+          "donor_fixed": [
+            "blue",
+            "red",
+            "white",
+            "green"
+          ],
+          "donor_table": [
+            "blue",
+            "red",
+            "white",
+            "green"
+          ],
+          "native": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "self": [
+            "white",
+            "blue",
+            "green",
+            "red"
+          ],
+          "self_fixed": [
+            "green",
+            "green",
+            "white",
+            "blue"
+          ],
+          "self_table": [
+            "green",
+            "green",
+            "white",
+            "blue"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          2,
+          1,
+          3,
+          3
+        ],
+        "name": [
+          2,
+          1,
+          0,
+          3
+        ]
+      },
+      "truth": [
+        "blue",
+        "red",
+        "white",
+        "green"
+      ],
+      "weights": []
+    },
+    {
+      "answer": {
+        "donor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "self": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_table": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "cold": {
+        "donor": [
+          "blue",
+          "blue",
+          "white",
+          "red"
+        ],
+        "donor_fixed": [
+          "red",
+          "red",
+          "blue",
+          "white"
+        ],
+        "donor_table": [
+          "red",
+          "red",
+          "blue",
+          "white"
+        ],
+        "self": [
+          "white",
+          "white",
+          "red",
+          "blue"
+        ],
+        "self_fixed": [
+          "blue",
+          "blue",
+          "white",
+          "red"
+        ],
+        "self_table": [
+          "blue",
+          "blue",
+          "white",
+          "red"
+        ]
+      },
+      "index": 3,
+      "move": {
+        "donor": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_fixed": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_table": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "donor": [
+            "red",
+            "white",
+            "blue",
+            "red"
+          ],
+          "donor_fixed": [
+            "white",
+            "blue",
+            "red",
+            "white"
+          ],
+          "donor_table": [
+            "white",
+            "blue",
+            "red",
+            "white"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "self": [
+            "blue",
+            "red",
+            "white",
+            "blue"
+          ],
+          "self_fixed": [
+            "red",
+            "white",
+            "blue",
+            "red"
+          ],
+          "self_table": [
+            "red",
+            "white",
+            "blue",
+            "red"
+          ]
+        },
+        "name": {
+          "donor": [
+            "red",
+            "white",
+            "blue",
+            "blue"
+          ],
+          "donor_fixed": [
+            "white",
+            "blue",
+            "red",
+            "red"
+          ],
+          "donor_table": [
+            "white",
+            "blue",
+            "red",
+            "red"
+          ],
+          "native": [
+            "white",
+            "white",
+            "red",
+            "blue"
+          ],
+          "self": [
+            "blue",
+            "red",
+            "white",
+            "white"
+          ],
+          "self_fixed": [
+            "red",
+            "white",
+            "blue",
+            "blue"
+          ],
+          "self_table": [
+            "red",
+            "white",
+            "blue",
+            "blue"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "name": [
+          3,
+          2,
+          0,
+          1
+        ]
+      },
+      "truth": [
+        "white",
+        "blue",
+        "red",
+        "red"
+      ],
+      "weights": []
+    },
+    {
+      "answer": {
+        "donor": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "self": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "self_fixed": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "self_table": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "cold": {
+        "donor": [
+          "blue",
+          "red",
+          "green",
+          "white"
+        ],
+        "donor_fixed": [
+          "white",
+          "red",
+          "green",
+          "blue"
+        ],
+        "donor_table": [
+          "white",
+          "red",
+          "green",
+          "blue"
+        ],
+        "self": [
+          "green",
+          "red",
+          "white",
+          "blue"
+        ],
+        "self_fixed": [
+          "white",
+          "red",
+          "blue",
+          "green"
+        ],
+        "self_table": [
+          "white",
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "index": 4,
+      "move": {
+        "donor": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "self_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "donor": [
+            "red",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "donor_fixed": [
+            "red",
+            "white",
+            "white",
+            "green"
+          ],
+          "donor_table": [
+            "red",
+            "white",
+            "white",
+            "green"
+          ],
+          "native": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "self": [
+            "red",
+            "green",
+            "green",
+            "white"
+          ],
+          "self_fixed": [
+            "red",
+            "white",
+            "white",
+            "blue"
+          ],
+          "self_table": [
+            "red",
+            "white",
+            "white",
+            "blue"
+          ]
+        },
+        "name": {
+          "donor": [
+            "red",
+            "white",
+            "blue",
+            "green"
+          ],
+          "donor_fixed": [
+            "red",
+            "blue",
+            "white",
+            "green"
+          ],
+          "donor_table": [
+            "red",
+            "blue",
+            "white",
+            "green"
+          ],
+          "native": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "self": [
+            "green",
+            "blue",
+            "green",
+            "white"
+          ],
+          "self_fixed": [
+            "red",
+            "green",
+            "white",
+            "blue"
+          ],
+          "self_table": [
+            "red",
+            "green",
+            "white",
+            "blue"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          1,
+          0,
+          0,
+          2
+        ],
+        "name": [
+          1,
+          3,
+          0,
+          2
+        ]
+      },
+      "truth": [
+        "red",
+        "blue",
+        "white",
+        "green"
+      ],
+      "weights": []
+    },
+    {
+      "answer": {
+        "donor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "self": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_fixed": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "self_table": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "cold": {
+        "donor": [
+          "blue",
+          "blue",
+          "white",
+          "red"
+        ],
+        "donor_fixed": [
+          "blue",
+          "blue",
+          "white",
+          "red"
+        ],
+        "donor_table": [
+          "blue",
+          "blue",
+          "white",
+          "red"
+        ],
+        "self": [
+          "green",
+          "green",
+          "red",
+          "green"
+        ],
+        "self_fixed": [
+          "blue",
+          "blue",
+          "green",
+          "white"
+        ],
+        "self_table": [
+          "blue",
+          "blue",
+          "green",
+          "white"
+        ]
+      },
+      "index": 5,
+      "move": {
+        "donor": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "self_fixed": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_table": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "donor": [
+            "blue",
+            "white",
+            "blue",
+            "red"
+          ],
+          "donor_fixed": [
+            "blue",
+            "white",
+            "blue",
+            "red"
+          ],
+          "donor_table": [
+            "blue",
+            "white",
+            "blue",
+            "red"
+          ],
+          "native": [
+            "green",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "self": [
+            "green",
+            "red",
+            "green",
+            "green"
+          ],
+          "self_fixed": [
+            "blue",
+            "green",
+            "blue",
+            "white"
+          ],
+          "self_table": [
+            "blue",
+            "green",
+            "blue",
+            "white"
+          ]
+        },
+        "name": {
+          "donor": [
+            "blue",
+            "white",
+            "blue",
+            "red"
+          ],
+          "donor_fixed": [
+            "blue",
+            "white",
+            "blue",
+            "red"
+          ],
+          "donor_table": [
+            "blue",
+            "white",
+            "blue",
+            "red"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "red",
+            "red"
+          ],
+          "self": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "self_fixed": [
+            "blue",
+            "green",
+            "blue",
+            "white"
+          ],
+          "self_table": [
+            "blue",
+            "green",
+            "blue",
+            "white"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "name": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "truth": [
+        "blue",
+        "white",
+        "blue",
+        "red"
+      ],
+      "weights": []
+    },
+    {
+      "answer": {
+        "donor": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "self_fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_table": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "cold": {
+        "donor": [
+          "blue",
+          "red",
+          "white",
+          "green"
+        ],
+        "donor_fixed": [
+          "green",
+          "red",
+          "white",
+          "blue"
+        ],
+        "donor_table": [
+          "green",
+          "red",
+          "white",
+          "blue"
+        ],
+        "self": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ],
+        "self_fixed": [
+          "red",
+          "blue",
+          "green",
+          "white"
+        ],
+        "self_table": [
+          "red",
+          "blue",
+          "green",
+          "white"
+        ]
+      },
+      "index": 6,
+      "move": {
+        "donor": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "self_fixed": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "self_table": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "predicted": {
+        "description": {
+          "donor": [
+            "blue",
+            "green",
+            "green",
+            "white"
+          ],
+          "donor_fixed": [
+            "green",
+            "blue",
+            "green",
+            "white"
+          ],
+          "donor_table": [
+            "green",
+            "blue",
+            "green",
+            "white"
+          ],
+          "native": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "self": [
+            "green",
+            "blue",
+            "white",
+            "red"
+          ],
+          "self_fixed": [
+            "red",
+            "white",
+            "blue",
+            "green"
+          ],
+          "self_table": [
+            "red",
+            "white",
+            "blue",
+            "green"
+          ]
+        },
+        "name": {
+          "donor": [
+            "blue",
+            "green",
+            "red",
+            "white"
+          ],
+          "donor_fixed": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "donor_table": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "native": [
+            "blue",
+            "green",
+            "blue",
+            "blue"
+          ],
+          "self": [
+            "green",
+            "blue",
+            "white",
+            "red"
+          ],
+          "self_fixed": [
+            "red",
+            "white",
+            "blue",
+            "green"
+          ],
+          "self_table": [
+            "red",
+            "white",
+            "blue",
+            "green"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          0,
+          3,
+          1,
+          2
+        ],
+        "name": [
+          0,
+          3,
+          1,
+          2
+        ]
+      },
+      "truth": [
+        "green",
+        "blue",
+        "red",
+        "white"
+      ],
+      "weights": []
+    },
+    {
+      "answer": {
+        "donor": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "self_fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_table": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "cold": {
+        "donor": [
+          "green",
+          "green",
+          "red",
+          "white"
+        ],
+        "donor_fixed": [
+          "green",
+          "green",
+          "red",
+          "white"
+        ],
+        "donor_table": [
+          "green",
+          "red",
+          "red",
+          "white"
+        ],
+        "self": [
+          "red",
+          "green",
+          "green",
+          "white"
+        ],
+        "self_fixed": [
+          "red",
+          "white",
+          "green",
+          "red"
+        ],
+        "self_table": [
+          "white",
+          "green",
+          "green",
+          "red"
+        ]
+      },
+      "index": 7,
+      "move": {
+        "donor": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "self_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "donor": [
+            "white",
+            "green",
+            "white",
+            "white"
+          ],
+          "donor_fixed": [
+            "white",
+            "green",
+            "white",
+            "white"
+          ],
+          "donor_table": [
+            "white",
+            "red",
+            "white",
+            "white"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "self": [
+            "white",
+            "green",
+            "white",
+            "white"
+          ],
+          "self_fixed": [
+            "red",
+            "white",
+            "red",
+            "red"
+          ],
+          "self_table": [
+            "red",
+            "green",
+            "red",
+            "red"
+          ]
+        },
+        "name": {
+          "donor": [
+            "red",
+            "green",
+            "green",
+            "white"
+          ],
+          "donor_fixed": [
+            "red",
+            "green",
+            "green",
+            "white"
+          ],
+          "donor_table": [
+            "red",
+            "red",
+            "green",
+            "white"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "red"
+          ],
+          "self": [
+            "green",
+            "green",
+            "red",
+            "white"
+          ],
+          "self_fixed": [
+            "green",
+            "white",
+            "red",
+            "red"
+          ],
+          "self_table": [
+            "green",
+            "green",
+            "white",
+            "red"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          3,
+          1,
+          3,
+          3
+        ],
+        "name": [
+          2,
+          1,
+          0,
+          3
+        ]
+      },
+      "truth": [
+        "red",
+        "red",
+        "green",
+        "white"
+      ],
+      "weights": []
+    },
+    {
+      "answer": {
+        "donor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "self": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "self_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_table": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "cold": {
+        "donor": [
+          "red",
+          "white",
+          "blue",
+          "green"
+        ],
+        "donor_fixed": [
+          "red",
+          "white",
+          "blue",
+          "green"
+        ],
+        "donor_table": [
+          "red",
+          "white",
+          "blue",
+          "green"
+        ],
+        "self": [
+          "red",
+          "white",
+          "green",
+          "blue"
+        ],
+        "self_fixed": [
+          "red",
+          "white",
+          "blue",
+          "green"
+        ],
+        "self_table": [
+          "red",
+          "white",
+          "blue",
+          "green"
+        ]
+      },
+      "index": 8,
+      "move": {
+        "donor": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "self_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "self_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "donor": [
+            "blue",
+            "blue",
+            "red",
+            "red"
+          ],
+          "donor_fixed": [
+            "blue",
+            "blue",
+            "red",
+            "red"
+          ],
+          "donor_table": [
+            "blue",
+            "blue",
+            "red",
+            "red"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "self": [
+            "green",
+            "green",
+            "red",
+            "red"
+          ],
+          "self_fixed": [
+            "blue",
+            "blue",
+            "red",
+            "red"
+          ],
+          "self_table": [
+            "blue",
+            "blue",
+            "red",
+            "red"
+          ]
+        },
+        "name": {
+          "donor": [
+            "green",
+            "blue",
+            "white",
+            "red"
+          ],
+          "donor_fixed": [
+            "green",
+            "blue",
+            "white",
+            "red"
+          ],
+          "donor_table": [
+            "green",
+            "blue",
+            "white",
+            "red"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "self": [
+            "blue",
+            "green",
+            "white",
+            "red"
+          ],
+          "self_fixed": [
+            "green",
+            "blue",
+            "white",
+            "red"
+          ],
+          "self_table": [
+            "green",
+            "blue",
+            "white",
+            "red"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          2,
+          2,
+          0,
+          0
+        ],
+        "name": [
+          3,
+          2,
+          1,
+          0
+        ]
+      },
+      "truth": [
+        "green",
+        "blue",
+        "white",
+        "red"
+      ],
+      "weights": []
+    },
+    {
+      "answer": {
+        "donor": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "self": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_fixed": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "self_table": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "cold": {
+        "donor": [
+          "red",
+          "green",
+          "green",
+          "white"
+        ],
+        "donor_fixed": [
+          "red",
+          "green",
+          "green",
+          "white"
+        ],
+        "donor_table": [
+          "red",
+          "green",
+          "white",
+          "white"
+        ],
+        "self": [
+          "red",
+          "green",
+          "white",
+          "white"
+        ],
+        "self_fixed": [
+          "red",
+          "green",
+          "green",
+          "white"
+        ],
+        "self_table": [
+          "red",
+          "green",
+          "white",
+          "white"
+        ]
+      },
+      "index": 9,
+      "move": {
+        "donor": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "self_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "donor": [
+            "red",
+            "green",
+            "green",
+            "white"
+          ],
+          "donor_fixed": [
+            "red",
+            "green",
+            "green",
+            "white"
+          ],
+          "donor_table": [
+            "red",
+            "white",
+            "white",
+            "white"
+          ],
+          "native": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "self": [
+            "red",
+            "white",
+            "white",
+            "white"
+          ],
+          "self_fixed": [
+            "red",
+            "green",
+            "green",
+            "white"
+          ],
+          "self_table": [
+            "red",
+            "white",
+            "white",
+            "white"
+          ]
+        },
+        "name": {
+          "donor": [
+            "red",
+            "green",
+            "green",
+            "white"
+          ],
+          "donor_fixed": [
+            "red",
+            "green",
+            "green",
+            "white"
+          ],
+          "donor_table": [
+            "red",
+            "white",
+            "green",
+            "white"
+          ],
+          "native": [
+            "green",
+            "red",
+            "green",
+            "blue"
+          ],
+          "self": [
+            "red",
+            "white",
+            "green",
+            "white"
+          ],
+          "self_fixed": [
+            "red",
+            "green",
+            "green",
+            "white"
+          ],
+          "self_table": [
+            "red",
+            "white",
+            "green",
+            "white"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          0,
+          2,
+          2,
+          3
+        ],
+        "name": [
+          0,
+          2,
+          1,
+          3
+        ]
+      },
+      "truth": [
+        "red",
+        "white",
+        "green",
+        "white"
+      ],
+      "weights": []
+    },
+    {
+      "answer": {
+        "donor": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "self": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "self_fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_table": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "cold": {
+        "donor": [
+          "blue",
+          "white",
+          "green",
+          "red"
+        ],
+        "donor_fixed": [
+          "blue",
+          "green",
+          "white",
+          "red"
+        ],
+        "donor_table": [
+          "blue",
+          "green",
+          "white",
+          "red"
+        ],
+        "self": [
+          "red",
+          "green",
+          "white",
+          "blue"
+        ],
+        "self_fixed": [
+          "white",
+          "blue",
+          "red",
+          "green"
+        ],
+        "self_table": [
+          "white",
+          "blue",
+          "red",
+          "green"
+        ]
+      },
+      "index": 10,
+      "move": {
+        "donor": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "self_fixed": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "self_table": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "predicted": {
+        "description": {
+          "donor": [
+            "white",
+            "blue",
+            "red",
+            "green"
+          ],
+          "donor_fixed": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "donor_table": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "native": [
+            "green",
+            "green",
+            "green",
+            "blue"
+          ],
+          "self": [
+            "green",
+            "red",
+            "blue",
+            "white"
+          ],
+          "self_fixed": [
+            "blue",
+            "white",
+            "green",
+            "red"
+          ],
+          "self_table": [
+            "blue",
+            "white",
+            "green",
+            "red"
+          ]
+        },
+        "name": {
+          "donor": [
+            "white",
+            "blue",
+            "red",
+            "green"
+          ],
+          "donor_fixed": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "donor_table": [
+            "green",
+            "blue",
+            "red",
+            "white"
+          ],
+          "native": [
+            "red",
+            "red",
+            "red",
+            "blue"
+          ],
+          "self": [
+            "green",
+            "red",
+            "blue",
+            "white"
+          ],
+          "self_fixed": [
+            "blue",
+            "white",
+            "green",
+            "red"
+          ],
+          "self_table": [
+            "blue",
+            "white",
+            "green",
+            "red"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          1,
+          0,
+          3,
+          2
+        ],
+        "name": [
+          1,
+          0,
+          3,
+          2
+        ]
+      },
+      "truth": [
+        "green",
+        "blue",
+        "red",
+        "white"
+      ],
+      "weights": []
+    },
+    {
+      "answer": {
+        "donor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "self": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "self_fixed": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "self_table": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "cold": {
+        "donor": [
+          "green",
+          "red",
+          "green",
+          "blue"
+        ],
+        "donor_fixed": [
+          "red",
+          "green",
+          "red",
+          "white"
+        ],
+        "donor_table": [
+          "red",
+          "green",
+          "red",
+          "white"
+        ],
+        "self": [
+          "blue",
+          "green",
+          "blue",
+          "red"
+        ],
+        "self_fixed": [
+          "white",
+          "green",
+          "white",
+          "blue"
+        ],
+        "self_table": [
+          "white",
+          "green",
+          "white",
+          "red"
+        ]
+      },
+      "index": 11,
+      "move": {
+        "donor": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "donor": [
+            "blue",
+            "green",
+            "red",
+            "blue"
+          ],
+          "donor_fixed": [
+            "white",
+            "red",
+            "green",
+            "white"
+          ],
+          "donor_table": [
+            "white",
+            "red",
+            "green",
+            "white"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "self": [
+            "red",
+            "blue",
+            "green",
+            "red"
+          ],
+          "self_fixed": [
+            "blue",
+            "white",
+            "green",
+            "blue"
+          ],
+          "self_table": [
+            "red",
+            "white",
+            "green",
+            "red"
+          ]
+        },
+        "name": {
+          "donor": [
+            "blue",
+            "green",
+            "red",
+            "green"
+          ],
+          "donor_fixed": [
+            "white",
+            "red",
+            "green",
+            "red"
+          ],
+          "donor_table": [
+            "white",
+            "red",
+            "green",
+            "red"
+          ],
+          "native": [
+            "blue",
+            "red",
+            "blue",
+            "blue"
+          ],
+          "self": [
+            "red",
+            "blue",
+            "green",
+            "blue"
+          ],
+          "self_fixed": [
+            "blue",
+            "white",
+            "green",
+            "white"
+          ],
+          "self_table": [
+            "red",
+            "white",
+            "green",
+            "white"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          3,
+          0,
+          1,
+          3
+        ],
+        "name": [
+          3,
+          0,
+          1,
+          2
+        ]
+      },
+      "truth": [
+        "white",
+        "red",
+        "green",
+        "red"
+      ],
+      "weights": []
+    },
+    {
+      "answer": {
+        "donor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "self": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "self_fixed": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "self_table": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "cold": {
+        "donor": [
+          "green",
+          "blue",
+          "white",
+          "red"
+        ],
+        "donor_fixed": [
+          "green",
+          "blue",
+          "white",
+          "red"
+        ],
+        "donor_table": [
+          "green",
+          "blue",
+          "white",
+          "red"
+        ],
+        "self": [
+          "green",
+          "red",
+          "white",
+          "blue"
+        ],
+        "self_fixed": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ],
+        "self_table": [
+          "green",
+          "white",
+          "red",
+          "blue"
+        ]
+      },
+      "index": 12,
+      "move": {
+        "donor": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "self_fixed": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "self_table": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      "predicted": {
+        "description": {
+          "donor": [
+            "blue",
+            "red",
+            "blue",
+            "green"
+          ],
+          "donor_fixed": [
+            "blue",
+            "red",
+            "blue",
+            "green"
+          ],
+          "donor_table": [
+            "blue",
+            "red",
+            "blue",
+            "green"
+          ],
+          "native": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "self": [
+            "red",
+            "blue",
+            "red",
+            "green"
+          ],
+          "self_fixed": [
+            "white",
+            "blue",
+            "white",
+            "green"
+          ],
+          "self_table": [
+            "white",
+            "blue",
+            "white",
+            "green"
+          ]
+        },
+        "name": {
+          "donor": [
+            "blue",
+            "red",
+            "white",
+            "green"
+          ],
+          "donor_fixed": [
+            "blue",
+            "red",
+            "white",
+            "green"
+          ],
+          "donor_table": [
+            "blue",
+            "red",
+            "white",
+            "green"
+          ],
+          "native": [
+            "red",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "self": [
+            "red",
+            "blue",
+            "white",
+            "green"
+          ],
+          "self_fixed": [
+            "white",
+            "blue",
+            "red",
+            "green"
+          ],
+          "self_table": [
+            "white",
+            "blue",
+            "red",
+            "green"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          1,
+          3,
+          1,
+          0
+        ],
+        "name": [
+          1,
+          3,
+          2,
+          0
+        ]
+      },
+      "truth": [
+        "blue",
+        "red",
+        "white",
+        "green"
+      ],
+      "weights": []
+    },
+    {
+      "answer": {
+        "donor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "self": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_table": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "cold": {
+        "donor": [
+          "blue",
+          "red",
+          "blue",
+          "green"
+        ],
+        "donor_fixed": [
+          "blue",
+          "red",
+          "blue",
+          "green"
+        ],
+        "donor_table": [
+          "blue",
+          "red",
+          "blue",
+          "green"
+        ],
+        "self": [
+          "green",
+          "white",
+          "green",
+          "red"
+        ],
+        "self_fixed": [
+          "blue",
+          "red",
+          "blue",
+          "green"
+        ],
+        "self_table": [
+          "blue",
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "index": 13,
+      "move": {
+        "donor": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "predicted": {
+        "description": {
+          "donor": [
+            "blue",
+            "red",
+            "green",
+            "blue"
+          ],
+          "donor_fixed": [
+            "blue",
+            "red",
+            "green",
+            "blue"
+          ],
+          "donor_table": [
+            "blue",
+            "red",
+            "green",
+            "blue"
+          ],
+          "native": [
+            "blue",
+            "green",
+            "blue",
+            "blue"
+          ],
+          "self": [
+            "white",
+            "white",
+            "red",
+            "green"
+          ],
+          "self_fixed": [
+            "blue",
+            "red",
+            "green",
+            "blue"
+          ],
+          "self_table": [
+            "blue",
+            "red",
+            "green",
+            "blue"
+          ]
+        },
+        "name": {
+          "donor": [
+            "blue",
+            "red",
+            "green",
+            "blue"
+          ],
+          "donor_fixed": [
+            "blue",
+            "red",
+            "green",
+            "blue"
+          ],
+          "donor_table": [
+            "blue",
+            "red",
+            "green",
+            "blue"
+          ],
+          "native": [
+            "green",
+            "green",
+            "green",
+            "green"
+          ],
+          "self": [
+            "green",
+            "white",
+            "red",
+            "green"
+          ],
+          "self_fixed": [
+            "blue",
+            "red",
+            "green",
+            "blue"
+          ],
+          "self_table": [
+            "blue",
+            "red",
+            "green",
+            "blue"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          1,
+          1,
+          3,
+          0
+        ],
+        "name": [
+          2,
+          1,
+          3,
+          0
+        ]
+      },
+      "truth": [
+        "blue",
+        "red",
+        "green",
+        "blue"
+      ],
+      "weights": []
+    },
+    {
+      "answer": {
+        "donor": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "self": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "self_fixed": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "self_table": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "cold": {
+        "donor": [
+          "green",
+          "white",
+          "blue",
+          "red"
+        ],
+        "donor_fixed": [
+          "red",
+          "white",
+          "blue",
+          "green"
+        ],
+        "donor_table": [
+          "red",
+          "white",
+          "blue",
+          "green"
+        ],
+        "self": [
+          "blue",
+          "white",
+          "green",
+          "red"
+        ],
+        "self_fixed": [
+          "white",
+          "green",
+          "blue",
+          "red"
+        ],
+        "self_table": [
+          "white",
+          "green",
+          "blue",
+          "red"
+        ]
+      },
+      "index": 14,
+      "move": {
+        "donor": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "self_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      "predicted": {
+        "description": {
+          "donor": [
+            "green",
+            "red",
+            "blue",
+            "blue"
+          ],
+          "donor_fixed": [
+            "red",
+            "green",
+            "blue",
+            "blue"
+          ],
+          "donor_table": [
+            "red",
+            "green",
+            "blue",
+            "blue"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "self": [
+            "blue",
+            "red",
+            "green",
+            "green"
+          ],
+          "self_fixed": [
+            "white",
+            "red",
+            "blue",
+            "blue"
+          ],
+          "self_table": [
+            "white",
+            "red",
+            "blue",
+            "blue"
+          ]
+        },
+        "name": {
+          "donor": [
+            "green",
+            "red",
+            "white",
+            "blue"
+          ],
+          "donor_fixed": [
+            "red",
+            "green",
+            "white",
+            "blue"
+          ],
+          "donor_table": [
+            "red",
+            "green",
+            "white",
+            "blue"
+          ],
+          "native": [
+            "blue",
+            "green",
+            "green",
+            "green"
+          ],
+          "self": [
+            "blue",
+            "red",
+            "white",
+            "green"
+          ],
+          "self_fixed": [
+            "white",
+            "red",
+            "green",
+            "blue"
+          ],
+          "self_table": [
+            "white",
+            "red",
+            "green",
+            "blue"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          0,
+          3,
+          2,
+          2
+        ],
+        "name": [
+          0,
+          3,
+          1,
+          2
+        ]
+      },
+      "truth": [
+        "red",
+        "green",
+        "white",
+        "blue"
+      ],
+      "weights": []
+    },
+    {
+      "answer": {
+        "donor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "self": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "self_fixed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "self_table": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "cold": {
+        "donor": [
+          "green",
+          "white",
+          "green",
+          "blue"
+        ],
+        "donor_fixed": [
+          "blue",
+          "green",
+          "blue",
+          "red"
+        ],
+        "donor_table": [
+          "blue",
+          "green",
+          "blue",
+          "red"
+        ],
+        "self": [
+          "blue",
+          "red",
+          "blue",
+          "green"
+        ],
+        "self_fixed": [
+          "white",
+          "blue",
+          "white",
+          "green"
+        ],
+        "self_table": [
+          "white",
+          "blue",
+          "white",
+          "green"
+        ]
+      },
+      "index": 15,
+      "move": {
+        "donor": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "donor_fixed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "donor_table": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "self": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "self_fixed": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "self_table": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "predicted": {
+        "description": {
+          "donor": [
+            "white",
+            "blue",
+            "blue",
+            "green"
+          ],
+          "donor_fixed": [
+            "green",
+            "red",
+            "red",
+            "blue"
+          ],
+          "donor_table": [
+            "green",
+            "red",
+            "red",
+            "blue"
+          ],
+          "native": [
+            "green",
+            "blue",
+            "green",
+            "blue"
+          ],
+          "self": [
+            "red",
+            "green",
+            "green",
+            "blue"
+          ],
+          "self_fixed": [
+            "blue",
+            "green",
+            "green",
+            "white"
+          ],
+          "self_table": [
+            "blue",
+            "green",
+            "green",
+            "white"
+          ]
+        },
+        "name": {
+          "donor": [
+            "white",
+            "green",
+            "blue",
+            "green"
+          ],
+          "donor_fixed": [
+            "green",
+            "blue",
+            "red",
+            "blue"
+          ],
+          "donor_table": [
+            "green",
+            "blue",
+            "red",
+            "blue"
+          ],
+          "native": [
+            "blue",
+            "blue",
+            "blue",
+            "blue"
+          ],
+          "self": [
+            "red",
+            "blue",
+            "green",
+            "blue"
+          ],
+          "self_fixed": [
+            "blue",
+            "white",
+            "green",
+            "white"
+          ],
+          "self_table": [
+            "blue",
+            "white",
+            "green",
+            "white"
+          ]
+        }
+      },
+      "selected": {
+        "description": [
+          1,
+          3,
+          3,
+          0
+        ],
+        "name": [
+          1,
+          2,
+          3,
+          0
+        ]
+      },
+      "truth": [
+        "green",
+        "blue",
+        "red",
+        "blue"
+      ],
+      "weights": []
+    }
+  ],
+  "claims": {
+    "donor_fixed_vs_donor": false,
+    "donor_fixed_vs_self_fixed": true,
+    "donor_geometry": false,
+    "self_fixed_vs_self": false,
+    "self_geometry": false
+  },
+  "gates": {
+    "donor": {
+      "assigned_correct": 163,
+      "bijections": 48,
+      "change_correct": 148,
+      "change_n": 161,
+      "correct": 163,
+      "n": 192,
+      "perfect": 34,
+      "stay_correct": 15,
+      "stay_n": 31
+    },
+    "donor_fixed": {
+      "assigned_correct": 192,
+      "bijections": 48,
+      "change_correct": 161,
+      "change_n": 161,
+      "correct": 192,
+      "n": 192,
+      "perfect": 48,
+      "stay_correct": 31,
+      "stay_n": 31
+    },
+    "donor_table": {
+      "assigned_correct": 192,
+      "bijections": 48,
+      "change_correct": 161,
+      "change_n": 161,
+      "correct": 192,
+      "n": 192,
+      "perfect": 48,
+      "stay_correct": 31,
+      "stay_n": 31
+    },
+    "self": {
+      "assigned_correct": 100,
+      "bijections": 48,
+      "change_correct": 70,
+      "change_n": 161,
+      "correct": 100,
+      "n": 192,
+      "perfect": 7,
+      "stay_correct": 30,
+      "stay_n": 31
+    },
+    "self_fixed": {
+      "assigned_correct": 149,
+      "bijections": 48,
+      "change_correct": 128,
+      "change_n": 161,
+      "correct": 149,
+      "n": 192,
+      "perfect": 30,
+      "stay_correct": 21,
+      "stay_n": 31
+    },
+    "self_table": {
+      "assigned_correct": 149,
+      "bijections": 48,
+      "change_correct": 128,
+      "change_n": 161,
+      "correct": 149,
+      "n": 192,
+      "perfect": 30,
+      "stay_correct": 21,
+      "stay_n": 31
+    }
+  },
+  "index": {
+    "chart": "19a7e48b5fb1235ae6001749f43807088f0dde49bc05272de0e186a8e048ea73",
+    "commit": "a21b4b10edd34e0a2028d7210044cd6d087b4e54",
+    "panel": "06378b13e3bbc59389ddf0a00bd8130d116be90fa9cbd2576e67e7b28b896c30",
+    "pre_run_bundle_sha256": "e5bd3bf2612c27cf51497261b4cd58ace6eafb53b03158e9cad14f5f7538b3fd",
+    "teachers": {
+      "donor": "535338de79a71d70264260f8f063c0ee1bf538c1f219e96a2a0cfcab9c895124",
+      "self": "3338c0b6cff25af28e0a532e71862e01d490ae2f0dfa52b2ae05a6721890a5f5"
+    }
+  },
+  "offsets": {
+    "donor": -0.32143147648484616,
+    "self": 0.1556828104787402
+  },
+  "selection": {
+    "description": {
+      "correct": 51,
+      "n": 64
+    },
+    "name": {
+      "correct": 64,
+      "n": 64
+    }
+  },
+  "states": {
+    "donor": {
+      "cold_truth": 42,
+      "final_n": 64,
+      "final_truth": 41,
+      "read_same": 160,
+      "retained": 63,
+      "steps": 160,
+      "write_true": 112
+    },
+    "donor_fixed": {
+      "cold_truth": 62,
+      "final_n": 64,
+      "final_truth": 61,
+      "read_same": 160,
+      "retained": 63,
+      "steps": 160,
+      "write_true": 154
+    },
+    "donor_table": {
+      "cold_truth": 64,
+      "final_n": 64,
+      "final_truth": 64,
+      "read_same": 160,
+      "retained": 64,
+      "steps": 160,
+      "write_true": 160
+    },
+    "self": {
+      "cold_truth": 24,
+      "final_n": 64,
+      "final_truth": 24,
+      "read_same": 157,
+      "retained": 63,
+      "steps": 160,
+      "write_true": 60
+    },
+    "self_fixed": {
+      "cold_truth": 26,
+      "final_n": 64,
+      "final_truth": 26,
+      "read_same": 158,
+      "retained": 63,
+      "steps": 160,
+      "write_true": 74
+    },
+    "self_table": {
+      "cold_truth": 27,
+      "final_n": 64,
+      "final_truth": 27,
+      "read_same": 160,
+      "retained": 64,
+      "steps": 160,
+      "write_true": 75
+    }
+  },
+  "tests": {
+    "answer.donor_fixed.donor": {
+      "defeats": 0,
+      "gains": 20,
+      "holm": 0.0625,
+      "losses": 0,
+      "net": 20,
+      "p": 0.015625,
+      "passed": false,
+      "ties": 9,
+      "wins": 7
+    },
+    "answer.donor_fixed.donor_table": {
+      "defeats": 2,
+      "gains": 0,
+      "holm": 1.0,
+      "losses": 2,
+      "net": -2,
+      "p": 0.5,
+      "passed": false,
+      "ties": 14,
+      "wins": 0
+    },
+    "answer.donor_fixed.self_fixed": {
+      "defeats": 0,
+      "gains": 37,
+      "holm": 0.0029296875,
+      "losses": 0,
+      "net": 37,
+      "p": 0.00048828125,
+      "passed": true,
+      "ties": 4,
+      "wins": 12
+    },
+    "answer.self_fixed.self": {
+      "defeats": 6,
+      "gains": 14,
+      "holm": 1.0,
+      "losses": 12,
+      "net": 2,
+      "p": 1.0,
+      "passed": false,
+      "ties": 4,
+      "wins": 6
+    },
+    "answer.self_fixed.self_table": {
+      "defeats": 1,
+      "gains": 0,
+      "holm": 1.0,
+      "losses": 1,
+      "net": -1,
+      "p": 1.0,
+      "passed": false,
+      "ties": 15,
+      "wins": 0
+    },
+    "move.donor_fixed.donor": {
+      "defeats": 0,
+      "gains": 29,
+      "holm": 0.01953125,
+      "losses": 0,
+      "net": 29,
+      "p": 0.00390625,
+      "passed": true,
+      "ties": 7,
+      "wins": 9
+    },
+    "move.donor_fixed.self_fixed": {
+      "defeats": 0,
+      "gains": 43,
+      "holm": 0.001708984375,
+      "losses": 0,
+      "net": 43,
+      "p": 0.000244140625,
+      "passed": true,
+      "ties": 3,
+      "wins": 13
+    },
+    "move.self_fixed.self": {
+      "defeats": 0,
+      "gains": 59,
+      "holm": 0.00048828125,
+      "losses": 10,
+      "net": 49,
+      "p": 6.103515625e-05,
+      "passed": true,
+      "ties": 1,
+      "wins": 15
+    }
+  }
+}
