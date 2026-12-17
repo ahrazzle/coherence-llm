@@ -1,0 +1,50 @@
+[
+  {
+    "digests": {
+      "anchors.json": "222e4b0c33e8bf22a589fda86b26c40309e5a1907ceb9bc81b5120fc02c86aa2",
+      "index.json": "6738b7f6ba3002f016266e2d2a31ca8cf3214d2352b349ebdb6a5ca6c17a2d1e",
+      "world-00.json": "97af35ce1a87b6f9b5e901b4a446e05aa847a4ae251972806d20d024ab2abb30",
+      "world-01.json": "3218e2946461334eeb9161d0a822a4f967ec0b4fa0833c935a95890ed9a20e7b",
+      "world-02.json": "ed2d612414600877965e939ebf2598a8894781ebb25e019f80f9c01fc235fb9d",
+      "world-03.json": "72c562fc891882eb3a6e20f0c5fb3f6c9a8b86d5ada2a2ef45c2f890b563c136",
+      "world-04.json": "4b59efb0c898af06b221981d2ea270d17e488042393ce1489c8197612520c2ce",
+      "world-05.json": "65703fff1138c18d69eb561980f838fcc6761a1335207f7440f4e8c40b349633",
+      "world-06.json": "deb94b507af44faa79c0dc488c4550b39a40d259d313a2f364e8cec13ca56425",
+      "world-07.json": "bab5ca3dbc5d7f65b457814a4c2e397efad74af03eac451b63481dbd06057796",
+      "world-08.json": "a3cfddce192319fdafd6262ab68554c6b65f87b6f0a12d7e3c20d1bfce507ddf",
+      "world-09.json": "9f502cbf21bd9be3977c7d3545de61cc8a65834d682c97ca77c21d068b7c5ef9",
+      "world-10.json": "3ba5d1be974676751184748cc788231346bd4fdc3abb1775bbe6d68ae5b62f4d",
+      "world-11.json": "750fe189d355a972fdbf130071d2bee421687f441c2e7c940a5fface621b16f1",
+      "world-12.json": "abc9406747cefd9c3f18978097332d11bc6746cb2b404aa35aab8eb449582846",
+      "world-13.json": "ca2209b61d0cc4d59a582a0a561d4b5e2b8ea4f0f54783d8ad3dcb6f086167df",
+      "world-14.json": "c32080e786e1f3b0f5fe8d80b9bb7e85dac5eab687307310454676573feb09cc",
+      "world-15.json": "1e88b3982a5707f1a12839a96e128ee2bc1ea90e810b8ec417921ba3dc274089"
+    },
+    "mode": "normal",
+    "raw_bytes": 1044775
+  },
+  {
+    "digests": {
+      "anchors.json": "222e4b0c33e8bf22a589fda86b26c40309e5a1907ceb9bc81b5120fc02c86aa2",
+      "index.json": "6738b7f6ba3002f016266e2d2a31ca8cf3214d2352b349ebdb6a5ca6c17a2d1e",
+      "world-00.json": "97af35ce1a87b6f9b5e901b4a446e05aa847a4ae251972806d20d024ab2abb30",
+      "world-01.json": "3218e2946461334eeb9161d0a822a4f967ec0b4fa0833c935a95890ed9a20e7b",
+      "world-02.json": "ed2d612414600877965e939ebf2598a8894781ebb25e019f80f9c01fc235fb9d",
+      "world-03.json": "72c562fc891882eb3a6e20f0c5fb3f6c9a8b86d5ada2a2ef45c2f890b563c136",
+      "world-04.json": "4b59efb0c898af06b221981d2ea270d17e488042393ce1489c8197612520c2ce",
+      "world-05.json": "65703fff1138c18d69eb561980f838fcc6761a1335207f7440f4e8c40b349633",
+      "world-06.json": "deb94b507af44faa79c0dc488c4550b39a40d259d313a2f364e8cec13ca56425",
+      "world-07.json": "bab5ca3dbc5d7f65b457814a4c2e397efad74af03eac451b63481dbd06057796",
+      "world-08.json": "a3cfddce192319fdafd6262ab68554c6b65f87b6f0a12d7e3c20d1bfce507ddf",
+      "world-09.json": "9f502cbf21bd9be3977c7d3545de61cc8a65834d682c97ca77c21d068b7c5ef9",
+      "world-10.json": "3ba5d1be974676751184748cc788231346bd4fdc3abb1775bbe6d68ae5b62f4d",
+      "world-11.json": "750fe189d355a972fdbf130071d2bee421687f441c2e7c940a5fface621b16f1",
+      "world-12.json": "abc9406747cefd9c3f18978097332d11bc6746cb2b404aa35aab8eb449582846",
+      "world-13.json": "ca2209b61d0cc4d59a582a0a561d4b5e2b8ea4f0f54783d8ad3dcb6f086167df",
+      "world-14.json": "c32080e786e1f3b0f5fe8d80b9bb7e85dac5eab687307310454676573feb09cc",
+      "world-15.json": "1e88b3982a5707f1a12839a96e128ee2bc1ea90e810b8ec417921ba3dc274089"
+    },
+    "mode": "optimized",
+    "raw_bytes": 1044775
+  }
+]

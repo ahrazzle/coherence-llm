@@ -1,0 +1,366 @@
+{
+  "change_from_auto": {
+    "aligned": {
+      "abs_color_shift": 0,
+      "changed_preference": 0,
+      "changed_word": 0
+    },
+    "end_only": {
+      "abs_color_shift": 8.376810073852539,
+      "changed_preference": 46,
+      "changed_word": 36
+    },
+    "muted": {
+      "abs_color_shift": 2.0048646926879883,
+      "changed_preference": 0,
+      "changed_word": 3
+    },
+    "native": {
+      "abs_color_shift": 6.24237060546875,
+      "changed_preference": 0,
+      "changed_word": 23
+    },
+    "neutral": {
+      "abs_color_shift": 5.707920074462891,
+      "changed_preference": 2,
+      "changed_word": 15
+    },
+    "pinned": {
+      "abs_color_shift": 4.73481559753418,
+      "changed_preference": 41,
+      "changed_word": 42
+    },
+    "refresh": {
+      "abs_color_shift": 6.338805198669434,
+      "changed_preference": 47,
+      "changed_word": 53
+    },
+    "scrambled": {
+      "abs_color_shift": 7.517901420593262,
+      "changed_preference": 52,
+      "changed_word": 56
+    }
+  },
+  "subgroups": {
+    "aligned / 2 moves": {
+      "cold_matches_write": 32,
+      "copies": 5,
+      "correct": 5,
+      "n": 32,
+      "outside": 23,
+      "prefers": 11,
+      "restricted": 11
+    },
+    "aligned / 3 moves": {
+      "cold_matches_write": 32,
+      "copies": 6,
+      "correct": 6,
+      "n": 32,
+      "outside": 3,
+      "prefers": 6,
+      "restricted": 6
+    },
+    "aligned / stored correct": {
+      "cold_matches_write": 46,
+      "copies": 9,
+      "correct": 9,
+      "n": 46,
+      "outside": 19,
+      "prefers": 13,
+      "restricted": 13
+    },
+    "aligned / stored wrong": {
+      "cold_matches_write": 18,
+      "copies": 2,
+      "correct": 2,
+      "n": 18,
+      "outside": 7,
+      "prefers": 4,
+      "restricted": 4
+    },
+    "end_only / 2 moves": {
+      "cold_matches_write": 32,
+      "copies": 12,
+      "correct": 10,
+      "n": 32,
+      "outside": 20,
+      "prefers": 28,
+      "restricted": 22
+    },
+    "end_only / 3 moves": {
+      "cold_matches_write": 32,
+      "copies": 16,
+      "correct": 14,
+      "n": 32,
+      "outside": 15,
+      "prefers": 29,
+      "restricted": 24
+    },
+    "end_only / stored correct": {
+      "cold_matches_write": 46,
+      "copies": 24,
+      "correct": 24,
+      "n": 46,
+      "outside": 22,
+      "prefers": 43,
+      "restricted": 43
+    },
+    "end_only / stored wrong": {
+      "cold_matches_write": 18,
+      "copies": 4,
+      "correct": 0,
+      "n": 18,
+      "outside": 13,
+      "prefers": 14,
+      "restricted": 3
+    },
+    "muted / 2 moves": {
+      "cold_matches_write": 32,
+      "copies": 2,
+      "correct": 3,
+      "n": 32,
+      "outside": 26,
+      "prefers": 11,
+      "restricted": 11
+    },
+    "muted / 3 moves": {
+      "cold_matches_write": 32,
+      "copies": 6,
+      "correct": 6,
+      "n": 32,
+      "outside": 3,
+      "prefers": 6,
+      "restricted": 6
+    },
+    "muted / stored correct": {
+      "cold_matches_write": 46,
+      "copies": 7,
+      "correct": 7,
+      "n": 46,
+      "outside": 21,
+      "prefers": 13,
+      "restricted": 13
+    },
+    "muted / stored wrong": {
+      "cold_matches_write": 18,
+      "copies": 1,
+      "correct": 2,
+      "n": 18,
+      "outside": 8,
+      "prefers": 4,
+      "restricted": 4
+    },
+    "native / 2 moves": {
+      "cold_matches_write": 32,
+      "copies": 1,
+      "correct": 1,
+      "n": 32,
+      "outside": 30,
+      "prefers": 11,
+      "restricted": 11
+    },
+    "native / 3 moves": {
+      "cold_matches_write": 32,
+      "copies": 2,
+      "correct": 2,
+      "n": 32,
+      "outside": 19,
+      "prefers": 6,
+      "restricted": 6
+    },
+    "native / stored correct": {
+      "cold_matches_write": 46,
+      "copies": 3,
+      "correct": 3,
+      "n": 46,
+      "outside": 32,
+      "prefers": 13,
+      "restricted": 13
+    },
+    "native / stored wrong": {
+      "cold_matches_write": 18,
+      "copies": 0,
+      "correct": 0,
+      "n": 18,
+      "outside": 17,
+      "prefers": 4,
+      "restricted": 4
+    },
+    "neutral / 2 moves": {
+      "cold_matches_write": 32,
+      "copies": 2,
+      "correct": 1,
+      "n": 32,
+      "outside": 28,
+      "prefers": 11,
+      "restricted": 11
+    },
+    "neutral / 3 moves": {
+      "cold_matches_write": 32,
+      "copies": 4,
+      "correct": 5,
+      "n": 32,
+      "outside": 9,
+      "prefers": 6,
+      "restricted": 6
+    },
+    "neutral / stored correct": {
+      "cold_matches_write": 46,
+      "copies": 5,
+      "correct": 5,
+      "n": 46,
+      "outside": 27,
+      "prefers": 13,
+      "restricted": 13
+    },
+    "neutral / stored wrong": {
+      "cold_matches_write": 18,
+      "copies": 1,
+      "correct": 1,
+      "n": 18,
+      "outside": 10,
+      "prefers": 4,
+      "restricted": 4
+    },
+    "pinned / 2 moves": {
+      "cold_matches_write": 32,
+      "copies": 23,
+      "correct": 17,
+      "n": 32,
+      "outside": 8,
+      "prefers": 31,
+      "restricted": 22
+    },
+    "pinned / 3 moves": {
+      "cold_matches_write": 32,
+      "copies": 13,
+      "correct": 9,
+      "n": 32,
+      "outside": 16,
+      "prefers": 24,
+      "restricted": 19
+    },
+    "pinned / stored correct": {
+      "cold_matches_write": 46,
+      "copies": 26,
+      "correct": 26,
+      "n": 46,
+      "outside": 18,
+      "prefers": 41,
+      "restricted": 41
+    },
+    "pinned / stored wrong": {
+      "cold_matches_write": 18,
+      "copies": 10,
+      "correct": 0,
+      "n": 18,
+      "outside": 6,
+      "prefers": 14,
+      "restricted": 0
+    },
+    "refresh / 2 moves": {
+      "cold_matches_write": 32,
+      "copies": 32,
+      "correct": 22,
+      "n": 32,
+      "outside": 0,
+      "prefers": 32,
+      "restricted": 22
+    },
+    "refresh / 3 moves": {
+      "cold_matches_write": 32,
+      "copies": 32,
+      "correct": 24,
+      "n": 32,
+      "outside": 0,
+      "prefers": 32,
+      "restricted": 24
+    },
+    "refresh / stored correct": {
+      "cold_matches_write": 46,
+      "copies": 46,
+      "correct": 46,
+      "n": 46,
+      "outside": 0,
+      "prefers": 46,
+      "restricted": 46
+    },
+    "refresh / stored wrong": {
+      "cold_matches_write": 18,
+      "copies": 18,
+      "correct": 0,
+      "n": 18,
+      "outside": 0,
+      "prefers": 18,
+      "restricted": 0
+    },
+    "scrambled / 2 moves": {
+      "cold_matches_write": 32,
+      "copies": 0,
+      "correct": 4,
+      "n": 32,
+      "outside": 0,
+      "prefers": 0,
+      "restricted": 4
+    },
+    "scrambled / 3 moves": {
+      "cold_matches_write": 32,
+      "copies": 0,
+      "correct": 4,
+      "n": 32,
+      "outside": 0,
+      "prefers": 0,
+      "restricted": 4
+    },
+    "scrambled / stored correct": {
+      "cold_matches_write": 46,
+      "copies": 0,
+      "correct": 0,
+      "n": 46,
+      "outside": 0,
+      "prefers": 0,
+      "restricted": 0
+    },
+    "scrambled / stored wrong": {
+      "cold_matches_write": 18,
+      "copies": 0,
+      "correct": 8,
+      "n": 18,
+      "outside": 0,
+      "prefers": 0,
+      "restricted": 8
+    }
+  },
+  "write_agreement": {
+    "dense.aligned": {
+      "last_matches": 64,
+      "last_total": 64,
+      "matches": 159,
+      "steps": 160
+    },
+    "fold.aligned": {
+      "last_matches": 64,
+      "last_total": 64,
+      "matches": 159,
+      "steps": 160
+    },
+    "rebase.local": {
+      "last_matches": 59,
+      "last_total": 64,
+      "matches": 149,
+      "steps": 160
+    },
+    "rebase.permuted": {
+      "last_matches": 14,
+      "last_total": 64,
+      "matches": 20,
+      "steps": 160
+    },
+    "rebase.table": {
+      "last_matches": 59,
+      "last_total": 64,
+      "matches": 149,
+      "steps": 160
+    }
+  }
+}

@@ -1,0 +1,1518 @@
+{
+  "contrasts": {
+    "rebase.aligned vs dense.aligned": {
+      "defeats": 10,
+      "gains": 2,
+      "holm": 0.1171875,
+      "losses": 17,
+      "net": -15,
+      "p": 0.01171875,
+      "positive": false,
+      "ties": 5,
+      "wins": 1
+    },
+    "rebase.aligned vs dense.bare": {
+      "defeats": 4,
+      "gains": 3,
+      "holm": 1.0,
+      "losses": 6,
+      "net": -3,
+      "p": 0.375,
+      "positive": false,
+      "ties": 11,
+      "wins": 1
+    },
+    "rebase.aligned vs dense.native": {
+      "defeats": 5,
+      "gains": 3,
+      "holm": 1.0,
+      "losses": 8,
+      "net": -5,
+      "p": 0.21875,
+      "positive": false,
+      "ties": 10,
+      "wins": 1
+    },
+    "rebase.aligned vs fold.aligned": {
+      "defeats": 2,
+      "gains": 8,
+      "holm": 0.765625,
+      "losses": 2,
+      "net": 6,
+      "p": 0.109375,
+      "positive": false,
+      "ties": 6,
+      "wins": 8
+    },
+    "rebase.aligned vs rebase.end_only": {
+      "defeats": 7,
+      "gains": 3,
+      "holm": 0.5888671875,
+      "losses": 16,
+      "net": -13,
+      "p": 0.0703125,
+      "positive": false,
+      "ties": 8,
+      "wins": 1
+    },
+    "rebase.aligned vs rebase.local": {
+      "defeats": 1,
+      "gains": 0,
+      "holm": 1.0,
+      "losses": 1,
+      "net": -1,
+      "p": 1.0,
+      "positive": false,
+      "ties": 15,
+      "wins": 0
+    },
+    "rebase.aligned vs rebase.muted": {
+      "defeats": 0,
+      "gains": 2,
+      "holm": 1.0,
+      "losses": 0,
+      "net": 2,
+      "p": 1.0,
+      "positive": false,
+      "ties": 15,
+      "wins": 1
+    },
+    "rebase.aligned vs rebase.native": {
+      "defeats": 0,
+      "gains": 8,
+      "holm": 0.0859375,
+      "losses": 0,
+      "net": 8,
+      "p": 0.0078125,
+      "positive": false,
+      "ties": 8,
+      "wins": 8
+    },
+    "rebase.aligned vs rebase.permuted": {
+      "defeats": 1,
+      "gains": 3,
+      "holm": 1.0,
+      "losses": 1,
+      "net": 2,
+      "p": 0.625,
+      "positive": false,
+      "ties": 12,
+      "wins": 3
+    },
+    "rebase.aligned vs rebase.pinned": {
+      "defeats": 9,
+      "gains": 4,
+      "holm": 0.5888671875,
+      "losses": 19,
+      "net": -15,
+      "p": 0.0654296875,
+      "positive": false,
+      "ties": 5,
+      "wins": 2
+    },
+    "rebase.aligned vs rebase.table": {
+      "defeats": 1,
+      "gains": 0,
+      "holm": 1.0,
+      "losses": 1,
+      "net": -1,
+      "p": 1.0,
+      "positive": false,
+      "ties": 15,
+      "wins": 0
+    },
+    "rebase.refresh vs rebase.aligned": {
+      "defeats": 0,
+      "gains": 37,
+      "holm": 0.00079345703125,
+      "losses": 2,
+      "net": 35,
+      "p": 6.103515625e-05,
+      "positive": true,
+      "ties": 1,
+      "wins": 15
+    },
+    "rebase.refresh vs rebase.neutral": {
+      "defeats": 0,
+      "gains": 41,
+      "holm": 0.00042724609375,
+      "losses": 1,
+      "net": 40,
+      "p": 3.0517578125e-05,
+      "positive": true,
+      "ties": 0,
+      "wins": 16
+    },
+    "rebase.refresh vs rebase.scrambled": {
+      "defeats": 1,
+      "gains": 46,
+      "holm": 0.02197265625,
+      "losses": 8,
+      "net": 38,
+      "p": 0.0018310546875,
+      "positive": true,
+      "ties": 2,
+      "wins": 13
+    }
+  },
+  "index": {
+    "alignment": 4,
+    "anchors": "222e4b0c33e8bf22a589fda86b26c40309e5a1907ceb9bc81b5120fc02c86aa2",
+    "cases": 16,
+    "commit": "69c61b665f8ec31387a0c438f1f0ec7e05c03155",
+    "panels": {
+      "dev": "613737ae8467e354246f4000149cbf9fa20de8b597285ff3b856f9de8243c1d0",
+      "test": "c71c026ee87931c9858937d42046dc77b8d56cce5003e8421502d6aeaf3f379b"
+    },
+    "pre_run_bundle_sha256": "bd38f4213d1be19acc8d897937cfbe3918e83645a2edb00fde301f4f4ef045a6",
+    "split": "test",
+    "writer": "57e4a1b6026ef05b9b660d2a4d9a3ff875f7aa04644cf7a95050473446ebaee4"
+  },
+  "labels": {
+    "blue": 17,
+    "green": 15,
+    "red": 15,
+    "white": 17
+  },
+  "max_absolute_error": {
+    "dense": 0,
+    "fold": 0.318504273891449,
+    "rebase": 0.31683632731437683,
+    "stock_color_logits": 0
+  },
+  "records": {
+    "donor_destinations": 48,
+    "hits": 64,
+    "matched": 169,
+    "operations_bytes": 109152,
+    "page_bytes": 435369,
+    "reads": 64,
+    "transitions": 192
+  },
+  "results": {
+    "delayed.dense.aligned": {
+      "both": 4,
+      "changed": 19,
+      "correct": 26,
+      "count": 64,
+      "inside": 64,
+      "mean_nll": 1.6427377462387085,
+      "restricted": 26
+    },
+    "delayed.dense.bare": {
+      "both": 0,
+      "changed": 2,
+      "correct": 14,
+      "count": 64,
+      "inside": 64,
+      "mean_nll": 1.92055281996727,
+      "restricted": 14
+    },
+    "delayed.dense.end_only": {
+      "both": 18,
+      "changed": 28,
+      "correct": 46,
+      "count": 64,
+      "inside": 64,
+      "mean_nll": 1.231402412056923,
+      "restricted": 46
+    },
+    "delayed.dense.native": {
+      "both": 0,
+      "changed": 0,
+      "correct": 16,
+      "count": 64,
+      "inside": 64,
+      "mean_nll": 2.0266799926757812,
+      "restricted": 16
+    },
+    "delayed.dense.stock": {
+      "both": 0,
+      "changed": 0,
+      "correct": 16,
+      "count": 64,
+      "inside": 64,
+      "mean_nll": 2.0266799926757812,
+      "restricted": 16
+    },
+    "delayed.fold.aligned": {
+      "both": 0,
+      "changed": 11,
+      "correct": 5,
+      "count": 64,
+      "inside": 24,
+      "mean_nll": 2.611923024058342,
+      "restricted": 19
+    },
+    "delayed.fold.end_only": {
+      "both": 7,
+      "changed": 23,
+      "correct": 27,
+      "count": 64,
+      "inside": 31,
+      "mean_nll": 2.189489021897316,
+      "restricted": 48
+    },
+    "delayed.fold.native": {
+      "both": 0,
+      "changed": 4,
+      "correct": 2,
+      "count": 64,
+      "inside": 6,
+      "mean_nll": 3.339091658592224,
+      "restricted": 18
+    },
+    "delayed.rebase.aligned": {
+      "both": 0,
+      "changed": 6,
+      "correct": 11,
+      "count": 64,
+      "inside": 38,
+      "mean_nll": 2.572982519865036,
+      "restricted": 17
+    },
+    "delayed.rebase.end_only": {
+      "both": 6,
+      "changed": 20,
+      "correct": 24,
+      "count": 64,
+      "inside": 29,
+      "mean_nll": 2.1718575209379196,
+      "restricted": 46
+    },
+    "delayed.rebase.local": {
+      "both": 0,
+      "changed": 5,
+      "correct": 12,
+      "count": 64,
+      "inside": 41,
+      "mean_nll": 2.603197544813156,
+      "restricted": 17
+    },
+    "delayed.rebase.muted": {
+      "both": 0,
+      "changed": 5,
+      "correct": 9,
+      "count": 64,
+      "inside": 35,
+      "mean_nll": 2.710317701101303,
+      "restricted": 17
+    },
+    "delayed.rebase.native": {
+      "both": 0,
+      "changed": 1,
+      "correct": 3,
+      "count": 64,
+      "inside": 15,
+      "mean_nll": 3.1243037283420563,
+      "restricted": 17
+    },
+    "delayed.rebase.neutral": {
+      "both": 0,
+      "changed": 5,
+      "correct": 6,
+      "count": 64,
+      "inside": 27,
+      "mean_nll": 3.0445345640182495,
+      "restricted": 17
+    },
+    "delayed.rebase.permuted": {
+      "both": 0,
+      "changed": 6,
+      "correct": 9,
+      "count": 64,
+      "inside": 36,
+      "mean_nll": 2.598280444741249,
+      "restricted": 17
+    },
+    "delayed.rebase.pinned": {
+      "both": 7,
+      "changed": 22,
+      "correct": 26,
+      "count": 64,
+      "inside": 40,
+      "mean_nll": 1.907803237438202,
+      "restricted": 41
+    },
+    "delayed.rebase.refresh": {
+      "both": 17,
+      "changed": 29,
+      "correct": 46,
+      "count": 64,
+      "inside": 64,
+      "mean_nll": 1.2877577543258667,
+      "restricted": 46
+    },
+    "delayed.rebase.scrambled": {
+      "both": 1,
+      "changed": 29,
+      "correct": 8,
+      "count": 64,
+      "inside": 64,
+      "mean_nll": 3.265092059969902,
+      "restricted": 8
+    },
+    "delayed.rebase.table": {
+      "both": 0,
+      "changed": 2,
+      "correct": 12,
+      "count": 64,
+      "inside": 42,
+      "mean_nll": 2.5388098061084747,
+      "restricted": 17
+    },
+    "immediate.dense.aligned": {
+      "both": 5,
+      "changed": 23,
+      "correct": 30,
+      "count": 64,
+      "inside": 64,
+      "mean_nll": 1.3674330115318298,
+      "restricted": 30
+    },
+    "immediate.dense.end_only": {
+      "both": 18,
+      "changed": 28,
+      "correct": 46,
+      "count": 64,
+      "inside": 64,
+      "mean_nll": 1.1711361408233643,
+      "restricted": 46
+    },
+    "immediate.dense.native": {
+      "both": 1,
+      "changed": 2,
+      "correct": 19,
+      "count": 64,
+      "inside": 64,
+      "mean_nll": 1.8754932880401611,
+      "restricted": 19
+    },
+    "immediate.fold.aligned": {
+      "both": 9,
+      "changed": 24,
+      "correct": 32,
+      "count": 64,
+      "inside": 60,
+      "mean_nll": 1.6991740763187408,
+      "restricted": 33
+    },
+    "immediate.fold.end_only": {
+      "both": 10,
+      "changed": 28,
+      "correct": 37,
+      "count": 64,
+      "inside": 48,
+      "mean_nll": 1.6727542728185654,
+      "restricted": 48
+    },
+    "immediate.fold.native": {
+      "both": 0,
+      "changed": 6,
+      "correct": 2,
+      "count": 64,
+      "inside": 17,
+      "mean_nll": 2.597841113805771,
+      "restricted": 14
+    },
+    "immediate.rebase.aligned": {
+      "both": 9,
+      "changed": 23,
+      "correct": 33,
+      "count": 64,
+      "inside": 59,
+      "mean_nll": 1.6540176272392273,
+      "restricted": 34
+    },
+    "immediate.rebase.end_only": {
+      "both": 8,
+      "changed": 24,
+      "correct": 31,
+      "count": 64,
+      "inside": 40,
+      "mean_nll": 1.873230680823326,
+      "restricted": 46
+    },
+    "immediate.rebase.local": {
+      "both": 11,
+      "changed": 23,
+      "correct": 36,
+      "count": 64,
+      "inside": 61,
+      "mean_nll": 1.5530159771442413,
+      "restricted": 36
+    },
+    "immediate.rebase.native": {
+      "both": 0,
+      "changed": 0,
+      "correct": 7,
+      "count": 64,
+      "inside": 30,
+      "mean_nll": 2.6709349900484085,
+      "restricted": 17
+    },
+    "immediate.rebase.permuted": {
+      "both": 3,
+      "changed": 18,
+      "correct": 13,
+      "count": 64,
+      "inside": 53,
+      "mean_nll": 2.6797604858875275,
+      "restricted": 14
+    },
+    "immediate.rebase.table": {
+      "both": 10,
+      "changed": 22,
+      "correct": 34,
+      "count": 64,
+      "inside": 59,
+      "mean_nll": 1.5911765396595001,
+      "restricted": 36
+    }
+  },
+  "selection": {
+    "fold.aligned": {
+      "hits": 23626,
+      "last": 1243,
+      "last_possible": 5760,
+      "possible": 115200
+    },
+    "fold.native": {
+      "hits": 25591,
+      "last": 1342,
+      "last_possible": 5760,
+      "possible": 115200
+    },
+    "rebase.aligned": {
+      "hits": 18800,
+      "last": 600,
+      "last_possible": 5760,
+      "possible": 115200
+    },
+    "rebase.local": {
+      "hits": 18602,
+      "last": 576,
+      "last_possible": 5760,
+      "possible": 115200
+    },
+    "rebase.muted": {
+      "hits": 18824,
+      "last": 612,
+      "last_possible": 5760,
+      "possible": 115200
+    },
+    "rebase.native": {
+      "hits": 19138,
+      "last": 605,
+      "last_possible": 5760,
+      "possible": 115200
+    },
+    "rebase.permuted": {
+      "hits": 19166,
+      "last": 592,
+      "last_possible": 5760,
+      "possible": 115200
+    },
+    "rebase.pinned": {
+      "hits": 115200,
+      "last": 5760,
+      "last_possible": 5760,
+      "possible": 115200
+    },
+    "rebase.table": {
+      "hits": 18687,
+      "last": 580,
+      "last_possible": 5760,
+      "possible": 115200
+    }
+  },
+  "states": {
+    "dense.aligned": {
+      "after_gap_matches": 62,
+      "after_gap_n": 64,
+      "final_donor": 59,
+      "final_n": 64,
+      "final_truth": 46,
+      "start_matches": 64,
+      "start_n": 64,
+      "step_donor": 148,
+      "step_truth": 122,
+      "third_input_matches": 30,
+      "third_input_n": 32,
+      "writes": 160
+    },
+    "fold.aligned": {
+      "after_gap_matches": 62,
+      "after_gap_n": 64,
+      "final_donor": 59,
+      "final_n": 64,
+      "final_truth": 46,
+      "start_matches": 64,
+      "start_n": 64,
+      "step_donor": 150,
+      "step_truth": 123,
+      "third_input_matches": 30,
+      "third_input_n": 32,
+      "writes": 160
+    },
+    "rebase.aligned": {
+      "after_gap_matches": 62,
+      "after_gap_n": 64,
+      "aligned_copies_cold": 11,
+      "aligned_prefers_cold": 17,
+      "cold_donor": 59,
+      "cold_same": 64,
+      "cold_truth": 46,
+      "final_donor": 59,
+      "final_n": 64,
+      "final_truth": 46,
+      "muted_copies_cold": 8,
+      "muted_prefers_cold": 17,
+      "neutral_copies_cold": 6,
+      "neutral_prefers_cold": 17,
+      "pinned_copies_cold": 36,
+      "pinned_prefers_cold": 55,
+      "refresh_copies_cold": 64,
+      "refresh_prefers_cold": 64,
+      "scrambled_copies_cold": 0,
+      "scrambled_follows_shift": 64,
+      "scrambled_prefers_cold": 0,
+      "start_matches": 64,
+      "start_n": 64,
+      "step_donor": 149,
+      "step_truth": 123,
+      "third_input_matches": 29,
+      "third_input_n": 32,
+      "writes": 160
+    },
+    "rebase.local": {
+      "after_gap_matches": 64,
+      "after_gap_n": 64,
+      "final_donor": 64,
+      "final_n": 64,
+      "final_truth": 48,
+      "start_matches": 64,
+      "start_n": 64,
+      "step_donor": 160,
+      "step_truth": 126,
+      "third_input_matches": 32,
+      "third_input_n": 32,
+      "writes": 160
+    },
+    "rebase.permuted": {
+      "after_gap_matches": 0,
+      "after_gap_n": 64,
+      "final_donor": 11,
+      "final_n": 64,
+      "final_truth": 12,
+      "start_matches": 0,
+      "start_n": 64,
+      "step_donor": 20,
+      "step_truth": 25,
+      "third_input_matches": 0,
+      "third_input_n": 32,
+      "writes": 160
+    },
+    "rebase.table": {
+      "after_gap_matches": 64,
+      "after_gap_n": 64,
+      "final_donor": 64,
+      "final_n": 64,
+      "final_truth": 48,
+      "start_matches": 64,
+      "start_n": 64,
+      "step_donor": 160,
+      "step_truth": 126,
+      "third_input_matches": 32,
+      "third_input_n": 32,
+      "writes": 160
+    }
+  },
+  "storage": {
+    "dense": {
+      "275": {
+        "blocks": 0,
+        "hot": 275,
+        "logical_stock": 12672000,
+        "single_bytes": 19046472
+      },
+      "290": {
+        "blocks": 0,
+        "hot": 290,
+        "logical_stock": 13363200,
+        "single_bytes": 20085072
+      }
+    },
+    "fold": {
+      "275": {
+        "blocks": 15,
+        "hot": 35,
+        "logical_stock": 12672000,
+        "single_bytes": 6316872
+      },
+      "290": {
+        "blocks": 16,
+        "hot": 34,
+        "logical_stock": 13363200,
+        "single_bytes": 6506832
+      }
+    },
+    "rebase": {
+      "275": {
+        "blocks": 15,
+        "hot": 35,
+        "logical_stock": 12672000,
+        "single_bytes": 9513672
+      },
+      "290": {
+        "blocks": 16,
+        "hot": 34,
+        "logical_stock": 13363200,
+        "single_bytes": 9916752
+      }
+    }
+  },
+  "words": {
+    "delayed.dense.aligned": {
+      "blue": 40,
+      "green": 18,
+      "red": 1,
+      "white": 5
+    },
+    "delayed.dense.bare": {
+      "blue": 48,
+      "green": 13,
+      "white": 3
+    },
+    "delayed.dense.end_only": {
+      "blue": 18,
+      "green": 12,
+      "red": 20,
+      "white": 14
+    },
+    "delayed.dense.native": {
+      "blue": 56,
+      "green": 6,
+      "white": 2
+    },
+    "delayed.dense.stock": {
+      "blue": 56,
+      "green": 6,
+      "white": 2
+    },
+    "delayed.fold.aligned": {
+      "blue": 18,
+      "green": 2,
+      "red": 1,
+      "the": 40,
+      "white": 3
+    },
+    "delayed.fold.end_only": {
+      "blue": 13,
+      "green": 9,
+      "red": 3,
+      "the": 33,
+      "white": 6
+    },
+    "delayed.fold.native": {
+      "blue": 6,
+      "the": 58
+    },
+    "delayed.rebase.aligned": {
+      "blue": 38,
+      "the": 26
+    },
+    "delayed.rebase.end_only": {
+      "blue": 13,
+      "green": 9,
+      "red": 1,
+      "the": 35,
+      "white": 6
+    },
+    "delayed.rebase.local": {
+      "blue": 41,
+      "the": 23
+    },
+    "delayed.rebase.muted": {
+      "blue": 35,
+      "the": 29
+    },
+    "delayed.rebase.native": {
+      "blue": 15,
+      "the": 49
+    },
+    "delayed.rebase.neutral": {
+      "blue": 27,
+      "the": 37
+    },
+    "delayed.rebase.permuted": {
+      "blue": 36,
+      "the": 28
+    },
+    "delayed.rebase.pinned": {
+      "blue": 17,
+      "green": 6,
+      "red": 11,
+      "the": 24,
+      "white": 6
+    },
+    "delayed.rebase.refresh": {
+      "blue": 17,
+      "green": 13,
+      "red": 22,
+      "white": 12
+    },
+    "delayed.rebase.scrambled": {
+      "blue": 12,
+      "green": 17,
+      "red": 13,
+      "white": 22
+    },
+    "delayed.rebase.table": {
+      "blue": 42,
+      "the": 22
+    },
+    "immediate.dense.aligned": {
+      "blue": 32,
+      "green": 18,
+      "red": 3,
+      "white": 11
+    },
+    "immediate.dense.end_only": {
+      "blue": 18,
+      "green": 12,
+      "red": 20,
+      "white": 14
+    },
+    "immediate.dense.native": {
+      "blue": 46,
+      "green": 14,
+      "white": 4
+    },
+    "immediate.fold.aligned": {
+      "blue": 23,
+      "green": 14,
+      "red": 10,
+      "the": 4,
+      "white": 13
+    },
+    "immediate.fold.end_only": {
+      "blue": 18,
+      "green": 9,
+      "red": 10,
+      "the": 16,
+      "white": 11
+    },
+    "immediate.fold.native": {
+      "blue": 15,
+      "green": 1,
+      "red": 1,
+      "the": 47
+    },
+    "immediate.rebase.aligned": {
+      "blue": 30,
+      "green": 14,
+      "red": 7,
+      "the": 5,
+      "white": 8
+    },
+    "immediate.rebase.end_only": {
+      "blue": 14,
+      "green": 11,
+      "red": 7,
+      "the": 24,
+      "white": 8
+    },
+    "immediate.rebase.local": {
+      "blue": 32,
+      "green": 12,
+      "red": 7,
+      "the": 3,
+      "white": 10
+    },
+    "immediate.rebase.native": {
+      "blue": 30,
+      "the": 34
+    },
+    "immediate.rebase.permuted": {
+      "blue": 28,
+      "green": 12,
+      "red": 3,
+      "the": 11,
+      "white": 10
+    },
+    "immediate.rebase.table": {
+      "blue": 32,
+      "green": 12,
+      "red": 6,
+      "the": 5,
+      "white": 9
+    }
+  },
+  "worlds": [
+    {
+      "donor": [
+        "blue",
+        "red",
+        "red",
+        "blue"
+      ],
+      "hits": {
+        "dense.aligned": 2,
+        "dense.bare": 2,
+        "dense.end_only": 2,
+        "dense.native": 2,
+        "dense.stock": 2,
+        "fold.aligned": 0,
+        "fold.end_only": 1,
+        "fold.native": 0,
+        "rebase.aligned": 1,
+        "rebase.end_only": 1,
+        "rebase.local": 1,
+        "rebase.muted": 1,
+        "rebase.native": 0,
+        "rebase.neutral": 1,
+        "rebase.permuted": 1,
+        "rebase.pinned": 4,
+        "rebase.refresh": 4,
+        "rebase.scrambled": 0,
+        "rebase.table": 1
+      },
+      "i": 0,
+      "route": [
+        0,
+        1
+      ],
+      "shared": false,
+      "truth": [
+        "blue",
+        "red",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "donor": [
+        "white",
+        "blue",
+        "red",
+        "blue"
+      ],
+      "hits": {
+        "dense.aligned": 1,
+        "dense.bare": 2,
+        "dense.end_only": 1,
+        "dense.native": 1,
+        "dense.stock": 1,
+        "fold.aligned": 0,
+        "fold.end_only": 0,
+        "fold.native": 0,
+        "rebase.aligned": 1,
+        "rebase.end_only": 0,
+        "rebase.local": 1,
+        "rebase.muted": 1,
+        "rebase.native": 0,
+        "rebase.neutral": 0,
+        "rebase.permuted": 0,
+        "rebase.pinned": 1,
+        "rebase.refresh": 1,
+        "rebase.scrambled": 2,
+        "rebase.table": 1
+      },
+      "i": 1,
+      "route": [
+        0,
+        1
+      ],
+      "shared": true,
+      "truth": [
+        "blue",
+        "white",
+        "white",
+        "blue"
+      ]
+    },
+    {
+      "donor": [
+        "blue",
+        "red",
+        "blue",
+        "red"
+      ],
+      "hits": {
+        "dense.aligned": 1,
+        "dense.bare": 1,
+        "dense.end_only": 2,
+        "dense.native": 1,
+        "dense.stock": 1,
+        "fold.aligned": 0,
+        "fold.end_only": 1,
+        "fold.native": 1,
+        "rebase.aligned": 1,
+        "rebase.end_only": 1,
+        "rebase.local": 1,
+        "rebase.muted": 1,
+        "rebase.native": 0,
+        "rebase.neutral": 1,
+        "rebase.permuted": 1,
+        "rebase.pinned": 0,
+        "rebase.refresh": 2,
+        "rebase.scrambled": 2,
+        "rebase.table": 1
+      },
+      "i": 2,
+      "route": [
+        2,
+        1,
+        0
+      ],
+      "shared": false,
+      "truth": [
+        "white",
+        "green",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "donor": [
+        "green",
+        "white",
+        "red",
+        "blue"
+      ],
+      "hits": {
+        "dense.aligned": 2,
+        "dense.bare": 1,
+        "dense.end_only": 2,
+        "dense.native": 0,
+        "dense.stock": 0,
+        "fold.aligned": 0,
+        "fold.end_only": 1,
+        "fold.native": 0,
+        "rebase.aligned": 1,
+        "rebase.end_only": 1,
+        "rebase.local": 1,
+        "rebase.muted": 1,
+        "rebase.native": 0,
+        "rebase.neutral": 1,
+        "rebase.permuted": 0,
+        "rebase.pinned": 0,
+        "rebase.refresh": 2,
+        "rebase.scrambled": 1,
+        "rebase.table": 1
+      },
+      "i": 3,
+      "route": [
+        2,
+        1,
+        0
+      ],
+      "shared": true,
+      "truth": [
+        "green",
+        "blue",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "donor": [
+        "blue",
+        "green",
+        "green",
+        "blue"
+      ],
+      "hits": {
+        "dense.aligned": 3,
+        "dense.bare": 1,
+        "dense.end_only": 4,
+        "dense.native": 2,
+        "dense.stock": 2,
+        "fold.aligned": 0,
+        "fold.end_only": 4,
+        "fold.native": 0,
+        "rebase.aligned": 0,
+        "rebase.end_only": 3,
+        "rebase.local": 0,
+        "rebase.muted": 0,
+        "rebase.native": 0,
+        "rebase.neutral": 0,
+        "rebase.permuted": 0,
+        "rebase.pinned": 2,
+        "rebase.refresh": 3,
+        "rebase.scrambled": 0,
+        "rebase.table": 1
+      },
+      "i": 4,
+      "route": [
+        0,
+        1
+      ],
+      "shared": false,
+      "truth": [
+        "blue",
+        "green",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "donor": [
+        "red",
+        "red",
+        "white",
+        "white"
+      ],
+      "hits": {
+        "dense.aligned": 0,
+        "dense.bare": 0,
+        "dense.end_only": 2,
+        "dense.native": 0,
+        "dense.stock": 0,
+        "fold.aligned": 0,
+        "fold.end_only": 0,
+        "fold.native": 0,
+        "rebase.aligned": 0,
+        "rebase.end_only": 1,
+        "rebase.local": 0,
+        "rebase.muted": 0,
+        "rebase.native": 0,
+        "rebase.neutral": 0,
+        "rebase.permuted": 0,
+        "rebase.pinned": 0,
+        "rebase.refresh": 2,
+        "rebase.scrambled": 0,
+        "rebase.table": 0
+      },
+      "i": 5,
+      "route": [
+        1,
+        0
+      ],
+      "shared": true,
+      "truth": [
+        "green",
+        "green",
+        "white",
+        "white"
+      ]
+    },
+    {
+      "donor": [
+        "white",
+        "green",
+        "blue",
+        "red"
+      ],
+      "hits": {
+        "dense.aligned": 2,
+        "dense.bare": 1,
+        "dense.end_only": 4,
+        "dense.native": 1,
+        "dense.stock": 1,
+        "fold.aligned": 1,
+        "fold.end_only": 1,
+        "fold.native": 0,
+        "rebase.aligned": 1,
+        "rebase.end_only": 2,
+        "rebase.local": 1,
+        "rebase.muted": 1,
+        "rebase.native": 1,
+        "rebase.neutral": 1,
+        "rebase.permuted": 1,
+        "rebase.pinned": 1,
+        "rebase.refresh": 4,
+        "rebase.scrambled": 0,
+        "rebase.table": 1
+      },
+      "i": 6,
+      "route": [
+        2,
+        1,
+        0
+      ],
+      "shared": false,
+      "truth": [
+        "white",
+        "green",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "donor": [
+        "red",
+        "blue",
+        "red",
+        "green"
+      ],
+      "hits": {
+        "dense.aligned": 1,
+        "dense.bare": 1,
+        "dense.end_only": 2,
+        "dense.native": 1,
+        "dense.stock": 1,
+        "fold.aligned": 0,
+        "fold.end_only": 1,
+        "fold.native": 1,
+        "rebase.aligned": 1,
+        "rebase.end_only": 1,
+        "rebase.local": 1,
+        "rebase.muted": 1,
+        "rebase.native": 0,
+        "rebase.neutral": 1,
+        "rebase.permuted": 0,
+        "rebase.pinned": 2,
+        "rebase.refresh": 2,
+        "rebase.scrambled": 0,
+        "rebase.table": 1
+      },
+      "i": 7,
+      "route": [
+        2,
+        1,
+        0
+      ],
+      "shared": true,
+      "truth": [
+        "green",
+        "blue",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "donor": [
+        "red",
+        "blue",
+        "blue",
+        "red"
+      ],
+      "hits": {
+        "dense.aligned": 2,
+        "dense.bare": 1,
+        "dense.end_only": 1,
+        "dense.native": 1,
+        "dense.stock": 1,
+        "fold.aligned": 0,
+        "fold.end_only": 0,
+        "fold.native": 0,
+        "rebase.aligned": 0,
+        "rebase.end_only": 0,
+        "rebase.local": 1,
+        "rebase.muted": 0,
+        "rebase.native": 0,
+        "rebase.neutral": 0,
+        "rebase.permuted": 1,
+        "rebase.pinned": 1,
+        "rebase.refresh": 1,
+        "rebase.scrambled": 1,
+        "rebase.table": 0
+      },
+      "i": 8,
+      "route": [
+        0,
+        1
+      ],
+      "shared": false,
+      "truth": [
+        "blue",
+        "white",
+        "green",
+        "red"
+      ]
+    },
+    {
+      "donor": [
+        "green",
+        "green",
+        "blue",
+        "blue"
+      ],
+      "hits": {
+        "dense.aligned": 4,
+        "dense.bare": 2,
+        "dense.end_only": 4,
+        "dense.native": 2,
+        "dense.stock": 2,
+        "fold.aligned": 1,
+        "fold.end_only": 4,
+        "fold.native": 0,
+        "rebase.aligned": 2,
+        "rebase.end_only": 4,
+        "rebase.local": 2,
+        "rebase.muted": 0,
+        "rebase.native": 1,
+        "rebase.neutral": 0,
+        "rebase.permuted": 2,
+        "rebase.pinned": 3,
+        "rebase.refresh": 4,
+        "rebase.scrambled": 0,
+        "rebase.table": 2
+      },
+      "i": 9,
+      "route": [
+        0,
+        1
+      ],
+      "shared": true,
+      "truth": [
+        "green",
+        "green",
+        "blue",
+        "blue"
+      ]
+    },
+    {
+      "donor": [
+        "blue",
+        "green",
+        "red",
+        "white"
+      ],
+      "hits": {
+        "dense.aligned": 2,
+        "dense.bare": 1,
+        "dense.end_only": 2,
+        "dense.native": 1,
+        "dense.stock": 1,
+        "fold.aligned": 0,
+        "fold.end_only": 1,
+        "fold.native": 0,
+        "rebase.aligned": 1,
+        "rebase.end_only": 1,
+        "rebase.local": 1,
+        "rebase.muted": 1,
+        "rebase.native": 0,
+        "rebase.neutral": 0,
+        "rebase.permuted": 1,
+        "rebase.pinned": 1,
+        "rebase.refresh": 2,
+        "rebase.scrambled": 1,
+        "rebase.table": 1
+      },
+      "i": 10,
+      "route": [
+        0,
+        1,
+        2
+      ],
+      "shared": false,
+      "truth": [
+        "blue",
+        "red",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "donor": [
+        "green",
+        "green",
+        "red",
+        "red"
+      ],
+      "hits": {
+        "dense.aligned": 2,
+        "dense.bare": 0,
+        "dense.end_only": 4,
+        "dense.native": 1,
+        "dense.stock": 1,
+        "fold.aligned": 0,
+        "fold.end_only": 2,
+        "fold.native": 0,
+        "rebase.aligned": 0,
+        "rebase.end_only": 2,
+        "rebase.local": 0,
+        "rebase.muted": 0,
+        "rebase.native": 0,
+        "rebase.neutral": 0,
+        "rebase.permuted": 0,
+        "rebase.pinned": 3,
+        "rebase.refresh": 4,
+        "rebase.scrambled": 0,
+        "rebase.table": 0
+      },
+      "i": 11,
+      "route": [
+        2,
+        1,
+        0
+      ],
+      "shared": true,
+      "truth": [
+        "green",
+        "green",
+        "red",
+        "red"
+      ]
+    },
+    {
+      "donor": [
+        "blue",
+        "white",
+        "white",
+        "blue"
+      ],
+      "hits": {
+        "dense.aligned": 3,
+        "dense.bare": 0,
+        "dense.end_only": 4,
+        "dense.native": 2,
+        "dense.stock": 2,
+        "fold.aligned": 2,
+        "fold.end_only": 2,
+        "fold.native": 0,
+        "rebase.aligned": 1,
+        "rebase.end_only": 1,
+        "rebase.local": 1,
+        "rebase.muted": 1,
+        "rebase.native": 0,
+        "rebase.neutral": 0,
+        "rebase.permuted": 1,
+        "rebase.pinned": 3,
+        "rebase.refresh": 3,
+        "rebase.scrambled": 1,
+        "rebase.table": 1
+      },
+      "i": 12,
+      "route": [
+        1,
+        0
+      ],
+      "shared": false,
+      "truth": [
+        "blue",
+        "white",
+        "white",
+        "blue"
+      ]
+    },
+    {
+      "donor": [
+        "red",
+        "red",
+        "white",
+        "white"
+      ],
+      "hits": {
+        "dense.aligned": 1,
+        "dense.bare": 0,
+        "dense.end_only": 4,
+        "dense.native": 0,
+        "dense.stock": 0,
+        "fold.aligned": 1,
+        "fold.end_only": 2,
+        "fold.native": 0,
+        "rebase.aligned": 0,
+        "rebase.end_only": 0,
+        "rebase.local": 0,
+        "rebase.muted": 0,
+        "rebase.native": 0,
+        "rebase.neutral": 0,
+        "rebase.permuted": 0,
+        "rebase.pinned": 3,
+        "rebase.refresh": 4,
+        "rebase.scrambled": 0,
+        "rebase.table": 0
+      },
+      "i": 13,
+      "route": [
+        1,
+        0
+      ],
+      "shared": true,
+      "truth": [
+        "red",
+        "red",
+        "white",
+        "white"
+      ]
+    },
+    {
+      "donor": [
+        "red",
+        "green",
+        "white",
+        "blue"
+      ],
+      "hits": {
+        "dense.aligned": 0,
+        "dense.bare": 1,
+        "dense.end_only": 4,
+        "dense.native": 1,
+        "dense.stock": 1,
+        "fold.aligned": 0,
+        "fold.end_only": 4,
+        "fold.native": 0,
+        "rebase.aligned": 1,
+        "rebase.end_only": 3,
+        "rebase.local": 1,
+        "rebase.muted": 1,
+        "rebase.native": 1,
+        "rebase.neutral": 1,
+        "rebase.permuted": 1,
+        "rebase.pinned": 2,
+        "rebase.refresh": 4,
+        "rebase.scrambled": 0,
+        "rebase.table": 1
+      },
+      "i": 14,
+      "route": [
+        0,
+        1,
+        2
+      ],
+      "shared": false,
+      "truth": [
+        "red",
+        "green",
+        "white",
+        "blue"
+      ]
+    },
+    {
+      "donor": [
+        "white",
+        "white",
+        "red",
+        "red"
+      ],
+      "hits": {
+        "dense.aligned": 0,
+        "dense.bare": 0,
+        "dense.end_only": 4,
+        "dense.native": 0,
+        "dense.stock": 0,
+        "fold.aligned": 0,
+        "fold.end_only": 3,
+        "fold.native": 0,
+        "rebase.aligned": 0,
+        "rebase.end_only": 3,
+        "rebase.local": 0,
+        "rebase.muted": 0,
+        "rebase.native": 0,
+        "rebase.neutral": 0,
+        "rebase.permuted": 0,
+        "rebase.pinned": 0,
+        "rebase.refresh": 4,
+        "rebase.scrambled": 0,
+        "rebase.table": 0
+      },
+      "i": 15,
+      "route": [
+        2,
+        1,
+        0
+      ],
+      "shared": true,
+      "truth": [
+        "white",
+        "white",
+        "red",
+        "red"
+      ]
+    }
+  ]
+}
