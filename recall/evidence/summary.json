@@ -1,0 +1,4975 @@
+{
+  "answers": {
+    "description.address": {
+      "copied": 63,
+      "correct": 34,
+      "first": 34,
+      "mean_nll": 1.6980928778648376,
+      "n": 64,
+      "restricted": 34,
+      "stored_true": 33,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.ambient": {
+      "correct": 16,
+      "first": 16,
+      "mean_nll": 1.8846122324466705,
+      "n": 64,
+      "restricted": 16,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.automatic": {
+      "copied": 63,
+      "correct": 31,
+      "correct_found": 27,
+      "correct_missed": 4,
+      "first": 31,
+      "mean_nll": 1.8018540441989899,
+      "n": 64,
+      "restricted": 31,
+      "stored_true": 30,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.continuous": {
+      "copied": 63,
+      "correct": 18,
+      "first": 18,
+      "mean_nll": 2.2628663778305054,
+      "n": 64,
+      "restricted": 18,
+      "stored_true": 18,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.embedding": {
+      "copied": 63,
+      "correct": 31,
+      "first": 31,
+      "mean_nll": 1.8018540441989899,
+      "n": 64,
+      "restricted": 31,
+      "stored_true": 30,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.literal": {
+      "copied": 64,
+      "correct": 19,
+      "first": 19,
+      "mean_nll": 2.2489556074142456,
+      "n": 64,
+      "restricted": 19,
+      "stored_true": 19,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.local": {
+      "copied": 63,
+      "correct": 31,
+      "first": 31,
+      "mean_nll": 1.8235101401805878,
+      "n": 64,
+      "restricted": 31,
+      "stored_true": 30,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.native": {
+      "correct": 15,
+      "first": 15,
+      "mean_nll": 1.8534264862537384,
+      "n": 64,
+      "restricted": 15,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.neutral": {
+      "correct": 19,
+      "first": 19,
+      "mean_nll": 2.0065749287605286,
+      "n": 64,
+      "restricted": 19,
+      "terminated": 64,
+      "valid": 62
+    },
+    "description.other_question": {
+      "copied": 64,
+      "correct": 14,
+      "first": 14,
+      "mean_nll": 2.542956978082657,
+      "n": 64,
+      "restricted": 14,
+      "stored_true": 14,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.raw": {
+      "copied": 64,
+      "correct": 23,
+      "first": 23,
+      "mean_nll": 2.1199050545692444,
+      "n": 64,
+      "restricted": 23,
+      "stored_true": 23,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.stale": {
+      "copied": 64,
+      "correct": 19,
+      "first": 19,
+      "mean_nll": 2.305697739124298,
+      "n": 64,
+      "restricted": 19,
+      "stored_true": 19,
+      "terminated": 64,
+      "valid": 64
+    },
+    "description.table": {
+      "copied": 62,
+      "correct": 30,
+      "first": 30,
+      "mean_nll": 1.8094273805618286,
+      "n": 64,
+      "restricted": 30,
+      "stored_true": 30,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.address": {
+      "copied": 64,
+      "correct": 33,
+      "first": 33,
+      "mean_nll": 1.7170173227787018,
+      "n": 64,
+      "restricted": 33,
+      "stored_true": 33,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.ambient": {
+      "correct": 12,
+      "first": 12,
+      "mean_nll": 1.9593503177165985,
+      "n": 64,
+      "restricted": 12,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.automatic": {
+      "copied": 64,
+      "correct": 33,
+      "correct_found": 33,
+      "correct_missed": 0,
+      "first": 33,
+      "mean_nll": 1.7170173227787018,
+      "n": 64,
+      "restricted": 33,
+      "stored_true": 33,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.continuous": {
+      "copied": 64,
+      "correct": 33,
+      "first": 33,
+      "mean_nll": 1.7170173227787018,
+      "n": 64,
+      "restricted": 33,
+      "stored_true": 33,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.embedding": {
+      "copied": 64,
+      "correct": 33,
+      "first": 33,
+      "mean_nll": 1.7170173227787018,
+      "n": 64,
+      "restricted": 33,
+      "stored_true": 33,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.literal": {
+      "copied": 64,
+      "correct": 33,
+      "first": 33,
+      "mean_nll": 1.7170173227787018,
+      "n": 64,
+      "restricted": 33,
+      "stored_true": 33,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.local": {
+      "copied": 64,
+      "correct": 33,
+      "first": 33,
+      "mean_nll": 1.7360215783119202,
+      "n": 64,
+      "restricted": 33,
+      "stored_true": 33,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.native": {
+      "correct": 11,
+      "first": 11,
+      "mean_nll": 1.95539990067482,
+      "n": 64,
+      "restricted": 11,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.neutral": {
+      "correct": 13,
+      "first": 13,
+      "mean_nll": 2.074069693684578,
+      "n": 64,
+      "restricted": 13,
+      "terminated": 64,
+      "valid": 62
+    },
+    "name.other_question": {
+      "copied": 63,
+      "correct": 14,
+      "first": 14,
+      "mean_nll": 2.6243850141763687,
+      "n": 64,
+      "restricted": 14,
+      "stored_true": 14,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.raw": {
+      "copied": 64,
+      "correct": 33,
+      "first": 33,
+      "mean_nll": 1.7170173227787018,
+      "n": 64,
+      "restricted": 33,
+      "stored_true": 33,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.stale": {
+      "copied": 64,
+      "correct": 18,
+      "first": 18,
+      "mean_nll": 2.4818842709064484,
+      "n": 64,
+      "restricted": 18,
+      "stored_true": 18,
+      "terminated": 64,
+      "valid": 64
+    },
+    "name.table": {
+      "copied": 61,
+      "correct": 31,
+      "first": 31,
+      "mean_nll": 1.75640869140625,
+      "n": 64,
+      "restricted": 31,
+      "stored_true": 33,
+      "terminated": 64,
+      "valid": 64
+    }
+  },
+  "books": [
+    {
+      "answer": {
+        "address": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "ambient": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "automatic": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuous": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "embedding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "literal": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "local": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "native": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "neutral": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "other_question": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "raw": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "stale": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "table": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "book": 0,
+      "person": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "automatic": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "continuous": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "embedding": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "joint": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "key": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "literal": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "local": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "other_question": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "raw": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "table": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "unfiltered_embedding": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "value": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "answer": {
+        "address": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "ambient": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "automatic": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "continuous": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "embedding": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "literal": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "local": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "native": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "neutral": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "other_question": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "raw": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "stale": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "table": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "book": 1,
+      "person": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "automatic": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "continuous": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "embedding": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "joint": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "key": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "literal": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "local": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "raw": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "table": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "unfiltered_embedding": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "value": [
+          0,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "answer": {
+        "address": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "ambient": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "automatic": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "continuous": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "embedding": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "literal": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "local": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "native": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "neutral": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "stale": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "table": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      "book": 2,
+      "person": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "automatic": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "continuous": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "embedding": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "joint": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "key": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "literal": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "local": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "unfiltered_embedding": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "value": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "answer": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "ambient": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "automatic": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "continuous": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "embedding": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "literal": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "local": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "neutral": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "raw": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "stale": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "table": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "book": 3,
+      "person": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "automatic": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "continuous": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "embedding": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "joint": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "key": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "literal": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "local": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "table": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "unfiltered_embedding": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "value": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "answer": {
+        "address": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "ambient": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "automatic": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "continuous": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "embedding": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "literal": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "local": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "native": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "neutral": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "other_question": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "raw": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "stale": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "table": [
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "book": 4,
+      "person": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "automatic": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "continuous": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "embedding": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "joint": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "key": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "literal": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "local": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "unfiltered_embedding": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "value": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "answer": {
+        "address": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "ambient": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "automatic": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "continuous": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "embedding": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "literal": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "local": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "native": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "neutral": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "other_question": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "raw": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "stale": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "table": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      "book": 5,
+      "person": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "automatic": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "continuous": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "embedding": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "joint": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "key": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "literal": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "local": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "table": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "unfiltered_embedding": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "value": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "answer": {
+        "address": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "ambient": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "automatic": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "continuous": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "embedding": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "literal": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "local": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "native": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "neutral": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "stale": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "table": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "book": 6,
+      "person": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "automatic": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "continuous": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "embedding": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "joint": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "key": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "literal": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "local": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "unfiltered_embedding": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "value": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "answer": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "ambient": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "automatic": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "continuous": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "embedding": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "literal": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "local": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "neutral": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "other_question": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stale": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "table": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "book": 7,
+      "person": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "automatic": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "continuous": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "embedding": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "joint": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "key": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "literal": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "local": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "table": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "unfiltered_embedding": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "value": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "answer": {
+        "address": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "ambient": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "automatic": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "continuous": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "embedding": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "literal": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "local": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "native": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "neutral": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "stale": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "table": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "book": 8,
+      "person": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "automatic": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "continuous": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "embedding": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "joint": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "key": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "literal": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "local": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "unfiltered_embedding": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "value": [
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "answer": {
+        "address": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "ambient": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "automatic": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "continuous": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "embedding": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "literal": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "local": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "neutral": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "raw": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "stale": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "table": [
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "book": 9,
+      "person": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "automatic": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "continuous": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "embedding": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "joint": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "key": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "literal": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "local": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "unfiltered_embedding": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "value": [
+          0,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "answer": {
+        "address": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "ambient": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "automatic": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "continuous": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "embedding": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "literal": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "local": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "native": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "neutral": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "stale": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "table": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      "book": 10,
+      "person": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "automatic": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "continuous": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "embedding": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "joint": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "key": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "literal": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "local": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "table": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "unfiltered_embedding": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "value": [
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "answer": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "ambient": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "automatic": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "continuous": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "embedding": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "literal": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "local": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "neutral": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "other_question": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "raw": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "stale": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "table": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      "book": 11,
+      "person": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "automatic": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "continuous": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "embedding": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "joint": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "key": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "literal": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "local": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "raw": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "table": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "unfiltered_embedding": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "value": [
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "answer": {
+        "address": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "ambient": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "automatic": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "continuous": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "embedding": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "literal": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "local": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "native": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "neutral": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "other_question": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stale": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "table": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "book": 12,
+      "person": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "automatic": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "continuous": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "embedding": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "joint": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "key": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "literal": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "local": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "table": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "unfiltered_embedding": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "value": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "answer": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "ambient": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "automatic": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "continuous": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "embedding": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "literal": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "local": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "native": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "neutral": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "other_question": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "raw": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "stale": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "table": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "book": 13,
+      "person": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "automatic": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "continuous": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "embedding": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "joint": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "key": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "literal": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "local": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "table": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "unfiltered_embedding": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "value": [
+          0,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "answer": {
+        "address": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "ambient": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "automatic": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "continuous": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "embedding": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "literal": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "local": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "native": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "neutral": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stale": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "table": [
+          0,
+          1,
+          0,
+          1
+        ]
+      },
+      "book": 14,
+      "person": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "automatic": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "continuous": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "embedding": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "joint": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "key": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "literal": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "local": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "table": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "unfiltered_embedding": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "value": [
+          1,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "answer": {
+        "address": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "ambient": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "automatic": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "continuous": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "embedding": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "literal": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "local": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "native": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "neutral": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "other_question": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "raw": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "stale": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "table": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      "book": 15,
+      "person": {
+        "address": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "automatic": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "continuous": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "embedding": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "joint": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "key": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "literal": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "local": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "other_question": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "raw": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "table": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "unfiltered_embedding": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "value": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "cache": {
+    "371": [
+      371,
+      21,
+      47737032
+    ],
+    "468": [
+      468,
+      27,
+      59349312
+    ]
+  },
+  "comparisons": {
+    "answer.ambient": {
+      "defeats": 4,
+      "gains": 26,
+      "holm": 0.82928466796875,
+      "losses": 11,
+      "net": 15,
+      "p": 0.11846923828125,
+      "positive": false,
+      "ties": 1,
+      "wins": 11
+    },
+    "answer.continuous": {
+      "defeats": 1,
+      "gains": 16,
+      "holm": 0.2578125,
+      "losses": 3,
+      "net": 13,
+      "p": 0.021484375,
+      "positive": false,
+      "ties": 6,
+      "wins": 9
+    },
+    "answer.embedding": {
+      "defeats": 0,
+      "gains": 0,
+      "holm": 1.0,
+      "losses": 0,
+      "net": 0,
+      "p": 1.0,
+      "positive": false,
+      "ties": 16,
+      "wins": 0
+    },
+    "answer.literal": {
+      "defeats": 2,
+      "gains": 19,
+      "holm": 0.5234375,
+      "losses": 7,
+      "net": 12,
+      "p": 0.0654296875,
+      "positive": false,
+      "ties": 5,
+      "wins": 9
+    },
+    "answer.local": {
+      "defeats": 0,
+      "gains": 0,
+      "holm": 1.0,
+      "losses": 0,
+      "net": 0,
+      "p": 1.0,
+      "positive": false,
+      "ties": 16,
+      "wins": 0
+    },
+    "answer.native": {
+      "defeats": 3,
+      "gains": 26,
+      "holm": 0.516357421875,
+      "losses": 10,
+      "net": 16,
+      "p": 0.057373046875,
+      "positive": false,
+      "ties": 2,
+      "wins": 11
+    },
+    "answer.neutral": {
+      "defeats": 4,
+      "gains": 21,
+      "holm": 0.82928466796875,
+      "losses": 9,
+      "net": 12,
+      "p": 0.11846923828125,
+      "positive": false,
+      "ties": 1,
+      "wins": 11
+    },
+    "answer.other_question": {
+      "defeats": 2,
+      "gains": 22,
+      "holm": 0.38671875,
+      "losses": 5,
+      "net": 17,
+      "p": 0.03857421875,
+      "positive": false,
+      "ties": 4,
+      "wins": 10
+    },
+    "answer.raw": {
+      "defeats": 4,
+      "gains": 16,
+      "holm": 1.0,
+      "losses": 8,
+      "net": 8,
+      "p": 0.3876953125,
+      "positive": false,
+      "ties": 4,
+      "wins": 8
+    },
+    "answer.stale": {
+      "defeats": 4,
+      "gains": 28,
+      "holm": 1.0,
+      "losses": 16,
+      "net": 12,
+      "p": 0.3876953125,
+      "positive": false,
+      "ties": 4,
+      "wins": 8
+    },
+    "answer.table": {
+      "defeats": 0,
+      "gains": 1,
+      "holm": 1.0,
+      "losses": 0,
+      "net": 1,
+      "p": 1.0,
+      "positive": false,
+      "ties": 15,
+      "wins": 1
+    },
+    "person.continuous": {
+      "defeats": 0,
+      "gains": 25,
+      "holm": 0.0015869140625,
+      "losses": 1,
+      "net": 24,
+      "p": 0.0001220703125,
+      "positive": true,
+      "ties": 2,
+      "wins": 14
+    },
+    "person.literal": {
+      "defeats": 0,
+      "gains": 39,
+      "holm": 0.00042724609375,
+      "losses": 5,
+      "net": 34,
+      "p": 3.0517578125e-05,
+      "positive": true,
+      "ties": 0,
+      "wins": 16
+    },
+    "person.raw": {
+      "defeats": 3,
+      "gains": 32,
+      "holm": 0.38671875,
+      "losses": 10,
+      "net": 22,
+      "p": 0.03515625,
+      "positive": false,
+      "ties": 1,
+      "wins": 12
+    }
+  },
+  "criteria": {
+    "alignment": false,
+    "benefit": false,
+    "geometry": false,
+    "inverse": false,
+    "person": true
+  },
+  "descriptions": {
+    "actor": {
+      "correct": 4,
+      "found": 4,
+      "n": 4
+    },
+    "artist": {
+      "correct": 1,
+      "found": 0,
+      "n": 4
+    },
+    "baker": {
+      "correct": 1,
+      "found": 4,
+      "n": 4
+    },
+    "chef": {
+      "correct": 2,
+      "found": 4,
+      "n": 4
+    },
+    "dentist": {
+      "correct": 1,
+      "found": 4,
+      "n": 4
+    },
+    "doctor": {
+      "correct": 2,
+      "found": 1,
+      "n": 4
+    },
+    "driver": {
+      "correct": 3,
+      "found": 4,
+      "n": 4
+    },
+    "farmer": {
+      "correct": 3,
+      "found": 4,
+      "n": 4
+    },
+    "judge": {
+      "correct": 1,
+      "found": 2,
+      "n": 4
+    },
+    "mechanic": {
+      "correct": 3,
+      "found": 4,
+      "n": 4
+    },
+    "photographer": {
+      "correct": 2,
+      "found": 4,
+      "n": 4
+    },
+    "pilot": {
+      "correct": 2,
+      "found": 3,
+      "n": 4
+    },
+    "singer": {
+      "correct": 2,
+      "found": 4,
+      "n": 4
+    },
+    "soldier": {
+      "correct": 1,
+      "found": 0,
+      "n": 4
+    },
+    "teacher": {
+      "correct": 1,
+      "found": 4,
+      "n": 4
+    },
+    "writer": {
+      "correct": 2,
+      "found": 4,
+      "n": 4
+    }
+  },
+  "examples": [
+    {
+      "answer": "green",
+      "book": 0,
+      "generated": " green.",
+      "kind": "name",
+      "person": "Jack",
+      "question": "What is the final room color of Jack?",
+      "role": "judge",
+      "selected": "Jack",
+      "selected_role": "judge",
+      "stored": "green",
+      "truth": "green"
+    },
+    {
+      "answer": "blue",
+      "book": 0,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Fred",
+      "question": "What is the final room color of Fred?",
+      "role": "baker",
+      "selected": "Fred",
+      "selected_role": "baker",
+      "stored": "blue",
+      "truth": "white"
+    },
+    {
+      "answer": "white",
+      "book": 0,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Daniel",
+      "question": "What is the final room color of Daniel?",
+      "role": "dentist",
+      "selected": "Daniel",
+      "selected_role": "dentist",
+      "stored": "white",
+      "truth": "blue"
+    },
+    {
+      "answer": "red",
+      "book": 0,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Emily",
+      "question": "What is the final room color of Emily?",
+      "role": "doctor",
+      "selected": "Emily",
+      "selected_role": "doctor",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "blue",
+      "book": 0,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Jack",
+      "question": "What is the final room color of the traveler who decides cases?",
+      "role": "judge",
+      "selected": "Fred",
+      "selected_role": "baker",
+      "stored": "blue",
+      "truth": "green"
+    },
+    {
+      "answer": "blue",
+      "book": 0,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Fred",
+      "question": "What is the final room color of the traveler who makes bread?",
+      "role": "baker",
+      "selected": "Fred",
+      "selected_role": "baker",
+      "stored": "blue",
+      "truth": "white"
+    },
+    {
+      "answer": "white",
+      "book": 0,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Daniel",
+      "question": "What is the final room color of the traveler who fixes teeth?",
+      "role": "dentist",
+      "selected": "Daniel",
+      "selected_role": "dentist",
+      "stored": "white",
+      "truth": "blue"
+    },
+    {
+      "answer": "white",
+      "book": 0,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Emily",
+      "question": "What is the final room color of the traveler who treats patients?",
+      "role": "doctor",
+      "selected": "Daniel",
+      "selected_role": "dentist",
+      "stored": "white",
+      "truth": "red"
+    },
+    {
+      "answer": "red",
+      "book": 1,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Frank",
+      "question": "What is the final room color of Frank?",
+      "role": "soldier",
+      "selected": "Frank",
+      "selected_role": "soldier",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "white",
+      "book": 1,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Carl",
+      "question": "What is the final room color of Carl?",
+      "role": "teacher",
+      "selected": "Carl",
+      "selected_role": "teacher",
+      "stored": "white",
+      "truth": "blue"
+    },
+    {
+      "answer": "blue",
+      "book": 1,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Ed",
+      "question": "What is the final room color of Ed?",
+      "role": "pilot",
+      "selected": "Ed",
+      "selected_role": "pilot",
+      "stored": "blue",
+      "truth": "green"
+    },
+    {
+      "answer": "red",
+      "book": 1,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Steve",
+      "question": "What is the final room color of Steve?",
+      "role": "actor",
+      "selected": "Steve",
+      "selected_role": "actor",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "red",
+      "book": 1,
+      "generated": " red.",
+      "kind": "description",
+      "person": "Frank",
+      "question": "What is the final room color of the traveler who fights battles?",
+      "role": "soldier",
+      "selected": "Steve",
+      "selected_role": "actor",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "white",
+      "book": 1,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Carl",
+      "question": "What is the final room color of the traveler who teaches students?",
+      "role": "teacher",
+      "selected": "Carl",
+      "selected_role": "teacher",
+      "stored": "white",
+      "truth": "blue"
+    },
+    {
+      "answer": "blue",
+      "book": 1,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Ed",
+      "question": "What is the final room color of the traveler who flies planes?",
+      "role": "pilot",
+      "selected": "Ed",
+      "selected_role": "pilot",
+      "stored": "blue",
+      "truth": "green"
+    },
+    {
+      "answer": "red",
+      "book": 1,
+      "generated": " red.",
+      "kind": "description",
+      "person": "Steve",
+      "question": "What is the final room color of the traveler who plays characters?",
+      "role": "actor",
+      "selected": "Steve",
+      "selected_role": "actor",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "red",
+      "book": 2,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Victor",
+      "question": "What is the final room color of Victor?",
+      "role": "singer",
+      "selected": "Victor",
+      "selected_role": "singer",
+      "stored": "red",
+      "truth": "white"
+    },
+    {
+      "answer": "blue",
+      "book": 2,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Sarah",
+      "question": "What is the final room color of Sarah?",
+      "role": "photographer",
+      "selected": "Sarah",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "truth": "red"
+    },
+    {
+      "answer": "green",
+      "book": 2,
+      "generated": " green.",
+      "kind": "name",
+      "person": "Luke",
+      "question": "What is the final room color of Luke?",
+      "role": "mechanic",
+      "selected": "Luke",
+      "selected_role": "mechanic",
+      "stored": "green",
+      "truth": "green"
+    },
+    {
+      "answer": "white",
+      "book": 2,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Ed",
+      "question": "What is the final room color of Ed?",
+      "role": "driver",
+      "selected": "Ed",
+      "selected_role": "driver",
+      "stored": "white",
+      "truth": "blue"
+    },
+    {
+      "answer": "red",
+      "book": 2,
+      "generated": " red.",
+      "kind": "description",
+      "person": "Victor",
+      "question": "What is the final room color of the traveler who performs songs?",
+      "role": "singer",
+      "selected": "Victor",
+      "selected_role": "singer",
+      "stored": "red",
+      "truth": "white"
+    },
+    {
+      "answer": "blue",
+      "book": 2,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Sarah",
+      "question": "What is the final room color of the traveler who takes photos?",
+      "role": "photographer",
+      "selected": "Sarah",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "truth": "red"
+    },
+    {
+      "answer": "green",
+      "book": 2,
+      "generated": " green.",
+      "kind": "description",
+      "person": "Luke",
+      "question": "What is the final room color of the traveler who repairs engines?",
+      "role": "mechanic",
+      "selected": "Luke",
+      "selected_role": "mechanic",
+      "stored": "green",
+      "truth": "green"
+    },
+    {
+      "answer": "white",
+      "book": 2,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Ed",
+      "question": "What is the final room color of the traveler who drives cars?",
+      "role": "driver",
+      "selected": "Ed",
+      "selected_role": "driver",
+      "stored": "white",
+      "truth": "blue"
+    },
+    {
+      "answer": "blue",
+      "book": 3,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Adam",
+      "question": "What is the final room color of Adam?",
+      "role": "chef",
+      "selected": "Adam",
+      "selected_role": "chef",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "white",
+      "book": 3,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Michael",
+      "question": "What is the final room color of Michael?",
+      "role": "writer",
+      "selected": "Michael",
+      "selected_role": "writer",
+      "stored": "white",
+      "truth": "white"
+    },
+    {
+      "answer": "red",
+      "book": 3,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Helen",
+      "question": "What is the final room color of Helen?",
+      "role": "farmer",
+      "selected": "Helen",
+      "selected_role": "farmer",
+      "stored": "red",
+      "truth": "green"
+    },
+    {
+      "answer": "blue",
+      "book": 3,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Oscar",
+      "question": "What is the final room color of Oscar?",
+      "role": "artist",
+      "selected": "Oscar",
+      "selected_role": "artist",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "blue",
+      "book": 3,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Adam",
+      "question": "What is the final room color of the traveler who prepares meals?",
+      "role": "chef",
+      "selected": "Adam",
+      "selected_role": "chef",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "white",
+      "book": 3,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Michael",
+      "question": "What is the final room color of the traveler who writes novels?",
+      "role": "writer",
+      "selected": "Michael",
+      "selected_role": "writer",
+      "stored": "white",
+      "truth": "white"
+    },
+    {
+      "answer": "green",
+      "book": 3,
+      "generated": " green.",
+      "kind": "description",
+      "person": "Helen",
+      "question": "What is the final room color of the traveler who grows crops?",
+      "role": "farmer",
+      "selected": "Helen",
+      "selected_role": "farmer",
+      "stored": "red",
+      "truth": "green"
+    },
+    {
+      "answer": "blue",
+      "book": 3,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Oscar",
+      "question": "What is the final room color of the traveler who paints pictures?",
+      "role": "artist",
+      "selected": "Adam",
+      "selected_role": "chef",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "blue",
+      "book": 4,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Taylor",
+      "question": "What is the final room color of Taylor?",
+      "role": "chef",
+      "selected": "Taylor",
+      "selected_role": "chef",
+      "stored": "blue",
+      "truth": "white"
+    },
+    {
+      "answer": "red",
+      "book": 4,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Adam",
+      "question": "What is the final room color of Adam?",
+      "role": "dentist",
+      "selected": "Adam",
+      "selected_role": "dentist",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "white",
+      "book": 4,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Kate",
+      "question": "What is the final room color of Kate?",
+      "role": "baker",
+      "selected": "Kate",
+      "selected_role": "baker",
+      "stored": "white",
+      "truth": "green"
+    },
+    {
+      "answer": "green",
+      "book": 4,
+      "generated": " green.",
+      "kind": "name",
+      "person": "Dan",
+      "question": "What is the final room color of Dan?",
+      "role": "writer",
+      "selected": "Dan",
+      "selected_role": "writer",
+      "stored": "green",
+      "truth": "blue"
+    },
+    {
+      "answer": "blue",
+      "book": 4,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Taylor",
+      "question": "What is the final room color of the traveler who prepares meals?",
+      "role": "chef",
+      "selected": "Taylor",
+      "selected_role": "chef",
+      "stored": "blue",
+      "truth": "white"
+    },
+    {
+      "answer": "red",
+      "book": 4,
+      "generated": " red.",
+      "kind": "description",
+      "person": "Adam",
+      "question": "What is the final room color of the traveler who fixes teeth?",
+      "role": "dentist",
+      "selected": "Adam",
+      "selected_role": "dentist",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "white",
+      "book": 4,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Kate",
+      "question": "What is the final room color of the traveler who makes bread?",
+      "role": "baker",
+      "selected": "Kate",
+      "selected_role": "baker",
+      "stored": "white",
+      "truth": "green"
+    },
+    {
+      "answer": "green",
+      "book": 4,
+      "generated": " green.",
+      "kind": "description",
+      "person": "Dan",
+      "question": "What is the final room color of the traveler who writes novels?",
+      "role": "writer",
+      "selected": "Dan",
+      "selected_role": "writer",
+      "stored": "green",
+      "truth": "blue"
+    },
+    {
+      "answer": "white",
+      "book": 5,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Sally",
+      "question": "What is the final room color of Sally?",
+      "role": "artist",
+      "selected": "Sally",
+      "selected_role": "artist",
+      "stored": "white",
+      "truth": "red"
+    },
+    {
+      "answer": "blue",
+      "book": 5,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Simon",
+      "question": "What is the final room color of Simon?",
+      "role": "photographer",
+      "selected": "Simon",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "blue",
+      "book": 5,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Ruby",
+      "question": "What is the final room color of Ruby?",
+      "role": "singer",
+      "selected": "Ruby",
+      "selected_role": "singer",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "red",
+      "book": 5,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Charles",
+      "question": "What is the final room color of Charles?",
+      "role": "pilot",
+      "selected": "Charles",
+      "selected_role": "pilot",
+      "stored": "red",
+      "truth": "white"
+    },
+    {
+      "answer": "blue",
+      "book": 5,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Sally",
+      "question": "What is the final room color of the traveler who paints pictures?",
+      "role": "artist",
+      "selected": "Simon",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "truth": "red"
+    },
+    {
+      "answer": "blue",
+      "book": 5,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Simon",
+      "question": "What is the final room color of the traveler who takes photos?",
+      "role": "photographer",
+      "selected": "Simon",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "blue",
+      "book": 5,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Ruby",
+      "question": "What is the final room color of the traveler who performs songs?",
+      "role": "singer",
+      "selected": "Ruby",
+      "selected_role": "singer",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "blue",
+      "book": 5,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Charles",
+      "question": "What is the final room color of the traveler who flies planes?",
+      "role": "pilot",
+      "selected": "Simon",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "truth": "white"
+    },
+    {
+      "answer": "green",
+      "book": 6,
+      "generated": " green.",
+      "kind": "name",
+      "person": "Ed",
+      "question": "What is the final room color of Ed?",
+      "role": "judge",
+      "selected": "Ed",
+      "selected_role": "judge",
+      "stored": "green",
+      "truth": "red"
+    },
+    {
+      "answer": "white",
+      "book": 6,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Walter",
+      "question": "What is the final room color of Walter?",
+      "role": "mechanic",
+      "selected": "Walter",
+      "selected_role": "mechanic",
+      "stored": "white",
+      "truth": "green"
+    },
+    {
+      "answer": "red",
+      "book": 6,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Bruce",
+      "question": "What is the final room color of Bruce?",
+      "role": "teacher",
+      "selected": "Bruce",
+      "selected_role": "teacher",
+      "stored": "red",
+      "truth": "white"
+    },
+    {
+      "answer": "blue",
+      "book": 6,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Tony",
+      "question": "What is the final room color of Tony?",
+      "role": "doctor",
+      "selected": "Tony",
+      "selected_role": "doctor",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "green",
+      "book": 6,
+      "generated": " green.",
+      "kind": "description",
+      "person": "Ed",
+      "question": "What is the final room color of the traveler who decides cases?",
+      "role": "judge",
+      "selected": "Ed",
+      "selected_role": "judge",
+      "stored": "green",
+      "truth": "red"
+    },
+    {
+      "answer": "white",
+      "book": 6,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Walter",
+      "question": "What is the final room color of the traveler who repairs engines?",
+      "role": "mechanic",
+      "selected": "Walter",
+      "selected_role": "mechanic",
+      "stored": "white",
+      "truth": "green"
+    },
+    {
+      "answer": "red",
+      "book": 6,
+      "generated": " red.",
+      "kind": "description",
+      "person": "Bruce",
+      "question": "What is the final room color of the traveler who teaches students?",
+      "role": "teacher",
+      "selected": "Bruce",
+      "selected_role": "teacher",
+      "stored": "red",
+      "truth": "white"
+    },
+    {
+      "answer": "blue",
+      "book": 6,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Tony",
+      "question": "What is the final room color of the traveler who treats patients?",
+      "role": "doctor",
+      "selected": "Tony",
+      "selected_role": "doctor",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "blue",
+      "book": 7,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Luke",
+      "question": "What is the final room color of Luke?",
+      "role": "soldier",
+      "selected": "Luke",
+      "selected_role": "soldier",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "white",
+      "book": 7,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Dan",
+      "question": "What is the final room color of Dan?",
+      "role": "farmer",
+      "selected": "Dan",
+      "selected_role": "farmer",
+      "stored": "white",
+      "truth": "white"
+    },
+    {
+      "answer": "red",
+      "book": 7,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Kate",
+      "question": "What is the final room color of Kate?",
+      "role": "driver",
+      "selected": "Kate",
+      "selected_role": "driver",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "red",
+      "book": 7,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Sally",
+      "question": "What is the final room color of Sally?",
+      "role": "actor",
+      "selected": "Sally",
+      "selected_role": "actor",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "white",
+      "book": 7,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Luke",
+      "question": "What is the final room color of the traveler who fights battles?",
+      "role": "soldier",
+      "selected": "Dan",
+      "selected_role": "farmer",
+      "stored": "white",
+      "truth": "blue"
+    },
+    {
+      "answer": "white",
+      "book": 7,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Dan",
+      "question": "What is the final room color of the traveler who grows crops?",
+      "role": "farmer",
+      "selected": "Dan",
+      "selected_role": "farmer",
+      "stored": "white",
+      "truth": "white"
+    },
+    {
+      "answer": "red",
+      "book": 7,
+      "generated": " red.",
+      "kind": "description",
+      "person": "Kate",
+      "question": "What is the final room color of the traveler who drives cars?",
+      "role": "driver",
+      "selected": "Kate",
+      "selected_role": "driver",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "red",
+      "book": 7,
+      "generated": " red.",
+      "kind": "description",
+      "person": "Sally",
+      "question": "What is the final room color of the traveler who plays characters?",
+      "role": "actor",
+      "selected": "Sally",
+      "selected_role": "actor",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "red",
+      "book": 8,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Carl",
+      "question": "What is the final room color of Carl?",
+      "role": "farmer",
+      "selected": "Carl",
+      "selected_role": "farmer",
+      "stored": "red",
+      "truth": "white"
+    },
+    {
+      "answer": "blue",
+      "book": 8,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Vera",
+      "question": "What is the final room color of Vera?",
+      "role": "chef",
+      "selected": "Vera",
+      "selected_role": "chef",
+      "stored": "blue",
+      "truth": "green"
+    },
+    {
+      "answer": "white",
+      "book": 8,
+      "generated": " white.",
+      "kind": "name",
+      "person": "James",
+      "question": "What is the final room color of James?",
+      "role": "dentist",
+      "selected": "James",
+      "selected_role": "dentist",
+      "stored": "white",
+      "truth": "red"
+    },
+    {
+      "answer": "green",
+      "book": 8,
+      "generated": " green.",
+      "kind": "name",
+      "person": "Carol",
+      "question": "What is the final room color of Carol?",
+      "role": "writer",
+      "selected": "Carol",
+      "selected_role": "writer",
+      "stored": "green",
+      "truth": "blue"
+    },
+    {
+      "answer": "red",
+      "book": 8,
+      "generated": " red.",
+      "kind": "description",
+      "person": "Carl",
+      "question": "What is the final room color of the traveler who grows crops?",
+      "role": "farmer",
+      "selected": "Carl",
+      "selected_role": "farmer",
+      "stored": "red",
+      "truth": "white"
+    },
+    {
+      "answer": "blue",
+      "book": 8,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Vera",
+      "question": "What is the final room color of the traveler who prepares meals?",
+      "role": "chef",
+      "selected": "Vera",
+      "selected_role": "chef",
+      "stored": "blue",
+      "truth": "green"
+    },
+    {
+      "answer": "white",
+      "book": 8,
+      "generated": " white.",
+      "kind": "description",
+      "person": "James",
+      "question": "What is the final room color of the traveler who fixes teeth?",
+      "role": "dentist",
+      "selected": "James",
+      "selected_role": "dentist",
+      "stored": "white",
+      "truth": "red"
+    },
+    {
+      "answer": "green",
+      "book": 8,
+      "generated": " green.",
+      "kind": "description",
+      "person": "Carol",
+      "question": "What is the final room color of the traveler who writes novels?",
+      "role": "writer",
+      "selected": "Carol",
+      "selected_role": "writer",
+      "stored": "green",
+      "truth": "blue"
+    },
+    {
+      "answer": "white",
+      "book": 9,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Ruby",
+      "question": "What is the final room color of Ruby?",
+      "role": "driver",
+      "selected": "Ruby",
+      "selected_role": "driver",
+      "stored": "white",
+      "truth": "white"
+    },
+    {
+      "answer": "red",
+      "book": 9,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Sally",
+      "question": "What is the final room color of Sally?",
+      "role": "judge",
+      "selected": "Sally",
+      "selected_role": "judge",
+      "stored": "red",
+      "truth": "blue"
+    },
+    {
+      "answer": "green",
+      "book": 9,
+      "generated": " green.",
+      "kind": "name",
+      "person": "Ryan",
+      "question": "What is the final room color of Ryan?",
+      "role": "actor",
+      "selected": "Ryan",
+      "selected_role": "actor",
+      "stored": "green",
+      "truth": "green"
+    },
+    {
+      "answer": "white",
+      "book": 9,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Kate",
+      "question": "What is the final room color of Kate?",
+      "role": "pilot",
+      "selected": "Kate",
+      "selected_role": "pilot",
+      "stored": "white",
+      "truth": "white"
+    },
+    {
+      "answer": "white",
+      "book": 9,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Ruby",
+      "question": "What is the final room color of the traveler who drives cars?",
+      "role": "driver",
+      "selected": "Ruby",
+      "selected_role": "driver",
+      "stored": "white",
+      "truth": "white"
+    },
+    {
+      "answer": "red",
+      "book": 9,
+      "generated": " red.",
+      "kind": "description",
+      "person": "Sally",
+      "question": "What is the final room color of the traveler who decides cases?",
+      "role": "judge",
+      "selected": "Sally",
+      "selected_role": "judge",
+      "stored": "red",
+      "truth": "blue"
+    },
+    {
+      "answer": "green",
+      "book": 9,
+      "generated": " green.",
+      "kind": "description",
+      "person": "Ryan",
+      "question": "What is the final room color of the traveler who plays characters?",
+      "role": "actor",
+      "selected": "Ryan",
+      "selected_role": "actor",
+      "stored": "green",
+      "truth": "green"
+    },
+    {
+      "answer": "white",
+      "book": 9,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Kate",
+      "question": "What is the final room color of the traveler who flies planes?",
+      "role": "pilot",
+      "selected": "Kate",
+      "selected_role": "pilot",
+      "stored": "white",
+      "truth": "white"
+    },
+    {
+      "answer": "green",
+      "book": 10,
+      "generated": " green.",
+      "kind": "name",
+      "person": "Peter",
+      "question": "What is the final room color of Peter?",
+      "role": "baker",
+      "selected": "Peter",
+      "selected_role": "baker",
+      "stored": "green",
+      "truth": "green"
+    },
+    {
+      "answer": "blue",
+      "book": 10,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Dan",
+      "question": "What is the final room color of Dan?",
+      "role": "photographer",
+      "selected": "Dan",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "truth": "red"
+    },
+    {
+      "answer": "white",
+      "book": 10,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Walter",
+      "question": "What is the final room color of Walter?",
+      "role": "doctor",
+      "selected": "Walter",
+      "selected_role": "doctor",
+      "stored": "white",
+      "truth": "blue"
+    },
+    {
+      "answer": "white",
+      "book": 10,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Charles",
+      "question": "What is the final room color of Charles?",
+      "role": "mechanic",
+      "selected": "Charles",
+      "selected_role": "mechanic",
+      "stored": "white",
+      "truth": "white"
+    },
+    {
+      "answer": "green",
+      "book": 10,
+      "generated": " green.",
+      "kind": "description",
+      "person": "Peter",
+      "question": "What is the final room color of the traveler who makes bread?",
+      "role": "baker",
+      "selected": "Peter",
+      "selected_role": "baker",
+      "stored": "green",
+      "truth": "green"
+    },
+    {
+      "answer": "blue",
+      "book": 10,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Dan",
+      "question": "What is the final room color of the traveler who takes photos?",
+      "role": "photographer",
+      "selected": "Dan",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "truth": "red"
+    },
+    {
+      "answer": "green",
+      "book": 10,
+      "generated": " green.",
+      "kind": "description",
+      "person": "Walter",
+      "question": "What is the final room color of the traveler who treats patients?",
+      "role": "doctor",
+      "selected": "Peter",
+      "selected_role": "baker",
+      "stored": "green",
+      "truth": "blue"
+    },
+    {
+      "answer": "white",
+      "book": 10,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Charles",
+      "question": "What is the final room color of the traveler who repairs engines?",
+      "role": "mechanic",
+      "selected": "Charles",
+      "selected_role": "mechanic",
+      "stored": "white",
+      "truth": "white"
+    },
+    {
+      "answer": "white",
+      "book": 11,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Sarah",
+      "question": "What is the final room color of Sarah?",
+      "role": "soldier",
+      "selected": "Sarah",
+      "selected_role": "soldier",
+      "stored": "white",
+      "truth": "white"
+    },
+    {
+      "answer": "blue",
+      "book": 11,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Walter",
+      "question": "What is the final room color of Walter?",
+      "role": "artist",
+      "selected": "Walter",
+      "selected_role": "artist",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "blue",
+      "book": 11,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Sally",
+      "question": "What is the final room color of Sally?",
+      "role": "teacher",
+      "selected": "Sally",
+      "selected_role": "teacher",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "red",
+      "book": 11,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Joe",
+      "question": "What is the final room color of Joe?",
+      "role": "singer",
+      "selected": "Joe",
+      "selected_role": "singer",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "red",
+      "book": 11,
+      "generated": " red.",
+      "kind": "description",
+      "person": "Sarah",
+      "question": "What is the final room color of the traveler who fights battles?",
+      "role": "soldier",
+      "selected": "Joe",
+      "selected_role": "singer",
+      "stored": "red",
+      "truth": "white"
+    },
+    {
+      "answer": "red",
+      "book": 11,
+      "generated": " red.",
+      "kind": "description",
+      "person": "Walter",
+      "question": "What is the final room color of the traveler who paints pictures?",
+      "role": "artist",
+      "selected": "Joe",
+      "selected_role": "singer",
+      "stored": "red",
+      "truth": "blue"
+    },
+    {
+      "answer": "blue",
+      "book": 11,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Sally",
+      "question": "What is the final room color of the traveler who teaches students?",
+      "role": "teacher",
+      "selected": "Sally",
+      "selected_role": "teacher",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "red",
+      "book": 11,
+      "generated": " red.",
+      "kind": "description",
+      "person": "Joe",
+      "question": "What is the final room color of the traveler who performs songs?",
+      "role": "singer",
+      "selected": "Joe",
+      "selected_role": "singer",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "white",
+      "book": 12,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Michael",
+      "question": "What is the final room color of Michael?",
+      "role": "driver",
+      "selected": "Michael",
+      "selected_role": "driver",
+      "stored": "white",
+      "truth": "white"
+    },
+    {
+      "answer": "green",
+      "book": 12,
+      "generated": " green.",
+      "kind": "name",
+      "person": "Carol",
+      "question": "What is the final room color of Carol?",
+      "role": "writer",
+      "selected": "Carol",
+      "selected_role": "writer",
+      "stored": "green",
+      "truth": "green"
+    },
+    {
+      "answer": "red",
+      "book": 12,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Mike",
+      "question": "What is the final room color of Mike?",
+      "role": "judge",
+      "selected": "Mike",
+      "selected_role": "judge",
+      "stored": "red",
+      "truth": "blue"
+    },
+    {
+      "answer": "blue",
+      "book": 12,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Mark",
+      "question": "What is the final room color of Mark?",
+      "role": "dentist",
+      "selected": "Mark",
+      "selected_role": "dentist",
+      "stored": "blue",
+      "truth": "red"
+    },
+    {
+      "answer": "white",
+      "book": 12,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Michael",
+      "question": "What is the final room color of the traveler who drives cars?",
+      "role": "driver",
+      "selected": "Michael",
+      "selected_role": "driver",
+      "stored": "white",
+      "truth": "white"
+    },
+    {
+      "answer": "green",
+      "book": 12,
+      "generated": " green.",
+      "kind": "description",
+      "person": "Carol",
+      "question": "What is the final room color of the traveler who writes novels?",
+      "role": "writer",
+      "selected": "Carol",
+      "selected_role": "writer",
+      "stored": "green",
+      "truth": "green"
+    },
+    {
+      "answer": "blue",
+      "book": 12,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Mike",
+      "question": "What is the final room color of the traveler who decides cases?",
+      "role": "judge",
+      "selected": "Mark",
+      "selected_role": "dentist",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "blue",
+      "book": 12,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Mark",
+      "question": "What is the final room color of the traveler who fixes teeth?",
+      "role": "dentist",
+      "selected": "Mark",
+      "selected_role": "dentist",
+      "stored": "blue",
+      "truth": "red"
+    },
+    {
+      "answer": "green",
+      "book": 13,
+      "generated": " green.",
+      "kind": "name",
+      "person": "David",
+      "question": "What is the final room color of David?",
+      "role": "chef",
+      "selected": "David",
+      "selected_role": "chef",
+      "stored": "green",
+      "truth": "green"
+    },
+    {
+      "answer": "blue",
+      "book": 13,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Luke",
+      "question": "What is the final room color of Luke?",
+      "role": "photographer",
+      "selected": "Luke",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "red",
+      "book": 13,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Frank",
+      "question": "What is the final room color of Frank?",
+      "role": "mechanic",
+      "selected": "Frank",
+      "selected_role": "mechanic",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "red",
+      "book": 13,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Tony",
+      "question": "What is the final room color of Tony?",
+      "role": "farmer",
+      "selected": "Tony",
+      "selected_role": "farmer",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "green",
+      "book": 13,
+      "generated": " green.",
+      "kind": "description",
+      "person": "David",
+      "question": "What is the final room color of the traveler who prepares meals?",
+      "role": "chef",
+      "selected": "David",
+      "selected_role": "chef",
+      "stored": "green",
+      "truth": "green"
+    },
+    {
+      "answer": "blue",
+      "book": 13,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Luke",
+      "question": "What is the final room color of the traveler who takes photos?",
+      "role": "photographer",
+      "selected": "Luke",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "truth": "blue"
+    },
+    {
+      "answer": "red",
+      "book": 13,
+      "generated": " red.",
+      "kind": "description",
+      "person": "Frank",
+      "question": "What is the final room color of the traveler who repairs engines?",
+      "role": "mechanic",
+      "selected": "Frank",
+      "selected_role": "mechanic",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "red",
+      "book": 13,
+      "generated": " red.",
+      "kind": "description",
+      "person": "Tony",
+      "question": "What is the final room color of the traveler who grows crops?",
+      "role": "farmer",
+      "selected": "Tony",
+      "selected_role": "farmer",
+      "stored": "red",
+      "truth": "red"
+    },
+    {
+      "answer": "blue",
+      "book": 14,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Jack",
+      "question": "What is the final room color of Jack?",
+      "role": "teacher",
+      "selected": "Jack",
+      "selected_role": "teacher",
+      "stored": "blue",
+      "truth": "red"
+    },
+    {
+      "answer": "green",
+      "book": 14,
+      "generated": " green.",
+      "kind": "name",
+      "person": "Daniel",
+      "question": "What is the final room color of Daniel?",
+      "role": "pilot",
+      "selected": "Daniel",
+      "selected_role": "pilot",
+      "stored": "green",
+      "truth": "green"
+    },
+    {
+      "answer": "red",
+      "book": 14,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Jason",
+      "question": "What is the final room color of Jason?",
+      "role": "soldier",
+      "selected": "Jason",
+      "selected_role": "soldier",
+      "stored": "red",
+      "truth": "blue"
+    },
+    {
+      "answer": "white",
+      "book": 14,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Anna",
+      "question": "What is the final room color of Anna?",
+      "role": "actor",
+      "selected": "Anna",
+      "selected_role": "actor",
+      "stored": "white",
+      "truth": "white"
+    },
+    {
+      "answer": "blue",
+      "book": 14,
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Jack",
+      "question": "What is the final room color of the traveler who teaches students?",
+      "role": "teacher",
+      "selected": "Jack",
+      "selected_role": "teacher",
+      "stored": "blue",
+      "truth": "red"
+    },
+    {
+      "answer": "green",
+      "book": 14,
+      "generated": " green.",
+      "kind": "description",
+      "person": "Daniel",
+      "question": "What is the final room color of the traveler who flies planes?",
+      "role": "pilot",
+      "selected": "Daniel",
+      "selected_role": "pilot",
+      "stored": "green",
+      "truth": "green"
+    },
+    {
+      "answer": "white",
+      "book": 14,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Jason",
+      "question": "What is the final room color of the traveler who fights battles?",
+      "role": "soldier",
+      "selected": "Anna",
+      "selected_role": "actor",
+      "stored": "white",
+      "truth": "blue"
+    },
+    {
+      "answer": "white",
+      "book": 14,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Anna",
+      "question": "What is the final room color of the traveler who plays characters?",
+      "role": "actor",
+      "selected": "Anna",
+      "selected_role": "actor",
+      "stored": "white",
+      "truth": "white"
+    },
+    {
+      "answer": "red",
+      "book": 15,
+      "generated": " red.",
+      "kind": "name",
+      "person": "Peter",
+      "question": "What is the final room color of Peter?",
+      "role": "singer",
+      "selected": "Peter",
+      "selected_role": "singer",
+      "stored": "red",
+      "truth": "blue"
+    },
+    {
+      "answer": "white",
+      "book": 15,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Victor",
+      "question": "What is the final room color of Victor?",
+      "role": "baker",
+      "selected": "Victor",
+      "selected_role": "baker",
+      "stored": "white",
+      "truth": "red"
+    },
+    {
+      "answer": "white",
+      "book": 15,
+      "generated": " white.",
+      "kind": "name",
+      "person": "Barry",
+      "question": "What is the final room color of Barry?",
+      "role": "artist",
+      "selected": "Barry",
+      "selected_role": "artist",
+      "stored": "white",
+      "truth": "blue"
+    },
+    {
+      "answer": "blue",
+      "book": 15,
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Carol",
+      "question": "What is the final room color of Carol?",
+      "role": "doctor",
+      "selected": "Carol",
+      "selected_role": "doctor",
+      "stored": "blue",
+      "truth": "white"
+    },
+    {
+      "answer": "red",
+      "book": 15,
+      "generated": " red.",
+      "kind": "description",
+      "person": "Peter",
+      "question": "What is the final room color of the traveler who performs songs?",
+      "role": "singer",
+      "selected": "Peter",
+      "selected_role": "singer",
+      "stored": "red",
+      "truth": "blue"
+    },
+    {
+      "answer": "white",
+      "book": 15,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Victor",
+      "question": "What is the final room color of the traveler who makes bread?",
+      "role": "baker",
+      "selected": "Victor",
+      "selected_role": "baker",
+      "stored": "white",
+      "truth": "red"
+    },
+    {
+      "answer": "white",
+      "book": 15,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Barry",
+      "question": "What is the final room color of the traveler who paints pictures?",
+      "role": "artist",
+      "selected": "Victor",
+      "selected_role": "baker",
+      "stored": "white",
+      "truth": "blue"
+    },
+    {
+      "answer": "white",
+      "book": 15,
+      "generated": " white.",
+      "kind": "description",
+      "person": "Carol",
+      "question": "What is the final room color of the traveler who treats patients?",
+      "role": "doctor",
+      "selected": "Victor",
+      "selected_role": "baker",
+      "stored": "white",
+      "truth": "white"
+    }
+  ],
+  "index": {
+    "chart": "222e4b0c33e8bf22a589fda86b26c40309e5a1907ceb9bc81b5120fc02c86aa2",
+    "codebook_bytes": 75497472,
+    "commit": "ea5342d00a17bde7b73ac4aa3f264cec60e010f6",
+    "matches": 4,
+    "panels": {
+      "dev": "fd827928b064aca54b18db0e3df7f5f00db7f0bff2bbce72a0ba289403c57108",
+      "test": "ea3b3999ce25ea939f1801f6c5c51eccc4aca404f0a0ce3e3ba3ad5db7dd2075"
+    },
+    "pre_run_bundle_sha256": "fdb638ca699341cc616c956cd8412280d1a758caaf691bd134203d81a08ca50f",
+    "split": "test",
+    "teacher": "79aae3ec21e4ded42753f9e093b550c948ac3cf8941e1a1ae8900805cbcf67a3"
+  },
+  "routes": {
+    "description.address": {
+      "correct": 64,
+      "n": 64
+    },
+    "description.automatic": {
+      "correct": 50,
+      "n": 64
+    },
+    "description.continuous": {
+      "correct": 26,
+      "n": 64
+    },
+    "description.embedding": {
+      "correct": 50,
+      "n": 64
+    },
+    "description.joint": {
+      "correct": 16,
+      "n": 64
+    },
+    "description.key": {
+      "correct": 16,
+      "n": 64
+    },
+    "description.literal": {
+      "correct": 16,
+      "n": 64
+    },
+    "description.local": {
+      "correct": 50,
+      "n": 64
+    },
+    "description.other_question": {
+      "correct": 4,
+      "n": 64
+    },
+    "description.raw": {
+      "correct": 28,
+      "n": 64
+    },
+    "description.table": {
+      "correct": 50,
+      "n": 64
+    },
+    "description.unfiltered_embedding": {
+      "correct": 30,
+      "n": 64
+    },
+    "description.value": {
+      "correct": 17,
+      "n": 64
+    },
+    "name.address": {
+      "correct": 64,
+      "n": 64
+    },
+    "name.automatic": {
+      "correct": 64,
+      "n": 64
+    },
+    "name.continuous": {
+      "correct": 64,
+      "n": 64
+    },
+    "name.embedding": {
+      "correct": 64,
+      "n": 64
+    },
+    "name.joint": {
+      "correct": 39,
+      "n": 64
+    },
+    "name.key": {
+      "correct": 16,
+      "n": 64
+    },
+    "name.literal": {
+      "correct": 64,
+      "n": 64
+    },
+    "name.local": {
+      "correct": 64,
+      "n": 64
+    },
+    "name.other_question": {
+      "correct": 0,
+      "n": 64
+    },
+    "name.raw": {
+      "correct": 64,
+      "n": 64
+    },
+    "name.table": {
+      "correct": 64,
+      "n": 64
+    },
+    "name.unfiltered_embedding": {
+      "correct": 64,
+      "n": 64
+    },
+    "name.value": {
+      "correct": 59,
+      "n": 64
+    }
+  },
+  "tags": {
+    "n": 64,
+    "name": 64,
+    "occupation": 64
+  },
+  "writing": {
+    "aligned": {
+      "cold_same": 64,
+      "cold_truth": 33,
+      "final_donor": 62,
+      "final_n": 64,
+      "final_truth": 33,
+      "read_same": 159,
+      "step_donor": 158,
+      "step_truth": 103,
+      "writes": 160
+    },
+    "local": {
+      "final_donor": 64,
+      "final_n": 64,
+      "final_truth": 33,
+      "read_same": 160,
+      "step_donor": 160,
+      "step_truth": 103,
+      "writes": 160
+    },
+    "table": {
+      "final_donor": 64,
+      "final_n": 64,
+      "final_truth": 33,
+      "read_same": 160,
+      "step_donor": 160,
+      "step_truth": 103,
+      "writes": 160
+    },
+    "terms": {
+      "donor_answers": 33,
+      "matched": 146,
+      "n": 192
+    }
+  }
+}

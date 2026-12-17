@@ -1,0 +1,4066 @@
+{
+  "cases": [
+    {
+      "answer": "green",
+      "book": 0,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "red",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "name",
+      "person": "Jack",
+      "question": "What is the final room color of Jack?",
+      "reference_path": [
+        "blue",
+        "red",
+        "green"
+      ],
+      "role": "judge",
+      "selected": "Jack",
+      "selected_role": "judge",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "green",
+      "write_path": [
+        "blue",
+        "red",
+        "green"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 0,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "red",
+        "green",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Fred",
+      "question": "What is the final room color of Fred?",
+      "reference_path": [
+        "red",
+        "green",
+        "white"
+      ],
+      "role": "baker",
+      "selected": "Fred",
+      "selected_role": "baker",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "white",
+      "write_path": [
+        "red",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 0,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "green",
+        "blue",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Daniel",
+      "question": "What is the final room color of Daniel?",
+      "reference_path": [
+        "green",
+        "blue",
+        "blue"
+      ],
+      "role": "dentist",
+      "selected": "Daniel",
+      "selected_role": "dentist",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "blue",
+      "write_path": [
+        "green",
+        "blue",
+        "white"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 0,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "white",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Emily",
+      "question": "What is the final room color of Emily?",
+      "reference_path": [
+        "white",
+        "white",
+        "red"
+      ],
+      "role": "doctor",
+      "selected": "Emily",
+      "selected_role": "doctor",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "white",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 0,
+      "category": "other_person",
+      "donor_path": [
+        "blue",
+        "red",
+        "green"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Jack",
+      "question": "What is the final room color of the traveler who decides cases?",
+      "reference_path": [
+        "blue",
+        "red",
+        "green"
+      ],
+      "role": "judge",
+      "selected": "Fred",
+      "selected_role": "baker",
+      "stored": "blue",
+      "target_cold": "green",
+      "truth": "green",
+      "write_path": [
+        "blue",
+        "red",
+        "green"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 0,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "red",
+        "green",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Fred",
+      "question": "What is the final room color of the traveler who makes bread?",
+      "reference_path": [
+        "red",
+        "green",
+        "white"
+      ],
+      "role": "baker",
+      "selected": "Fred",
+      "selected_role": "baker",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "white",
+      "write_path": [
+        "red",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 0,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "green",
+        "blue",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Daniel",
+      "question": "What is the final room color of the traveler who fixes teeth?",
+      "reference_path": [
+        "green",
+        "blue",
+        "blue"
+      ],
+      "role": "dentist",
+      "selected": "Daniel",
+      "selected_role": "dentist",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "blue",
+      "write_path": [
+        "green",
+        "blue",
+        "white"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 0,
+      "category": "other_person",
+      "donor_path": [
+        "white",
+        "white",
+        "red"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Emily",
+      "question": "What is the final room color of the traveler who treats patients?",
+      "reference_path": [
+        "white",
+        "white",
+        "red"
+      ],
+      "role": "doctor",
+      "selected": "Daniel",
+      "selected_role": "dentist",
+      "stored": "white",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "white",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 1,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "white",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Frank",
+      "question": "What is the final room color of Frank?",
+      "reference_path": [
+        "blue",
+        "white",
+        "red"
+      ],
+      "role": "soldier",
+      "selected": "Frank",
+      "selected_role": "soldier",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "blue",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 1,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "red",
+        "blue",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Carl",
+      "question": "What is the final room color of Carl?",
+      "reference_path": [
+        "red",
+        "red",
+        "blue"
+      ],
+      "role": "teacher",
+      "selected": "Carl",
+      "selected_role": "teacher",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "blue",
+      "write_path": [
+        "red",
+        "blue",
+        "white"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 1,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "white",
+        "green",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Ed",
+      "question": "What is the final room color of Ed?",
+      "reference_path": [
+        "white",
+        "green",
+        "green"
+      ],
+      "role": "pilot",
+      "selected": "Ed",
+      "selected_role": "pilot",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "green",
+      "write_path": [
+        "white",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 1,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "white",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Steve",
+      "question": "What is the final room color of Steve?",
+      "reference_path": [
+        "blue",
+        "white",
+        "red"
+      ],
+      "role": "actor",
+      "selected": "Steve",
+      "selected_role": "actor",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "blue",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 1,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "white",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "description",
+      "person": "Frank",
+      "question": "What is the final room color of the traveler who fights battles?",
+      "reference_path": [
+        "blue",
+        "white",
+        "red"
+      ],
+      "role": "soldier",
+      "selected": "Steve",
+      "selected_role": "actor",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "blue",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 1,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "red",
+        "blue",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Carl",
+      "question": "What is the final room color of the traveler who teaches students?",
+      "reference_path": [
+        "red",
+        "red",
+        "blue"
+      ],
+      "role": "teacher",
+      "selected": "Carl",
+      "selected_role": "teacher",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "blue",
+      "write_path": [
+        "red",
+        "blue",
+        "white"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 1,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "white",
+        "green",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Ed",
+      "question": "What is the final room color of the traveler who flies planes?",
+      "reference_path": [
+        "white",
+        "green",
+        "green"
+      ],
+      "role": "pilot",
+      "selected": "Ed",
+      "selected_role": "pilot",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "green",
+      "write_path": [
+        "white",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 1,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "white",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "description",
+      "person": "Steve",
+      "question": "What is the final room color of the traveler who plays characters?",
+      "reference_path": [
+        "blue",
+        "white",
+        "red"
+      ],
+      "role": "actor",
+      "selected": "Steve",
+      "selected_role": "actor",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "blue",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 2,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "blue",
+        "red",
+        "green",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Victor",
+      "question": "What is the final room color of Victor?",
+      "reference_path": [
+        "blue",
+        "red",
+        "red",
+        "white"
+      ],
+      "role": "singer",
+      "selected": "Victor",
+      "selected_role": "singer",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "white",
+      "write_path": [
+        "blue",
+        "red",
+        "green",
+        "red"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 2,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "green",
+        "white",
+        "red",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Sarah",
+      "question": "What is the final room color of Sarah?",
+      "reference_path": [
+        "green",
+        "white",
+        "green",
+        "red"
+      ],
+      "role": "photographer",
+      "selected": "Sarah",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "red",
+      "write_path": [
+        "green",
+        "white",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 2,
+      "category": "correct",
+      "donor_path": [
+        "red",
+        "blue",
+        "white",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "name",
+      "person": "Luke",
+      "question": "What is the final room color of Luke?",
+      "reference_path": [
+        "red",
+        "blue",
+        "white",
+        "green"
+      ],
+      "role": "mechanic",
+      "selected": "Luke",
+      "selected_role": "mechanic",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "green",
+      "write_path": [
+        "red",
+        "blue",
+        "white",
+        "green"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 2,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "white",
+        "green",
+        "blue",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Ed",
+      "question": "What is the final room color of Ed?",
+      "reference_path": [
+        "white",
+        "green",
+        "blue",
+        "blue"
+      ],
+      "role": "driver",
+      "selected": "Ed",
+      "selected_role": "driver",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "blue",
+      "write_path": [
+        "white",
+        "green",
+        "blue",
+        "white"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 2,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "blue",
+        "red",
+        "green",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "description",
+      "person": "Victor",
+      "question": "What is the final room color of the traveler who performs songs?",
+      "reference_path": [
+        "blue",
+        "red",
+        "red",
+        "white"
+      ],
+      "role": "singer",
+      "selected": "Victor",
+      "selected_role": "singer",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "white",
+      "write_path": [
+        "blue",
+        "red",
+        "green",
+        "red"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 2,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "green",
+        "white",
+        "red",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Sarah",
+      "question": "What is the final room color of the traveler who takes photos?",
+      "reference_path": [
+        "green",
+        "white",
+        "green",
+        "red"
+      ],
+      "role": "photographer",
+      "selected": "Sarah",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "red",
+      "write_path": [
+        "green",
+        "white",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 2,
+      "category": "correct",
+      "donor_path": [
+        "red",
+        "blue",
+        "white",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "description",
+      "person": "Luke",
+      "question": "What is the final room color of the traveler who repairs engines?",
+      "reference_path": [
+        "red",
+        "blue",
+        "white",
+        "green"
+      ],
+      "role": "mechanic",
+      "selected": "Luke",
+      "selected_role": "mechanic",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "green",
+      "write_path": [
+        "red",
+        "blue",
+        "white",
+        "green"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 2,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "white",
+        "green",
+        "blue",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Ed",
+      "question": "What is the final room color of the traveler who drives cars?",
+      "reference_path": [
+        "white",
+        "green",
+        "blue",
+        "blue"
+      ],
+      "role": "driver",
+      "selected": "Ed",
+      "selected_role": "driver",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "blue",
+      "write_path": [
+        "white",
+        "green",
+        "blue",
+        "white"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 3,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "red",
+        "green",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Adam",
+      "question": "What is the final room color of Adam?",
+      "reference_path": [
+        "blue",
+        "red",
+        "green",
+        "blue"
+      ],
+      "role": "chef",
+      "selected": "Adam",
+      "selected_role": "chef",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "blue",
+        "red",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 3,
+      "category": "correct",
+      "donor_path": [
+        "green",
+        "green",
+        "red",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Michael",
+      "question": "What is the final room color of Michael?",
+      "reference_path": [
+        "green",
+        "green",
+        "red",
+        "white"
+      ],
+      "role": "writer",
+      "selected": "Michael",
+      "selected_role": "writer",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "white",
+      "write_path": [
+        "green",
+        "green",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 3,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "white",
+        "white",
+        "blue",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Helen",
+      "question": "What is the final room color of Helen?",
+      "reference_path": [
+        "white",
+        "white",
+        "white",
+        "green"
+      ],
+      "role": "farmer",
+      "selected": "Helen",
+      "selected_role": "farmer",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "green",
+      "write_path": [
+        "white",
+        "white",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 3,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "red",
+        "green",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Oscar",
+      "question": "What is the final room color of Oscar?",
+      "reference_path": [
+        "blue",
+        "red",
+        "green",
+        "blue"
+      ],
+      "role": "artist",
+      "selected": "Oscar",
+      "selected_role": "artist",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "blue",
+        "red",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 3,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "red",
+        "green",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Adam",
+      "question": "What is the final room color of the traveler who prepares meals?",
+      "reference_path": [
+        "blue",
+        "red",
+        "green",
+        "blue"
+      ],
+      "role": "chef",
+      "selected": "Adam",
+      "selected_role": "chef",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "blue",
+        "red",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 3,
+      "category": "correct",
+      "donor_path": [
+        "green",
+        "green",
+        "red",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Michael",
+      "question": "What is the final room color of the traveler who writes novels?",
+      "reference_path": [
+        "green",
+        "green",
+        "red",
+        "white"
+      ],
+      "role": "writer",
+      "selected": "Michael",
+      "selected_role": "writer",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "white",
+      "write_path": [
+        "green",
+        "green",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 3,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "white",
+        "blue",
+        "red"
+      ],
+      "generated": " green.",
+      "kind": "description",
+      "person": "Helen",
+      "question": "What is the final room color of the traveler who grows crops?",
+      "reference_path": [
+        "white",
+        "white",
+        "white",
+        "green"
+      ],
+      "role": "farmer",
+      "selected": "Helen",
+      "selected_role": "farmer",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "green",
+      "write_path": [
+        "white",
+        "white",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 3,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "red",
+        "green",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Oscar",
+      "question": "What is the final room color of the traveler who paints pictures?",
+      "reference_path": [
+        "blue",
+        "red",
+        "green",
+        "blue"
+      ],
+      "role": "artist",
+      "selected": "Adam",
+      "selected_role": "chef",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "blue",
+        "red",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 4,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "red",
+        "white",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Taylor",
+      "question": "What is the final room color of Taylor?",
+      "reference_path": [
+        "red",
+        "white",
+        "white"
+      ],
+      "role": "chef",
+      "selected": "Taylor",
+      "selected_role": "chef",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "white",
+      "write_path": [
+        "red",
+        "white",
+        "blue"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 4,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "green",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Adam",
+      "question": "What is the final room color of Adam?",
+      "reference_path": [
+        "white",
+        "green",
+        "red"
+      ],
+      "role": "dentist",
+      "selected": "Adam",
+      "selected_role": "dentist",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "white",
+        "green",
+        "red"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 4,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "blue",
+        "red",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Kate",
+      "question": "What is the final room color of Kate?",
+      "reference_path": [
+        "blue",
+        "blue",
+        "green"
+      ],
+      "role": "baker",
+      "selected": "Kate",
+      "selected_role": "baker",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "green",
+      "write_path": [
+        "blue",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 4,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "green",
+        "blue",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "name",
+      "person": "Dan",
+      "question": "What is the final room color of Dan?",
+      "reference_path": [
+        "green",
+        "red",
+        "blue"
+      ],
+      "role": "writer",
+      "selected": "Dan",
+      "selected_role": "writer",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "blue",
+      "write_path": [
+        "green",
+        "blue",
+        "green"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 4,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "red",
+        "white",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Taylor",
+      "question": "What is the final room color of the traveler who prepares meals?",
+      "reference_path": [
+        "red",
+        "white",
+        "white"
+      ],
+      "role": "chef",
+      "selected": "Taylor",
+      "selected_role": "chef",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "white",
+      "write_path": [
+        "red",
+        "white",
+        "blue"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 4,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "green",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "description",
+      "person": "Adam",
+      "question": "What is the final room color of the traveler who fixes teeth?",
+      "reference_path": [
+        "white",
+        "green",
+        "red"
+      ],
+      "role": "dentist",
+      "selected": "Adam",
+      "selected_role": "dentist",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "white",
+        "green",
+        "red"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 4,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "blue",
+        "red",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Kate",
+      "question": "What is the final room color of the traveler who makes bread?",
+      "reference_path": [
+        "blue",
+        "blue",
+        "green"
+      ],
+      "role": "baker",
+      "selected": "Kate",
+      "selected_role": "baker",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "green",
+      "write_path": [
+        "blue",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 4,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "green",
+        "blue",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "description",
+      "person": "Dan",
+      "question": "What is the final room color of the traveler who writes novels?",
+      "reference_path": [
+        "green",
+        "red",
+        "blue"
+      ],
+      "role": "writer",
+      "selected": "Dan",
+      "selected_role": "writer",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "blue",
+      "write_path": [
+        "green",
+        "blue",
+        "green"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 5,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "blue",
+        "green",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Sally",
+      "question": "What is the final room color of Sally?",
+      "reference_path": [
+        "blue",
+        "blue",
+        "red"
+      ],
+      "role": "artist",
+      "selected": "Sally",
+      "selected_role": "artist",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "red",
+      "write_path": [
+        "blue",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 5,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "red",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Simon",
+      "question": "What is the final room color of Simon?",
+      "reference_path": [
+        "white",
+        "red",
+        "blue"
+      ],
+      "role": "photographer",
+      "selected": "Simon",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "white",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 5,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "red",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Ruby",
+      "question": "What is the final room color of Ruby?",
+      "reference_path": [
+        "white",
+        "red",
+        "blue"
+      ],
+      "role": "singer",
+      "selected": "Ruby",
+      "selected_role": "singer",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "white",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 5,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "green",
+        "blue",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Charles",
+      "question": "What is the final room color of Charles?",
+      "reference_path": [
+        "green",
+        "green",
+        "white"
+      ],
+      "role": "pilot",
+      "selected": "Charles",
+      "selected_role": "pilot",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "white",
+      "write_path": [
+        "green",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 5,
+      "category": "other_person",
+      "donor_path": [
+        "blue",
+        "green",
+        "white"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Sally",
+      "question": "What is the final room color of the traveler who paints pictures?",
+      "reference_path": [
+        "blue",
+        "blue",
+        "red"
+      ],
+      "role": "artist",
+      "selected": "Simon",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "target_cold": "white",
+      "truth": "red",
+      "write_path": [
+        "blue",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 5,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "red",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Simon",
+      "question": "What is the final room color of the traveler who takes photos?",
+      "reference_path": [
+        "white",
+        "red",
+        "blue"
+      ],
+      "role": "photographer",
+      "selected": "Simon",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "white",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 5,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "red",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Ruby",
+      "question": "What is the final room color of the traveler who performs songs?",
+      "reference_path": [
+        "white",
+        "red",
+        "blue"
+      ],
+      "role": "singer",
+      "selected": "Ruby",
+      "selected_role": "singer",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "white",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 5,
+      "category": "other_person",
+      "donor_path": [
+        "green",
+        "blue",
+        "red"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Charles",
+      "question": "What is the final room color of the traveler who flies planes?",
+      "reference_path": [
+        "green",
+        "green",
+        "white"
+      ],
+      "role": "pilot",
+      "selected": "Simon",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "target_cold": "red",
+      "truth": "white",
+      "write_path": [
+        "green",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 6,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "green",
+        "white",
+        "blue",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "name",
+      "person": "Ed",
+      "question": "What is the final room color of Ed?",
+      "reference_path": [
+        "green",
+        "blue",
+        "red",
+        "red"
+      ],
+      "role": "judge",
+      "selected": "Ed",
+      "selected_role": "judge",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "red",
+      "write_path": [
+        "green",
+        "white",
+        "blue",
+        "green"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 6,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "white",
+        "blue",
+        "red",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Walter",
+      "question": "What is the final room color of Walter?",
+      "reference_path": [
+        "white",
+        "white",
+        "blue",
+        "green"
+      ],
+      "role": "mechanic",
+      "selected": "Walter",
+      "selected_role": "mechanic",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "green",
+      "write_path": [
+        "white",
+        "blue",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 6,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "blue",
+        "red",
+        "white",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Bruce",
+      "question": "What is the final room color of Bruce?",
+      "reference_path": [
+        "blue",
+        "red",
+        "white",
+        "white"
+      ],
+      "role": "teacher",
+      "selected": "Bruce",
+      "selected_role": "teacher",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "white",
+      "write_path": [
+        "blue",
+        "red",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 6,
+      "category": "correct",
+      "donor_path": [
+        "red",
+        "green",
+        "green",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Tony",
+      "question": "What is the final room color of Tony?",
+      "reference_path": [
+        "red",
+        "green",
+        "green",
+        "blue"
+      ],
+      "role": "doctor",
+      "selected": "Tony",
+      "selected_role": "doctor",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "red",
+        "green",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 6,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "green",
+        "white",
+        "blue",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "description",
+      "person": "Ed",
+      "question": "What is the final room color of the traveler who decides cases?",
+      "reference_path": [
+        "green",
+        "blue",
+        "red",
+        "red"
+      ],
+      "role": "judge",
+      "selected": "Ed",
+      "selected_role": "judge",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "red",
+      "write_path": [
+        "green",
+        "white",
+        "blue",
+        "green"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 6,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "white",
+        "blue",
+        "red",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Walter",
+      "question": "What is the final room color of the traveler who repairs engines?",
+      "reference_path": [
+        "white",
+        "white",
+        "blue",
+        "green"
+      ],
+      "role": "mechanic",
+      "selected": "Walter",
+      "selected_role": "mechanic",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "green",
+      "write_path": [
+        "white",
+        "blue",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 6,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "blue",
+        "red",
+        "white",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "description",
+      "person": "Bruce",
+      "question": "What is the final room color of the traveler who teaches students?",
+      "reference_path": [
+        "blue",
+        "red",
+        "white",
+        "white"
+      ],
+      "role": "teacher",
+      "selected": "Bruce",
+      "selected_role": "teacher",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "white",
+      "write_path": [
+        "blue",
+        "red",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 6,
+      "category": "correct",
+      "donor_path": [
+        "red",
+        "green",
+        "green",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Tony",
+      "question": "What is the final room color of the traveler who treats patients?",
+      "reference_path": [
+        "red",
+        "green",
+        "green",
+        "blue"
+      ],
+      "role": "doctor",
+      "selected": "Tony",
+      "selected_role": "doctor",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "red",
+        "green",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 7,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "red",
+        "green",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Luke",
+      "question": "What is the final room color of Luke?",
+      "reference_path": [
+        "white",
+        "red",
+        "green",
+        "blue"
+      ],
+      "role": "soldier",
+      "selected": "Luke",
+      "selected_role": "soldier",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "white",
+        "red",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 7,
+      "category": "correct",
+      "donor_path": [
+        "green",
+        "blue",
+        "white",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Dan",
+      "question": "What is the final room color of Dan?",
+      "reference_path": [
+        "green",
+        "blue",
+        "white",
+        "white"
+      ],
+      "role": "farmer",
+      "selected": "Dan",
+      "selected_role": "farmer",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "white",
+      "write_path": [
+        "green",
+        "blue",
+        "white",
+        "white"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 7,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "green",
+        "red",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Kate",
+      "question": "What is the final room color of Kate?",
+      "reference_path": [
+        "blue",
+        "green",
+        "red",
+        "red"
+      ],
+      "role": "driver",
+      "selected": "Kate",
+      "selected_role": "driver",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "blue",
+        "green",
+        "red",
+        "red"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 7,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "green",
+        "red",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Sally",
+      "question": "What is the final room color of Sally?",
+      "reference_path": [
+        "blue",
+        "green",
+        "red",
+        "red"
+      ],
+      "role": "actor",
+      "selected": "Sally",
+      "selected_role": "actor",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "blue",
+        "green",
+        "red",
+        "red"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 7,
+      "category": "other_person",
+      "donor_path": [
+        "white",
+        "red",
+        "green",
+        "blue"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Luke",
+      "question": "What is the final room color of the traveler who fights battles?",
+      "reference_path": [
+        "white",
+        "red",
+        "green",
+        "blue"
+      ],
+      "role": "soldier",
+      "selected": "Dan",
+      "selected_role": "farmer",
+      "stored": "white",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "white",
+        "red",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 7,
+      "category": "correct",
+      "donor_path": [
+        "green",
+        "blue",
+        "white",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Dan",
+      "question": "What is the final room color of the traveler who grows crops?",
+      "reference_path": [
+        "green",
+        "blue",
+        "white",
+        "white"
+      ],
+      "role": "farmer",
+      "selected": "Dan",
+      "selected_role": "farmer",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "white",
+      "write_path": [
+        "green",
+        "blue",
+        "white",
+        "white"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 7,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "green",
+        "red",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "description",
+      "person": "Kate",
+      "question": "What is the final room color of the traveler who drives cars?",
+      "reference_path": [
+        "blue",
+        "green",
+        "red",
+        "red"
+      ],
+      "role": "driver",
+      "selected": "Kate",
+      "selected_role": "driver",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "blue",
+        "green",
+        "red",
+        "red"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 7,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "green",
+        "red",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "description",
+      "person": "Sally",
+      "question": "What is the final room color of the traveler who plays characters?",
+      "reference_path": [
+        "blue",
+        "green",
+        "red",
+        "red"
+      ],
+      "role": "actor",
+      "selected": "Sally",
+      "selected_role": "actor",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "blue",
+        "green",
+        "red",
+        "red"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 8,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "blue",
+        "white",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Carl",
+      "question": "What is the final room color of Carl?",
+      "reference_path": [
+        "blue",
+        "white",
+        "white"
+      ],
+      "role": "farmer",
+      "selected": "Carl",
+      "selected_role": "farmer",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "white",
+      "write_path": [
+        "blue",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 8,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "green",
+        "red",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Vera",
+      "question": "What is the final room color of Vera?",
+      "reference_path": [
+        "green",
+        "blue",
+        "green"
+      ],
+      "role": "chef",
+      "selected": "Vera",
+      "selected_role": "chef",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "green",
+      "write_path": [
+        "green",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 8,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "white",
+        "green",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "James",
+      "question": "What is the final room color of James?",
+      "reference_path": [
+        "white",
+        "green",
+        "red"
+      ],
+      "role": "dentist",
+      "selected": "James",
+      "selected_role": "dentist",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "red",
+      "write_path": [
+        "white",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 8,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "red",
+        "blue",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "name",
+      "person": "Carol",
+      "question": "What is the final room color of Carol?",
+      "reference_path": [
+        "red",
+        "red",
+        "blue"
+      ],
+      "role": "writer",
+      "selected": "Carol",
+      "selected_role": "writer",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "blue",
+      "write_path": [
+        "red",
+        "blue",
+        "green"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 8,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "blue",
+        "white",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "description",
+      "person": "Carl",
+      "question": "What is the final room color of the traveler who grows crops?",
+      "reference_path": [
+        "blue",
+        "white",
+        "white"
+      ],
+      "role": "farmer",
+      "selected": "Carl",
+      "selected_role": "farmer",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "white",
+      "write_path": [
+        "blue",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 8,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "green",
+        "red",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Vera",
+      "question": "What is the final room color of the traveler who prepares meals?",
+      "reference_path": [
+        "green",
+        "blue",
+        "green"
+      ],
+      "role": "chef",
+      "selected": "Vera",
+      "selected_role": "chef",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "green",
+      "write_path": [
+        "green",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 8,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "white",
+        "green",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "James",
+      "question": "What is the final room color of the traveler who fixes teeth?",
+      "reference_path": [
+        "white",
+        "green",
+        "red"
+      ],
+      "role": "dentist",
+      "selected": "James",
+      "selected_role": "dentist",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "red",
+      "write_path": [
+        "white",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 8,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "red",
+        "blue",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "description",
+      "person": "Carol",
+      "question": "What is the final room color of the traveler who writes novels?",
+      "reference_path": [
+        "red",
+        "red",
+        "blue"
+      ],
+      "role": "writer",
+      "selected": "Carol",
+      "selected_role": "writer",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "blue",
+      "write_path": [
+        "red",
+        "blue",
+        "green"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 9,
+      "category": "correct",
+      "donor_path": [
+        "green",
+        "green",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Ruby",
+      "question": "What is the final room color of Ruby?",
+      "reference_path": [
+        "green",
+        "green",
+        "white"
+      ],
+      "role": "driver",
+      "selected": "Ruby",
+      "selected_role": "driver",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "white",
+      "write_path": [
+        "green",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 9,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "red",
+        "blue",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Sally",
+      "question": "What is the final room color of Sally?",
+      "reference_path": [
+        "red",
+        "red",
+        "blue"
+      ],
+      "role": "judge",
+      "selected": "Sally",
+      "selected_role": "judge",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "blue",
+      "write_path": [
+        "red",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 9,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "white",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "name",
+      "person": "Ryan",
+      "question": "What is the final room color of Ryan?",
+      "reference_path": [
+        "blue",
+        "white",
+        "green"
+      ],
+      "role": "actor",
+      "selected": "Ryan",
+      "selected_role": "actor",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "green",
+      "write_path": [
+        "blue",
+        "white",
+        "green"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 9,
+      "category": "correct",
+      "donor_path": [
+        "green",
+        "green",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Kate",
+      "question": "What is the final room color of Kate?",
+      "reference_path": [
+        "green",
+        "green",
+        "white"
+      ],
+      "role": "pilot",
+      "selected": "Kate",
+      "selected_role": "pilot",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "white",
+      "write_path": [
+        "green",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 9,
+      "category": "correct",
+      "donor_path": [
+        "green",
+        "green",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Ruby",
+      "question": "What is the final room color of the traveler who drives cars?",
+      "reference_path": [
+        "green",
+        "green",
+        "white"
+      ],
+      "role": "driver",
+      "selected": "Ruby",
+      "selected_role": "driver",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "white",
+      "write_path": [
+        "green",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 9,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "red",
+        "blue",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "description",
+      "person": "Sally",
+      "question": "What is the final room color of the traveler who decides cases?",
+      "reference_path": [
+        "red",
+        "red",
+        "blue"
+      ],
+      "role": "judge",
+      "selected": "Sally",
+      "selected_role": "judge",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "blue",
+      "write_path": [
+        "red",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 9,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "white",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "description",
+      "person": "Ryan",
+      "question": "What is the final room color of the traveler who plays characters?",
+      "reference_path": [
+        "blue",
+        "white",
+        "green"
+      ],
+      "role": "actor",
+      "selected": "Ryan",
+      "selected_role": "actor",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "green",
+      "write_path": [
+        "blue",
+        "white",
+        "green"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 9,
+      "category": "correct",
+      "donor_path": [
+        "green",
+        "green",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Kate",
+      "question": "What is the final room color of the traveler who flies planes?",
+      "reference_path": [
+        "green",
+        "green",
+        "white"
+      ],
+      "role": "pilot",
+      "selected": "Kate",
+      "selected_role": "pilot",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "white",
+      "write_path": [
+        "green",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 10,
+      "category": "correct",
+      "donor_path": [
+        "green",
+        "white",
+        "white",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "name",
+      "person": "Peter",
+      "question": "What is the final room color of Peter?",
+      "reference_path": [
+        "green",
+        "white",
+        "white",
+        "green"
+      ],
+      "role": "baker",
+      "selected": "Peter",
+      "selected_role": "baker",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "green",
+      "write_path": [
+        "green",
+        "white",
+        "white",
+        "green"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 10,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "red",
+        "blue",
+        "red",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Dan",
+      "question": "What is the final room color of Dan?",
+      "reference_path": [
+        "red",
+        "blue",
+        "red",
+        "red"
+      ],
+      "role": "photographer",
+      "selected": "Dan",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "red",
+      "write_path": [
+        "red",
+        "blue",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 10,
+      "category": "write_mismatch",
+      "donor_path": [
+        "blue",
+        "red",
+        "green",
+        "red"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Walter",
+      "question": "What is the final room color of Walter?",
+      "reference_path": [
+        "blue",
+        "red",
+        "green",
+        "blue"
+      ],
+      "role": "doctor",
+      "selected": "Walter",
+      "selected_role": "doctor",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "blue",
+      "write_path": [
+        "blue",
+        "red",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 10,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "green",
+        "blue",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Charles",
+      "question": "What is the final room color of Charles?",
+      "reference_path": [
+        "white",
+        "green",
+        "blue",
+        "white"
+      ],
+      "role": "mechanic",
+      "selected": "Charles",
+      "selected_role": "mechanic",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "white",
+      "write_path": [
+        "white",
+        "green",
+        "blue",
+        "white"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 10,
+      "category": "correct",
+      "donor_path": [
+        "green",
+        "white",
+        "white",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "description",
+      "person": "Peter",
+      "question": "What is the final room color of the traveler who makes bread?",
+      "reference_path": [
+        "green",
+        "white",
+        "white",
+        "green"
+      ],
+      "role": "baker",
+      "selected": "Peter",
+      "selected_role": "baker",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "green",
+      "write_path": [
+        "green",
+        "white",
+        "white",
+        "green"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 10,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "red",
+        "blue",
+        "red",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Dan",
+      "question": "What is the final room color of the traveler who takes photos?",
+      "reference_path": [
+        "red",
+        "blue",
+        "red",
+        "red"
+      ],
+      "role": "photographer",
+      "selected": "Dan",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "red",
+      "write_path": [
+        "red",
+        "blue",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 10,
+      "category": "other_person",
+      "donor_path": [
+        "blue",
+        "red",
+        "green",
+        "red"
+      ],
+      "generated": " green.",
+      "kind": "description",
+      "person": "Walter",
+      "question": "What is the final room color of the traveler who treats patients?",
+      "reference_path": [
+        "blue",
+        "red",
+        "green",
+        "blue"
+      ],
+      "role": "doctor",
+      "selected": "Peter",
+      "selected_role": "baker",
+      "stored": "green",
+      "target_cold": "white",
+      "truth": "blue",
+      "write_path": [
+        "blue",
+        "red",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 10,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "green",
+        "blue",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Charles",
+      "question": "What is the final room color of the traveler who repairs engines?",
+      "reference_path": [
+        "white",
+        "green",
+        "blue",
+        "white"
+      ],
+      "role": "mechanic",
+      "selected": "Charles",
+      "selected_role": "mechanic",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "white",
+      "write_path": [
+        "white",
+        "green",
+        "blue",
+        "white"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 11,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "white",
+        "red",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Sarah",
+      "question": "What is the final room color of Sarah?",
+      "reference_path": [
+        "blue",
+        "blue",
+        "red",
+        "white"
+      ],
+      "role": "soldier",
+      "selected": "Sarah",
+      "selected_role": "soldier",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "white",
+      "write_path": [
+        "blue",
+        "white",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 11,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "blue",
+        "white",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Walter",
+      "question": "What is the final room color of Walter?",
+      "reference_path": [
+        "white",
+        "white",
+        "white",
+        "blue"
+      ],
+      "role": "artist",
+      "selected": "Walter",
+      "selected_role": "artist",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "white",
+        "blue",
+        "white",
+        "blue"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 11,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "blue",
+        "white",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Sally",
+      "question": "What is the final room color of Sally?",
+      "reference_path": [
+        "white",
+        "white",
+        "white",
+        "blue"
+      ],
+      "role": "teacher",
+      "selected": "Sally",
+      "selected_role": "teacher",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "white",
+        "blue",
+        "white",
+        "blue"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 11,
+      "category": "correct",
+      "donor_path": [
+        "red",
+        "green",
+        "blue",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Joe",
+      "question": "What is the final room color of Joe?",
+      "reference_path": [
+        "red",
+        "green",
+        "blue",
+        "red"
+      ],
+      "role": "singer",
+      "selected": "Joe",
+      "selected_role": "singer",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "red",
+        "green",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 11,
+      "category": "other_person",
+      "donor_path": [
+        "blue",
+        "white",
+        "red",
+        "white"
+      ],
+      "generated": " red.",
+      "kind": "description",
+      "person": "Sarah",
+      "question": "What is the final room color of the traveler who fights battles?",
+      "reference_path": [
+        "blue",
+        "blue",
+        "red",
+        "white"
+      ],
+      "role": "soldier",
+      "selected": "Joe",
+      "selected_role": "singer",
+      "stored": "red",
+      "target_cold": "white",
+      "truth": "white",
+      "write_path": [
+        "blue",
+        "white",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 11,
+      "category": "other_person",
+      "donor_path": [
+        "white",
+        "blue",
+        "white",
+        "blue"
+      ],
+      "generated": " red.",
+      "kind": "description",
+      "person": "Walter",
+      "question": "What is the final room color of the traveler who paints pictures?",
+      "reference_path": [
+        "white",
+        "white",
+        "white",
+        "blue"
+      ],
+      "role": "artist",
+      "selected": "Joe",
+      "selected_role": "singer",
+      "stored": "red",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "white",
+        "blue",
+        "white",
+        "blue"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 11,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "blue",
+        "white",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Sally",
+      "question": "What is the final room color of the traveler who teaches students?",
+      "reference_path": [
+        "white",
+        "white",
+        "white",
+        "blue"
+      ],
+      "role": "teacher",
+      "selected": "Sally",
+      "selected_role": "teacher",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "white",
+        "blue",
+        "white",
+        "blue"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 11,
+      "category": "correct",
+      "donor_path": [
+        "red",
+        "green",
+        "blue",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "description",
+      "person": "Joe",
+      "question": "What is the final room color of the traveler who performs songs?",
+      "reference_path": [
+        "red",
+        "green",
+        "blue",
+        "red"
+      ],
+      "role": "singer",
+      "selected": "Joe",
+      "selected_role": "singer",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "red",
+        "green",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 12,
+      "category": "correct",
+      "donor_path": [
+        "green",
+        "green",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Michael",
+      "question": "What is the final room color of Michael?",
+      "reference_path": [
+        "green",
+        "green",
+        "white"
+      ],
+      "role": "driver",
+      "selected": "Michael",
+      "selected_role": "driver",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "white",
+      "write_path": [
+        "green",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 12,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "red",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "name",
+      "person": "Carol",
+      "question": "What is the final room color of Carol?",
+      "reference_path": [
+        "white",
+        "red",
+        "green"
+      ],
+      "role": "writer",
+      "selected": "Carol",
+      "selected_role": "writer",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "green",
+      "write_path": [
+        "white",
+        "red",
+        "green"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 12,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "red",
+        "blue",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Mike",
+      "question": "What is the final room color of Mike?",
+      "reference_path": [
+        "red",
+        "white",
+        "blue"
+      ],
+      "role": "judge",
+      "selected": "Mike",
+      "selected_role": "judge",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "blue",
+      "write_path": [
+        "red",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 12,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "blue",
+        "white",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Mark",
+      "question": "What is the final room color of Mark?",
+      "reference_path": [
+        "blue",
+        "blue",
+        "red"
+      ],
+      "role": "dentist",
+      "selected": "Mark",
+      "selected_role": "dentist",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "red",
+      "write_path": [
+        "blue",
+        "white",
+        "blue"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 12,
+      "category": "correct",
+      "donor_path": [
+        "green",
+        "green",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Michael",
+      "question": "What is the final room color of the traveler who drives cars?",
+      "reference_path": [
+        "green",
+        "green",
+        "white"
+      ],
+      "role": "driver",
+      "selected": "Michael",
+      "selected_role": "driver",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "white",
+      "write_path": [
+        "green",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 12,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "red",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "description",
+      "person": "Carol",
+      "question": "What is the final room color of the traveler who writes novels?",
+      "reference_path": [
+        "white",
+        "red",
+        "green"
+      ],
+      "role": "writer",
+      "selected": "Carol",
+      "selected_role": "writer",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "green",
+      "write_path": [
+        "white",
+        "red",
+        "green"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 12,
+      "category": "correct",
+      "donor_path": [
+        "red",
+        "blue",
+        "red"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Mike",
+      "question": "What is the final room color of the traveler who decides cases?",
+      "reference_path": [
+        "red",
+        "white",
+        "blue"
+      ],
+      "role": "judge",
+      "selected": "Mark",
+      "selected_role": "dentist",
+      "stored": "blue",
+      "target_cold": "red",
+      "truth": "blue",
+      "write_path": [
+        "red",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 12,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "blue",
+        "white",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Mark",
+      "question": "What is the final room color of the traveler who fixes teeth?",
+      "reference_path": [
+        "blue",
+        "blue",
+        "red"
+      ],
+      "role": "dentist",
+      "selected": "Mark",
+      "selected_role": "dentist",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "red",
+      "write_path": [
+        "blue",
+        "white",
+        "blue"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 13,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "blue",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "name",
+      "person": "David",
+      "question": "What is the final room color of David?",
+      "reference_path": [
+        "white",
+        "blue",
+        "green"
+      ],
+      "role": "chef",
+      "selected": "David",
+      "selected_role": "chef",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "green",
+      "write_path": [
+        "white",
+        "blue",
+        "green"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 13,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "green",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Luke",
+      "question": "What is the final room color of Luke?",
+      "reference_path": [
+        "blue",
+        "green",
+        "blue"
+      ],
+      "role": "photographer",
+      "selected": "Luke",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "blue",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 13,
+      "category": "correct",
+      "donor_path": [
+        "green",
+        "white",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Frank",
+      "question": "What is the final room color of Frank?",
+      "reference_path": [
+        "green",
+        "white",
+        "red"
+      ],
+      "role": "mechanic",
+      "selected": "Frank",
+      "selected_role": "mechanic",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "green",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 13,
+      "category": "correct",
+      "donor_path": [
+        "green",
+        "white",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Tony",
+      "question": "What is the final room color of Tony?",
+      "reference_path": [
+        "green",
+        "white",
+        "red"
+      ],
+      "role": "farmer",
+      "selected": "Tony",
+      "selected_role": "farmer",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "green",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 13,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "blue",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "description",
+      "person": "David",
+      "question": "What is the final room color of the traveler who prepares meals?",
+      "reference_path": [
+        "white",
+        "blue",
+        "green"
+      ],
+      "role": "chef",
+      "selected": "David",
+      "selected_role": "chef",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "green",
+      "write_path": [
+        "white",
+        "blue",
+        "green"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 13,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "green",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Luke",
+      "question": "What is the final room color of the traveler who takes photos?",
+      "reference_path": [
+        "blue",
+        "green",
+        "blue"
+      ],
+      "role": "photographer",
+      "selected": "Luke",
+      "selected_role": "photographer",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "blue",
+      "write_path": [
+        "blue",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 13,
+      "category": "correct",
+      "donor_path": [
+        "green",
+        "white",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "description",
+      "person": "Frank",
+      "question": "What is the final room color of the traveler who repairs engines?",
+      "reference_path": [
+        "green",
+        "white",
+        "red"
+      ],
+      "role": "mechanic",
+      "selected": "Frank",
+      "selected_role": "mechanic",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "green",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 13,
+      "category": "correct",
+      "donor_path": [
+        "green",
+        "white",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "description",
+      "person": "Tony",
+      "question": "What is the final room color of the traveler who grows crops?",
+      "reference_path": [
+        "green",
+        "white",
+        "red"
+      ],
+      "role": "farmer",
+      "selected": "Tony",
+      "selected_role": "farmer",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "red",
+      "write_path": [
+        "green",
+        "white",
+        "red"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 14,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "green",
+        "red",
+        "green",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Jack",
+      "question": "What is the final room color of Jack?",
+      "reference_path": [
+        "green",
+        "green",
+        "blue",
+        "red"
+      ],
+      "role": "teacher",
+      "selected": "Jack",
+      "selected_role": "teacher",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "red",
+      "write_path": [
+        "green",
+        "red",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 14,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "blue",
+        "white",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "name",
+      "person": "Daniel",
+      "question": "What is the final room color of Daniel?",
+      "reference_path": [
+        "white",
+        "blue",
+        "white",
+        "green"
+      ],
+      "role": "pilot",
+      "selected": "Daniel",
+      "selected_role": "pilot",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "green",
+      "write_path": [
+        "white",
+        "blue",
+        "white",
+        "green"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 14,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "red",
+        "green",
+        "blue",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Jason",
+      "question": "What is the final room color of Jason?",
+      "reference_path": [
+        "red",
+        "red",
+        "green",
+        "blue"
+      ],
+      "role": "soldier",
+      "selected": "Jason",
+      "selected_role": "soldier",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "blue",
+      "write_path": [
+        "red",
+        "green",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 14,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "white",
+        "red",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Anna",
+      "question": "What is the final room color of Anna?",
+      "reference_path": [
+        "blue",
+        "white",
+        "red",
+        "white"
+      ],
+      "role": "actor",
+      "selected": "Anna",
+      "selected_role": "actor",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "white",
+      "write_path": [
+        "blue",
+        "white",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 14,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "green",
+        "red",
+        "green",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "description",
+      "person": "Jack",
+      "question": "What is the final room color of the traveler who teaches students?",
+      "reference_path": [
+        "green",
+        "green",
+        "blue",
+        "red"
+      ],
+      "role": "teacher",
+      "selected": "Jack",
+      "selected_role": "teacher",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "red",
+      "write_path": [
+        "green",
+        "red",
+        "green",
+        "blue"
+      ]
+    },
+    {
+      "answer": "green",
+      "book": 14,
+      "category": "correct",
+      "donor_path": [
+        "white",
+        "blue",
+        "white",
+        "green"
+      ],
+      "generated": " green.",
+      "kind": "description",
+      "person": "Daniel",
+      "question": "What is the final room color of the traveler who flies planes?",
+      "reference_path": [
+        "white",
+        "blue",
+        "white",
+        "green"
+      ],
+      "role": "pilot",
+      "selected": "Daniel",
+      "selected_role": "pilot",
+      "stored": "green",
+      "target_cold": "green",
+      "truth": "green",
+      "write_path": [
+        "white",
+        "blue",
+        "white",
+        "green"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 14,
+      "category": "other_person",
+      "donor_path": [
+        "red",
+        "green",
+        "blue",
+        "red"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Jason",
+      "question": "What is the final room color of the traveler who fights battles?",
+      "reference_path": [
+        "red",
+        "red",
+        "green",
+        "blue"
+      ],
+      "role": "soldier",
+      "selected": "Anna",
+      "selected_role": "actor",
+      "stored": "white",
+      "target_cold": "red",
+      "truth": "blue",
+      "write_path": [
+        "red",
+        "green",
+        "blue",
+        "red"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 14,
+      "category": "correct",
+      "donor_path": [
+        "blue",
+        "white",
+        "red",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Anna",
+      "question": "What is the final room color of the traveler who plays characters?",
+      "reference_path": [
+        "blue",
+        "white",
+        "red",
+        "white"
+      ],
+      "role": "actor",
+      "selected": "Anna",
+      "selected_role": "actor",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "white",
+      "write_path": [
+        "blue",
+        "white",
+        "red",
+        "white"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 15,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "green",
+        "red",
+        "green",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "name",
+      "person": "Peter",
+      "question": "What is the final room color of Peter?",
+      "reference_path": [
+        "green",
+        "red",
+        "green",
+        "blue"
+      ],
+      "role": "singer",
+      "selected": "Peter",
+      "selected_role": "singer",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "blue",
+      "write_path": [
+        "green",
+        "red",
+        "green",
+        "red"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 15,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "blue",
+        "green",
+        "blue",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Victor",
+      "question": "What is the final room color of Victor?",
+      "reference_path": [
+        "blue",
+        "green",
+        "red",
+        "red"
+      ],
+      "role": "baker",
+      "selected": "Victor",
+      "selected_role": "baker",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "red",
+      "write_path": [
+        "blue",
+        "green",
+        "blue",
+        "white"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 15,
+      "category": "write_mismatch",
+      "donor_path": [
+        "green",
+        "red",
+        "green",
+        "red"
+      ],
+      "generated": " white.",
+      "kind": "name",
+      "person": "Barry",
+      "question": "What is the final room color of Barry?",
+      "reference_path": [
+        "green",
+        "red",
+        "green",
+        "blue"
+      ],
+      "role": "artist",
+      "selected": "Barry",
+      "selected_role": "artist",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "blue",
+      "write_path": [
+        "green",
+        "red",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "answer": "blue",
+      "book": 15,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "red",
+        "blue",
+        "red",
+        "blue"
+      ],
+      "generated": " blue.",
+      "kind": "name",
+      "person": "Carol",
+      "question": "What is the final room color of Carol?",
+      "reference_path": [
+        "red",
+        "blue",
+        "blue",
+        "white"
+      ],
+      "role": "doctor",
+      "selected": "Carol",
+      "selected_role": "doctor",
+      "stored": "blue",
+      "target_cold": "blue",
+      "truth": "white",
+      "write_path": [
+        "red",
+        "blue",
+        "red",
+        "blue"
+      ]
+    },
+    {
+      "answer": "red",
+      "book": 15,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "green",
+        "red",
+        "green",
+        "red"
+      ],
+      "generated": " red.",
+      "kind": "description",
+      "person": "Peter",
+      "question": "What is the final room color of the traveler who performs songs?",
+      "reference_path": [
+        "green",
+        "red",
+        "green",
+        "blue"
+      ],
+      "role": "singer",
+      "selected": "Peter",
+      "selected_role": "singer",
+      "stored": "red",
+      "target_cold": "red",
+      "truth": "blue",
+      "write_path": [
+        "green",
+        "red",
+        "green",
+        "red"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 15,
+      "category": "donor_error_retained",
+      "donor_path": [
+        "blue",
+        "green",
+        "blue",
+        "white"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Victor",
+      "question": "What is the final room color of the traveler who makes bread?",
+      "reference_path": [
+        "blue",
+        "green",
+        "red",
+        "red"
+      ],
+      "role": "baker",
+      "selected": "Victor",
+      "selected_role": "baker",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "red",
+      "write_path": [
+        "blue",
+        "green",
+        "blue",
+        "white"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 15,
+      "category": "other_person",
+      "donor_path": [
+        "green",
+        "red",
+        "green",
+        "red"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Barry",
+      "question": "What is the final room color of the traveler who paints pictures?",
+      "reference_path": [
+        "green",
+        "red",
+        "green",
+        "blue"
+      ],
+      "role": "artist",
+      "selected": "Victor",
+      "selected_role": "baker",
+      "stored": "white",
+      "target_cold": "white",
+      "truth": "blue",
+      "write_path": [
+        "green",
+        "red",
+        "green",
+        "white"
+      ]
+    },
+    {
+      "answer": "white",
+      "book": 15,
+      "category": "correct",
+      "donor_path": [
+        "red",
+        "blue",
+        "red",
+        "blue"
+      ],
+      "generated": " white.",
+      "kind": "description",
+      "person": "Carol",
+      "question": "What is the final room color of the traveler who treats patients?",
+      "reference_path": [
+        "red",
+        "blue",
+        "blue",
+        "white"
+      ],
+      "role": "doctor",
+      "selected": "Victor",
+      "selected_role": "baker",
+      "stored": "white",
+      "target_cold": "blue",
+      "truth": "white",
+      "write_path": [
+        "red",
+        "blue",
+        "red",
+        "blue"
+      ]
+    }
+  ],
+  "counts": {
+    "description": {
+      "cold_true": 33,
+      "correct": 31,
+      "follows_donor": 62,
+      "follows_selected": 63,
+      "found": 50,
+      "inferred_true": 33,
+      "miss_donor_error_retained": 23,
+      "miss_other_person": 10,
+      "n": 64,
+      "right_by_other": 4,
+      "states_all_donor": 62,
+      "survives": 64
+    },
+    "name": {
+      "cold_true": 33,
+      "correct": 33,
+      "follows_donor": 62,
+      "follows_selected": 64,
+      "found": 64,
+      "inferred_true": 33,
+      "miss_donor_error_retained": 29,
+      "miss_write_mismatch": 2,
+      "n": 64,
+      "right_by_other": 0,
+      "states_all_donor": 62,
+      "survives": 64
+    }
+  }
+}
