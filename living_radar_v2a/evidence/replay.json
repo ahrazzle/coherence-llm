@@ -1,0 +1,28 @@
+{
+  "all_byte_exact": true,
+  "files": {
+    "qwen05.json": {
+      "byte_exact": true,
+      "bytes": 2674319,
+      "pass1_normal_sha256": "93720ba17893ab3533fa7840bb086422e0739368c86dc1a6397faddeea1db7dc",
+      "pass2_optimized_sha256": "93720ba17893ab3533fa7840bb086422e0739368c86dc1a6397faddeea1db7dc"
+    },
+    "smol135.json": {
+      "byte_exact": true,
+      "bytes": 2674164,
+      "pass1_normal_sha256": "ec8997ae36ad412c7c4e06ab2f10c70b7ee23c7f77f54bd5a3a3d792b58d2ba7",
+      "pass2_optimized_sha256": "ec8997ae36ad412c7c4e06ab2f10c70b7ee23c7f77f54bd5a3a3d792b58d2ba7"
+    },
+    "smol360.json": {
+      "byte_exact": true,
+      "bytes": 2654295,
+      "pass1_normal_sha256": "6f01c027f9505024a638667eaf3b633725885092d72df711614c0fb7eafeecab",
+      "pass2_optimized_sha256": "6f01c027f9505024a638667eaf3b633725885092d72df711614c0fb7eafeecab"
+    }
+  },
+  "git_commit": "90742bfb4f8567033cc2e697fc53f6b62b520d5f",
+  "panel_sha256": "d940012c4a30da3318583714ac7a6f5aebf2376970341c79aaf7910a4577a5a7",
+  "pre_run_bundle_sha256": "9bfd4b43e9d959c496284912d6bbda05125cef3fb7fc5c2d3ad1a967198f71c9",
+  "schema": "living_radar_v2a.replay.v1",
+  "total_evidence_bytes": 8002778
+}

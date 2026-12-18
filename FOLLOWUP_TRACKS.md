@@ -1,27 +1,30 @@
-# Recorded Follow-Up Research Tracks (Post Living-Radar v2)
+# Recorded Follow-Up Research Tracks (Post Living-Radar v2A)
 
-**Status:** `HYPOTHESIS` (parked backlog queued behind the active **Living Radar v2 — Mid-Pass Awakening & Competing/Chained Memory** study on `research/foldcore-living-radar-v2`).
-
-These two follow-up tracks were identified directly from the locked `living_radar/` study (`1bf9fa9`) and are preserved here so they are executed in the right dependency order once the retrieval timing law and adaptive update law (`CLR` vs. linear/clipped `EMA`) are settled.
+**Status:** `HYPOTHESIS` (queued backlog following the closed **Living Radar v2A** locked study and **Dev Gate B** competition diagnostic on `research/foldcore-living-radar-v2`).
 
 ---
 
-## Prerequisite Gate: What Closing Living Radar v2 Establishes First
+## Closed Prerequisite Findings (What Living Radar v2A + Dev Gate B Settled)
 
-Before scaling to long contexts or plugging memory back into cross-model geometric transfer, **Living Radar v2** closes two foundational decisions:
+Before scaling to long contexts or revisiting cross-model transfer, our locked v2A confirmatory study (`living_radar_v2a/`) and dev-only Gate B competition pilot settled two foundational architectural decisions:
 
-1. **Retrieval timing law (mid-pass vs. end-of-token):** Determines whether unlocking cold pages *mid-pass* (within the query token, between early matching layers and late readout layers) cures the `SmolLM2-135M`/`360M` retrieval-to-use gap — or whether tiny models hit an intrinsic readout ceiling under `k=2` eviction.
-2. **Adaptive coupling law (`CLR` vs. matched linear / clipped `EMA`):** Determines whether canonical nonlinear `CLR` (`dK/dt ≠ 0` with Bessel saturation and logarithmic readout) earns genuine functional superiority over linear/clipped Weber–Fechner `EMA` under competing distractors or multi-hop handoffs — or whether the simpler linear controller is sufficient to ship into `coherence-llm` and `llama.cpp-fold`.
+1. **Retrieval timing law — ship clean end-of-token living updates, NOT mid-pass layer-by-layer preview:**
+   - Locked `living_radar_v2a/` (`N = 128` pairs = `256` histories/model, `768` total) **confirmed** Hypothesis A1 that guaranteeing early access on `SmolLM2-135M` produces a `+23.44 pp` CF gain (`forced_L3 = 67.2%` vs `forced_tlast = 43.8%` CF, `Holm p = 3.62e-6`; `forced_L3` vs `forced_L10 = +24.22 pp` CF), while no early-name timing advantage was established on `SmolLM2-360M` (`+3.91 pp` CF, `raw p = 0.3018`, `Holm p = 0.9053`) or `Qwen2.5-0.5B` (`+0.78 pp` CF).
+   - However, blind **Event-Gated Anytime Preview** **failed** on fresh confirmatory names (`1/6` Family 1, `0/8` Family 2, `1/6` Family 3; composite `timing_causality_135m_pass = false`): `75%` of fresh `SmolLM2-135M` histories (`192/256`) failed to wake by layer `9` (`135/256` woke at layers `10+`, including `128/256` at `L18–19`, and `57/256` never woke), and non-name previews reduced recall on both `SmolLM2-135M` (`anytime_skip_name` vs `clr_end`: `−10.16 pp` CF) and `SmolLM2-360M` (`−8.59 pp` CF).
+   - Plain **end-of-token living radar (`clr_end` / `ema_end`)** outperformed anytime preview across all three models and replicated strongly on this larger zero-sink-leak panel (`Qwen2.5-0.5B`: `93.0%` ind / `89.1%` CF, exact tie between `clr_end` and `ema_end`; `SmolLM2-360M`: `57.4%–59.0%` ind / `43.8%–44.5%` CF; `SmolLM2-135M`: `37.5%–38.3%` ind / `21.9%–22.7%` CF).
+2. **Adaptive coupling law — no isolated Bessel `I_1/I_0` advantage established; logarithmic readout & distractor-clearing matter:**
+   - Across both locked single-hop studies (`living_radar/` Family 2 `0/6`, `living_radar_v2a/` Family 2 `0/8`) and an exploratory development-only 5-condition competing-mention pilot (recorded in session logs, not backed by locked receipts in `living_radar_v2a/evidence/`), canonical Bessel `CLR` did not beat matched linear `EMA` on single-hop recall or Astra's surgical no-Bessel `add_K` control under 3-way competition (`Qwen05` dev: `clr` `185/240 (85 cf)` vs `add_K` `187/240 (87 cf)`; `Smol360` dev: exact tie `155/240 (53 cf)`).
+   - Two actionable exploratory findings surfaced in that dev pilot instead: (a) **logarithmic readout compression** (`log(1+M)` / `log(K/K_0)`) outperformed unbounded linear `EMA` under competing mentions (`Qwen05` dev: `+5.8` to `+8.3 pp` CF; `Smol360` dev: `ema_log` `+4.2 pp` CF), and (b) **slow passive decay (`0.85`) without active lateral suppression** jammed all living controllers on `switch` and `rep_irrel` (`Qwen05` dev: `40–54%`, below stateless `static_z` `56–58%`).
 
 ---
 
-## Follow-Up Track B — Fast Sub-Linear Long-Context Living Index
+## Follow-Up Track B — Fast Sub-Linear Long-Context Living Index (Recommended Next)
 
-* **Motivation:** In `living_radar/` (`1bf9fa9`), `living_clr` and `living_ema` lifted `Qwen2.5-0.5B` from `17.2%` (`centroid`) to `85.9%–89.1%` individual recall (`78.1%–84.4%` counterfactual), *but* only on short `283–331` token prefixes and by scanning unpacked FP32 cold keys ($O(N_b B)$ scan + `3.1–10.9 MiB` scan-cache RAM in Python).
-* **Core Hypothesis:** A compact, sub-linear or compressed-domain living index (e.g., packed 3-bit / low-rank / sub-block sketch or two-stage coarse-to-fine living gate without holding an FP32 cold-key shadow copy) can preserve spontaneous counterfactual recall across **4k–32k token contexts** with real distractor density while achieving measurable wall-clock and peak-RAM savings over dense attention and exhaustive scan.
-* **Required Controls:** Dense attention (up to memory limit), static `centroid`/`box`, exhaustive `static_oracle_z`, exhaustive living controller (from v2), and the winning adaptive law (`CLR` vs. `EMA` per v2) over the compressed index.
+* **Core Hypothesis:** Building on the empirically promising **end-of-token Weber–Fechner living controller with logarithmic readout** (plus testing **active lateral suppression / competitive reset** to cure `switch`/`rep_irrel` distractor hangover), a compact sub-linear or compressed-domain index (packed 3-bit / low-rank / sub-block sketch or two-stage coarse-to-fine living gate without holding an FP32 cold-key shadow copy) can preserve spontaneous counterfactual recall across **4k–32k token contexts** with real distractor density while achieving measurable wall-clock and peak-RAM savings over dense attention and exhaustive scan.
+* **Required Controls:** Dense attention (up to memory limit), static `centroid`/`box`, exhaustive `static_oracle_z`, exhaustive end-of-token `ema_log` / `clr_end`, distractor-switch stress (`switch` / `rep_irrel`), and compressed-index living radar.
 * **Explicit Kill Conditions:**
-  - Compressed living index loses `>= 10 pp` counterfactual recall relative to exhaustive living scan on long contexts, OR
+  - Compressed living index loses `>= 10 pp` counterfactual recall relative to exhaustive end-of-token living scan on long contexts, OR
+  - Active lateral suppression fails to restore `switch`/`rep_irrel` recall above `static_oracle_z` without hurting neutral recall, OR
   - End-to-end single-lane latency or peak RAM fails to beat dense attention on long sequences (`>= 8k` tokens) in a real runtime (`coherence-llm` / `llama.cpp-fold`).
 
 ---
