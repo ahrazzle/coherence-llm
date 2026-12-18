@@ -1,0 +1,97 @@
+{
+  "batch_size": 16,
+  "device": "mps",
+  "dtype": "float32",
+  "git_head": "95802a9f2f12ec3a11e7ccd5554d23a1925c559c",
+  "models": {
+    "qwen05": {
+      "conditions": {
+        "clean": {
+          "dense": 25.858,
+          "living_ema": 18.614
+        },
+        "misleading": {
+          "causal_oracle": 46.129,
+          "causal_oracle_16": 49.039,
+          "dense": 46.646,
+          "frozen_qend": 44.636,
+          "lexical_cap16": 45.078,
+          "living_addK": 54.227,
+          "living_clr": 52.629,
+          "living_ema": 46.5,
+          "recency_cap16": 41.731,
+          "shuffled": 38.517,
+          "stateless": 38.227
+        },
+        "multi_rev": {
+          "causal_oracle": 39.039,
+          "causal_oracle_16": 39.759,
+          "dense": 37.576,
+          "frozen_qend": 40.337,
+          "lexical_cap16": 39.475,
+          "living_addK": 40.393,
+          "living_clr": 40.692,
+          "living_ema": 40.395,
+          "recency_cap16": 40.09,
+          "shuffled": 40.392,
+          "stateless": 40.079
+        },
+        "neutral_pad": {
+          "causal_oracle": 22.128,
+          "causal_oracle_16": 22.414,
+          "dense": 21.767,
+          "living_addK": 30.539,
+          "living_clr": 25.976,
+          "living_ema": 22.398
+        }
+      },
+      "load_s": 0.974,
+      "total_wall_s": 1131.541
+    },
+    "smol360": {
+      "conditions": {
+        "clean": {
+          "dense": 19.971,
+          "living_ema": 19.975
+        },
+        "misleading": {
+          "causal_oracle": 40.814,
+          "causal_oracle_16": 40.447,
+          "dense": 39.394,
+          "frozen_qend": 41.226,
+          "lexical_cap16": 41.163,
+          "living_addK": 41.413,
+          "living_clr": 42.105,
+          "living_ema": 41.47,
+          "recency_cap16": 41.283,
+          "shuffled": 44.351,
+          "stateless": 41.277
+        },
+        "multi_rev": {
+          "causal_oracle": 46.217,
+          "causal_oracle_16": 44.95,
+          "dense": 41.481,
+          "frozen_qend": 43.397,
+          "lexical_cap16": 43.861,
+          "living_addK": 43.542,
+          "living_clr": 44.581,
+          "living_ema": 44.239,
+          "recency_cap16": 43.945,
+          "shuffled": 43.491,
+          "stateless": 42.711
+        },
+        "neutral_pad": {
+          "causal_oracle": 24.278,
+          "causal_oracle_16": 24.364,
+          "dense": 23.718,
+          "living_addK": 24.414,
+          "living_clr": 24.543,
+          "living_ema": 24.344
+        }
+      },
+      "load_s": 0.332,
+      "total_wall_s": 1123.195
+    }
+  },
+  "python_optimize": 1
+}
