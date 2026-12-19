@@ -1,0 +1,28 @@
+{
+  "schema_version": "living_attention_reasoning_v3_conf_vocab_v1",
+  "reserved_conf_seed": 20261222,
+  "case_names": [
+    "Aspen",
+    "Basil",
+    "Coral",
+    "Falcon",
+    "Indigo",
+    "Lotus",
+    "Otter",
+    "Pine",
+    "Robin",
+    "Sable",
+    "Tulip",
+    "Willow"
+  ],
+  "neutral_notes": [
+    "Note on bookbinding: binders stitch folded paper sections together before attaching protective covers.",
+    "Note on beekeeping: worker bees pack gathered pollen tightly within individual honeycomb cells.",
+    "Note on photography: longer exposures can leave bright trails behind moving lights during nighttime photographs.",
+    "Note on baking: yeast releases carbon dioxide that expands tiny bubbles throughout rising dough.",
+    "Note on railways: movable switch blades guide train wheels toward diverging tracks near junctions.",
+    "Note on music: felt hammers strike taut piano strings whenever pianists depress corresponding keys.",
+    "Note on migration: many songbirds follow familiar landmarks during seasonal journeys between habitats.",
+    "Note on puppetry: hidden performers raise articulated marionette limbs using strings suspended above them."
+  ]
+}
