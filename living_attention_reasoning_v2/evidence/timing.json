@@ -1,0 +1,98 @@
+{
+  "batch_size": 16,
+  "device": "mps",
+  "dtype": "float32",
+  "git_branch": "research/living-attention-reasoning-v2",
+  "git_head": "b5357c4d3679b5e72ae90dacccbab968db6c22c8",
+  "models": {
+    "qwen05": {
+      "conditions": {
+        "clean": {
+          "P": 43.365,
+          "dense": 36.976
+        },
+        "misleading": {
+          "P": 71.468,
+          "causal_oracle_16": 56.123,
+          "dense": 54.88,
+          "rq_aplog_b4": 69.311,
+          "rq_apraw_hyst": 71.201,
+          "rq_fixed35": 78.332,
+          "rq_last1": 73.538,
+          "rq_r1": 69.545,
+          "rq_shuffled": 70.601,
+          "v1_frozen_qend": 64.388,
+          "v1_living_ema": 65.998
+        },
+        "multi_rev": {
+          "P": 83.403,
+          "causal_oracle_16": 83.117,
+          "dense": 79.113,
+          "rq_aplog_b4": 84.594,
+          "rq_apraw_hyst": 94.863,
+          "rq_fixed35": 115.771,
+          "rq_last1": 99.713,
+          "rq_r0": 95.374,
+          "rq_r1": 91.427,
+          "rq_shuffled": 95.278,
+          "v1_frozen_qend": 68.246,
+          "v1_living_ema": 84.248
+        },
+        "neutral_pad": {
+          "P": 37.706,
+          "causal_oracle_16": 36.157,
+          "dense": 37.915
+        },
+        "status_switch_probe": {
+          "P": 24.966,
+          "causal_oracle_16": 16.247,
+          "dense": 20.227,
+          "rq_shuffled": 25.231
+        },
+        "wording_probe": {
+          "P": 26.917,
+          "dense": 19.87,
+          "rq_shuffled": 28.114
+        }
+      },
+      "load_s": 1.44,
+      "total_wall_s": 2174.945
+    },
+    "smol360": {
+      "conditions": {
+        "clean": {
+          "P": 40.143,
+          "dense": 34.068
+        },
+        "misleading": {
+          "P": 73.551,
+          "causal_oracle_16": 62.086,
+          "dense": 59.089,
+          "rq_aplog_b4": 52.62,
+          "rq_apraw_hyst": 53.719,
+          "rq_fixed35": 68.778,
+          "rq_last1": 65.57,
+          "rq_r0": 58.908,
+          "rq_r1": 61.107,
+          "rq_shuffled": 70.556,
+          "v1_frozen_qend": 64.251,
+          "v1_living_ema": 66.314
+        },
+        "multi_rev": {
+          "P": 19.26,
+          "causal_oracle_16": 16.852,
+          "dense": 16.496,
+          "v1_living_ema": 18.278
+        },
+        "neutral_pad": {
+          "P": 47.211,
+          "causal_oracle_16": 36.838,
+          "dense": 37.602
+        }
+      },
+      "load_s": 1.054,
+      "total_wall_s": 1023.61
+    }
+  },
+  "python_optimize": 0
+}

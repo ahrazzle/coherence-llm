@@ -1,0 +1,20 @@
+{
+  "all_byte_exact": true,
+  "files": {
+    "qwen05.json": {
+      "byte_exact": true,
+      "bytes": 8728559,
+      "sha256": "e087b3ac1d02445b790268904e43e410bcf1c61883dedd0cf350e60294bc9def"
+    },
+    "smol360.json": {
+      "byte_exact": true,
+      "bytes": 4494977,
+      "sha256": "b198dd9a759cc86c9c8a27ed493ba14602f3fd5786dae25ac4cee7e8e68d31e9"
+    }
+  },
+  "python_optimize_modes": [
+    0,
+    1
+  ],
+  "total_raw_bytes": 13223536
+}
