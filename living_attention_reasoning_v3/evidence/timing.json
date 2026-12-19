@@ -1,0 +1,92 @@
+{
+  "batch_size": 16,
+  "device": "mps",
+  "dont_write_bytecode": 1,
+  "dtype": "float32",
+  "git_branch": "research/living-attention-reasoning-v3",
+  "git_head": "c8f4077d3f3d41cdd4b2652b5118c6e961680a8d",
+  "models": {
+    "qwen05": {
+      "conditions": {
+        "adv_negation_probe": {
+          "P3": 25.46,
+          "dense": 18.074,
+          "q3_hyst": 20.732
+        },
+        "clean": {
+          "P3": 24.695,
+          "dense": 22.283
+        },
+        "misleading": {
+          "P3": 67.273,
+          "causal_oracle_16": 49.453,
+          "dense": 59.186,
+          "dual_frozen": 75.208,
+          "dual_r1": 63.728,
+          "dual_shuffled": 71.162,
+          "q3_frozen": 70.505,
+          "q3_hyst": 69.135,
+          "v1_frozen_qend": 50.79,
+          "v1_living_ema": 50.146
+        },
+        "multi_rev": {
+          "P3": 93.297,
+          "causal_oracle_16": 77.318,
+          "dense": 85.818,
+          "dual_frozen": 90.602,
+          "dual_r1": 96.498,
+          "dual_shuffled": 95.604,
+          "q3_frozen": 89.542,
+          "q3_hyst": 91.778,
+          "v1_frozen_qend": 83.849,
+          "v1_living_ema": 94.573
+        },
+        "neutral_pad": {
+          "P3": 46.557,
+          "dense": 27.933
+        },
+        "status_switch_probe": {
+          "P3": 29.588,
+          "causal_oracle_16": 28.338,
+          "dense": 27.126,
+          "q3_hyst": 28.695
+        },
+        "wording_probe": {
+          "P3": 44.254,
+          "causal_oracle_16": 32.749,
+          "dense": 31.72,
+          "q3_hyst": 38.089
+        }
+      },
+      "load_s": 0.809,
+      "total_wall_s": 1972.48
+    },
+    "smol360": {
+      "conditions": {
+        "clean": {
+          "P3": 37.97,
+          "dense": 24.535
+        },
+        "misleading": {
+          "P3": 90.048,
+          "causal_oracle_16": 56.579,
+          "dense": 58.975,
+          "dual_frozen": 85.464,
+          "dual_r1": 75.313,
+          "dual_shuffled": 86.115,
+          "q3_frozen": 78.486,
+          "q3_hyst": 84.513,
+          "v1_frozen_qend": 74.891,
+          "v1_living_ema": 68.318
+        },
+        "neutral_pad": {
+          "P3": 42.023,
+          "dense": 36.997
+        }
+      },
+      "load_s": 0.618,
+      "total_wall_s": 900.473
+    }
+  },
+  "python_optimize": 0
+}
