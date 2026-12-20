@@ -1,0 +1,95 @@
+{
+  "schema_version": "conf_frontier_vocab_v1",
+  "reserved_conf_seed": 20261223,
+  "cases_projects": [
+    "Anvil", "Barge", "Canyon", "Dagger", "Easel", "Forge", "Gavel", "Hearth",
+    "Ingot", "Javelin", "Kiln", "Loom", "Mallet", "Nautilus", "Obelisk", "Prism",
+    "Quarry", "Rudder", "Spindle", "Trowel", "Umbra", "Vortex", "Wedge", "Xenon",
+    "Yoke", "Zephyr", "Aegis", "Beacon", "Chisel", "Dynamo", "Fulcrum", "Gasket"
+  ],
+  "rules_vaults": [
+    "Agate", "Bauxite", "Calcite", "Dolomite", "Apatite", "Feldspar", "Galena", "Hematite",
+    "Ilmenite", "Jadeite", "Kyanite", "Limonite", "Magnetite", "Nephrite", "Olivine", "Peridot",
+    "Rhodonite", "Sardonyx", "Talc", "Uvarovite", "Vanadite", "Wulfenite", "Zoisite", "Azurite",
+    "Barite", "Cinnabar", "Diopside", "Epidote", "Fluorite", "Gypsum", "Halite", "Malachite"
+  ],
+  "ledgers": [
+    "Aurelia", "Borealis", "Carina", "Draco", "Eridanus", "Fornax", "Gemini", "Hydra",
+    "Indus", "Lacerta", "Lyra", "Mensa", "Norma", "Orion", "Pegasus", "Puppis",
+    "Retina", "Sagitta", "Taurus", "Tucana", "Vela", "Virgo", "Volans", "Vulpecula"
+  ],
+  "directors": [
+    "Alvarez", "Bramwell", "Caldwell", "Delaney", "Ellison", "Fairchild", "Gallagher", "Halstead",
+    "Ingram", "Jarvis", "Kendrick", "Langford", "Mercer", "Norwood", "Osborne", "Prescott",
+    "Quinlan", "Radcliffe", "Sinclair", "Thornton", "Underwood", "Vance", "Whitmore", "Yates"
+  ],
+  "ports": [
+    "Alderney", "Brampton", "Corinth", "Dunmore", "Eastbourne", "Falmouth", "Grimsby", "Hastings",
+    "Ipswich", "Jarrow", "Kinsale", "Lowestoft", "Milford", "Newhaven", "Oban", "Penzance",
+    "Ramsgate", "Scarborough", "Torquay", "Ullapool", "Weymouth", "Yarmouth", "Brixham", "Cromarty"
+  ],
+  "audit_code_stems": [
+    "BRIG", "CASK", "DOCK", "FIFE", "GULF", "HELM", "ISLE", "KEEL",
+    "BUOY", "MAST", "NOOK", "OARS", "PIER", "QUAY", "RIFT", "SAIL",
+    "TERN", "VANE", "WHARF", "YAWL", "ZINC", "BELL", "COVE", "DYKE",
+    "FORD", "GLEN", "HULL", "KNOT", "LOCH", "MOLE", "PROW", "SPAR"
+  ],
+  "audit_codes": [
+    "BRIG-17", "BRIG-62", "CASK-21", "CASK-73", "DOCK-18", "DOCK-64", "FIFE-25", "FIFE-79",
+    "GULF-29", "GULF-81", "HELM-32", "HELM-84", "ISLE-34", "ISLE-86", "KEEL-36", "KEEL-88",
+    "BUOY-38", "BUOY-91", "MAST-42", "MAST-93", "NOOK-45", "NOOK-94", "OARS-46", "OARS-95",
+    "PIER-47", "PIER-97", "QUAY-48", "QUAY-98", "RIFT-49", "RIFT-99", "SAIL-51", "SAIL-12",
+    "TERN-53", "TERN-13", "VANE-54", "VANE-15", "WHARF-56", "WHARF-16", "YAWL-57", "YAWL-24",
+    "ZINC-58", "ZINC-26", "BELL-59", "BELL-27", "COVE-61", "COVE-33", "DYKE-65", "DYKE-35",
+    "FORD-66", "FORD-39", "GLEN-68", "GLEN-43", "HULL-69", "HULL-50", "KNOT-71", "KNOT-72",
+    "LOCH-75", "LOCH-76", "MOLE-77", "MOLE-80", "PROW-82", "PROW-83", "SPAR-87", "SPAR-89"
+  ],
+  "prose_fillers": [
+    "Botanical caretakers catalogued rare blossoms blooming inside sunlit glasshouses, tallying mild dew abundance and tidy potting benches ahead of summer visitors arriving.",
+    "Watchmakers oiled brass escapements inside antique pendulum clocks, calibrating minute jewelled bearings so chimes sounded accurately at midday across quiet hallways.",
+    "Violin luthiers varnished seasoned sycamore soundboards with glossy resin coats, allowing freshly strung instruments adequate curing weeks in dry workshop racks.",
+    "Geologists polished banded sandstone slabs collected along upland cliffs, labelling sedimentary strata and mineral veins for museum display cabinets.",
+    "Tailors pressed woollen overcoats near chalked pattern tables, stitching durable horn buttons onto sleeves destined for brisk wintry errands.",
+    "Astronomers wiped optical eyepieces atop hillside observatories, aligning equatorial mounts carefully onto faint constellations sparkling after twilight fades.",
+    "Stonemasons dressed pale limestone blocks outside cathedral cloisters, chiselling crisp chamfers along weathered sills and stepped plinths.",
+    "Curators unfolded flaxen tapestries under diffused gallery spotlights, documenting dyed threads and woven borders across museum condition sheets.",
+    "Calligraphers mixed walnut pigment with gum arabic inside porcelain dishes, trying oblique nibs across heavy cotton rag folios.",
+    "Harpists tuned gilded pins inside chamber studios, voicing mellow treble chords smoothly so nocturnes carried softly across quiet balconies.",
+    "Orchardists harvested russet pears along terraced hillsides, packing unbruised fruit gently into slatted balsa crates bound for October markets.",
+    "Locksmiths filed stout brass tumblers inside vintage mortise casings, checking smooth keybolt motion across oak doorway frames.",
+    "Spinners carded combed merino fleece into fluffy roving coils, preparing undyed yarn skeins for winter knitting guilds.",
+    "Cheesemakers brined aged farmhouse loaves inside chilly vaulted cellars, turning waxed rinds regularly to foster even nutty flavour.",
+    "Apothecaries dried fragrant lavender blossoms atop mesh racks, sealing crisp petals inside tinted crystal jars out of sunlight.",
+    "Shipwrights caulked seasoned larch planking with tarred oakum strands, smoothing arched transoms before applying pale nautical lacquer.",
+    "Horticulturists grafted young plum scions onto vigorous rootstock saplings, wrapping fresh unions snugly with biodegradable waxed tape.",
+    "Silversmiths planished hammered pewter goblets over rounded stakes, buffing lustrous finishes using fine tripoli compound.",
+    "Mapmakers engraved shoreline soundings onto waxed pewter plates, stippling shallow shoals carefully with steel burins.",
+    "Millers dressed grooved buhrstones inside riverside gristmills, sifting wholegrain rye flour through woven silk bolting cloths.",
+    "Ornithologists logged migrating swallows resting atop reed marshes, tallying banded fledglings through compact spotting scopes.",
+    "Tapestry weavers knotted dyed worsted wool across upright warp frames, advancing intricate floral medallions inch by inch.",
+    "Coopers steamed seasoned chestnut staves over glowing braziers, driving galvanized hoops firmly around finished apple barrels.",
+    "Glassblowers marvered molten soda gathers atop smooth iron slabs, shaping slender decanters before annealing gradually till dawn.",
+    "Bookbinders pared goatskin spines with sharp paring knives, tooling subtle blind fillets along raised cords.",
+    "Florists grouped cut dahlias near eucalyptus sprigs inside ceramic pitchers, trimming stalks diagonally to prolong freshness.",
+    "Entomologists pinned iridescent beetles inside mahogany drawers, inscribing altitude coordinates and host foliage neatly on crisp index cards.",
+    "Sculptors kneaded moist terracotta grog atop soaked canvas mats, hollowing portrait busts neatly ahead of bisque firing.",
+    "Bakers scored proofed sourdough loaves with slender lames, misting brick ovens briefly so blistered crusts formed uniformly.",
+    "Tanners oiled vegetable cured bridle hides across beechwood horses, burnishing beveled strap edges with raw beeswax.",
+    "Vintners racked young pinot barrels inside dim limestone caves, sampling clear ruby vintages through slender crystal thieves.",
+    "Carvers honed gouge bevels across whetstones drizzled with mineral oil, shaping delicate acanthus leaves onto walnut panels."
+  ],
+  "f3_neutral_notes": [
+    "Note on watchmaking: brass escapements need minute drops of synthetic lubricant across jewelled pivots.",
+    "Note on orchardry: russet pears ripen best after crisp hillside chills soften firm skins.",
+    "Note on luthiery: seasoned sycamore tops resonate freely once thin resin varnish cures completely.",
+    "Note on cheesemaking: waxed farmhouse drums develop nutty complexity inside chilly vaulted cellars.",
+    "Note on calligraphy: walnut pigment glides neatly from oblique nibs onto heavy cotton rag.",
+    "Note on silversmithing: planished pewter goblets gain lustrous sheen through gradual tripoli buffing.",
+    "Note on viticulture: dim limestone caves shield pinot barrels from harsh monthly swings.",
+    "Note on stonecraft: chiselled chamfers shed storm runoff swiftly off stepped cathedral plinths.",
+    "Note on milling: grooved buhrstones grind wholegrain rye into fragrant flour for hearty loaves.",
+    "Note on ornithology: banded swallows gather atop reed marshes ahead of wintry departures.",
+    "Note on glassblowing: slender decanters need gradual nocturnal annealing to avoid internal stress.",
+    "Note on tailoring: doubled horn buttons endure heavy wintry strain along woollen cuffs."
+  ]
+}
