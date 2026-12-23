@@ -1,0 +1,310 @@
+{
+  "schema_version": "living_scale_validation_v1",
+  "device": "Apple Silicon (mps)",
+  "torch_version": "2.15.0",
+  "seed": 20261240,
+  "n_arith_worlds": 6,
+  "n_prose_worlds": 6,
+  "models": [
+    {
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "device": "mps",
+      "num_layers": 28,
+      "q2_layers": [
+        7,
+        14
+      ],
+      "q3_layers": [
+        14,
+        21
+      ],
+      "native_cpp_kernel": true,
+      "b0_neg_control_S_eq_F": "8/8",
+      "arith_summary": {
+        "clean": {
+          "n_histories": 12,
+          "route_top1_pct": 100.0,
+          "u_live_plasticity_pct": 0.0,
+          "strict_pct": {
+            "dense": 100.0,
+            "U": 100.0,
+            "S": 100.0,
+            "F": 100.0,
+            "C": 100.0
+          },
+          "relaxed_pct": {
+            "dense": 100.0,
+            "U": 100.0,
+            "S": 100.0,
+            "F": 100.0,
+            "C": 100.0
+          },
+          "F_minus_S_pp": 0.0,
+          "C_minus_dense_pp": 0.0,
+          "U_minus_dense_pp": 0.0
+        },
+        "adv_negation_6": {
+          "n_histories": 12,
+          "route_top1_pct": 50.0,
+          "u_live_plasticity_pct": 25.0,
+          "strict_pct": {
+            "dense": 0.0,
+            "U": 8.33,
+            "S": 33.33,
+            "F": 50.0,
+            "C": 50.0
+          },
+          "relaxed_pct": {
+            "dense": 0.0,
+            "U": 8.33,
+            "S": 33.33,
+            "F": 50.0,
+            "C": 50.0
+          },
+          "F_minus_S_pp": 16.67,
+          "C_minus_dense_pp": 50.0,
+          "U_minus_dense_pp": 8.33
+        },
+        "status_switch_6": {
+          "n_histories": 12,
+          "route_top1_pct": 91.67,
+          "u_live_plasticity_pct": 16.67,
+          "strict_pct": {
+            "dense": 8.33,
+            "U": 66.67,
+            "S": 91.67,
+            "F": 91.67,
+            "C": 91.67
+          },
+          "relaxed_pct": {
+            "dense": 8.33,
+            "U": 66.67,
+            "S": 91.67,
+            "F": 91.67,
+            "C": 91.67
+          },
+          "F_minus_S_pp": 0.0,
+          "C_minus_dense_pp": 83.33,
+          "U_minus_dense_pp": 58.33
+        },
+        "adv_negation_18": {
+          "n_histories": 12,
+          "route_top1_pct": 16.67,
+          "u_live_plasticity_pct": 58.33,
+          "strict_pct": {
+            "dense": 0.0,
+            "U": 0.0,
+            "S": 0.0,
+            "F": 16.67,
+            "C": 16.67
+          },
+          "relaxed_pct": {
+            "dense": 0.0,
+            "U": 0.0,
+            "S": 0.0,
+            "F": 16.67,
+            "C": 16.67
+          },
+          "F_minus_S_pp": 16.67,
+          "C_minus_dense_pp": 16.67,
+          "U_minus_dense_pp": 0.0
+        },
+        "status_switch_18": {
+          "n_histories": 12,
+          "route_top1_pct": 75.0,
+          "u_live_plasticity_pct": 16.67,
+          "strict_pct": {
+            "dense": 0.0,
+            "U": 91.67,
+            "S": 75.0,
+            "F": 58.33,
+            "C": 75.0
+          },
+          "relaxed_pct": {
+            "dense": 0.0,
+            "U": 91.67,
+            "S": 75.0,
+            "F": 66.67,
+            "C": 75.0
+          },
+          "F_minus_S_pp": -16.67,
+          "C_minus_dense_pp": 75.0,
+          "U_minus_dense_pp": 91.67
+        }
+      },
+      "prose_summary": {
+        "n_worlds": 6,
+        "strict_pct": {
+          "dense": 33.33,
+          "Relay_FixedMatched": 0.0,
+          "Relay_HiddenHS": 0.0,
+          "Relay_MemoOracle": 16.67,
+          "Yoked_Random": 0.0
+        },
+        "all3_hop_cov80_pct": {
+          "Relay_FixedMatched": 0.0,
+          "Relay_HiddenHS": 0.0,
+          "Relay_MemoOracle": 16.67
+        },
+        "median_dense_ms": 10489.1,
+        "median_relay_post_prefill_ms": 4890.9
+      },
+      "gpu_latency_adv18_median_ms": {
+        "dense": 7053.97,
+        "U": 7603.0,
+        "C": 8401.16
+      },
+      "elapsed_sec": 1683.1
+    },
+    {
+      "model_id": "allenai/OLMo-2-1124-7B-Instruct",
+      "device": "mps",
+      "num_layers": 32,
+      "q2_layers": [
+        8,
+        16
+      ],
+      "q3_layers": [
+        16,
+        24
+      ],
+      "native_cpp_kernel": true,
+      "b0_neg_control_S_eq_F": "8/8",
+      "arith_summary": {
+        "clean": {
+          "n_histories": 12,
+          "route_top1_pct": 100.0,
+          "u_live_plasticity_pct": 0.0,
+          "strict_pct": {
+            "dense": 100.0,
+            "U": 100.0,
+            "S": 100.0,
+            "F": 100.0,
+            "C": 100.0
+          },
+          "relaxed_pct": {
+            "dense": 100.0,
+            "U": 100.0,
+            "S": 100.0,
+            "F": 100.0,
+            "C": 100.0
+          },
+          "F_minus_S_pp": 0.0,
+          "C_minus_dense_pp": 0.0,
+          "U_minus_dense_pp": 0.0
+        },
+        "adv_negation_6": {
+          "n_histories": 12,
+          "route_top1_pct": 66.67,
+          "u_live_plasticity_pct": 8.33,
+          "strict_pct": {
+            "dense": 66.67,
+            "U": 66.67,
+            "S": 33.33,
+            "F": 66.67,
+            "C": 66.67
+          },
+          "relaxed_pct": {
+            "dense": 100.0,
+            "U": 66.67,
+            "S": 41.67,
+            "F": 66.67,
+            "C": 66.67
+          },
+          "F_minus_S_pp": 33.33,
+          "C_minus_dense_pp": 0.0,
+          "U_minus_dense_pp": 0.0
+        },
+        "status_switch_6": {
+          "n_histories": 12,
+          "route_top1_pct": 83.33,
+          "u_live_plasticity_pct": 8.33,
+          "strict_pct": {
+            "dense": 83.33,
+            "U": 83.33,
+            "S": 83.33,
+            "F": 83.33,
+            "C": 83.33
+          },
+          "relaxed_pct": {
+            "dense": 83.33,
+            "U": 83.33,
+            "S": 83.33,
+            "F": 83.33,
+            "C": 83.33
+          },
+          "F_minus_S_pp": 0.0,
+          "C_minus_dense_pp": 0.0,
+          "U_minus_dense_pp": 0.0
+        },
+        "adv_negation_18": {
+          "n_histories": 12,
+          "route_top1_pct": 16.67,
+          "u_live_plasticity_pct": 0.0,
+          "strict_pct": {
+            "dense": 0.0,
+            "U": 0.0,
+            "S": 0.0,
+            "F": 0.0,
+            "C": 16.67
+          },
+          "relaxed_pct": {
+            "dense": 33.33,
+            "U": 0.0,
+            "S": 0.0,
+            "F": 0.0,
+            "C": 16.67
+          },
+          "F_minus_S_pp": 0.0,
+          "C_minus_dense_pp": 16.67,
+          "U_minus_dense_pp": 0.0
+        },
+        "status_switch_18": {
+          "n_histories": 12,
+          "route_top1_pct": 100.0,
+          "u_live_plasticity_pct": 0.0,
+          "strict_pct": {
+            "dense": 100.0,
+            "U": 100.0,
+            "S": 91.67,
+            "F": 100.0,
+            "C": 100.0
+          },
+          "relaxed_pct": {
+            "dense": 100.0,
+            "U": 100.0,
+            "S": 91.67,
+            "F": 100.0,
+            "C": 100.0
+          },
+          "F_minus_S_pp": 8.33,
+          "C_minus_dense_pp": 0.0,
+          "U_minus_dense_pp": 0.0
+        }
+      },
+      "prose_summary": {
+        "n_worlds": 6,
+        "strict_pct": {
+          "dense": 0.0,
+          "Relay_FixedMatched": 16.67,
+          "Relay_HiddenHS": 33.33,
+          "Relay_MemoOracle": 33.33,
+          "Yoked_Random": 0.0
+        },
+        "all3_hop_cov80_pct": {
+          "Relay_FixedMatched": 16.67,
+          "Relay_HiddenHS": 50.0,
+          "Relay_MemoOracle": 50.0
+        },
+        "median_dense_ms": 10550.57,
+        "median_relay_post_prefill_ms": 4957.8
+      },
+      "gpu_latency_adv18_median_ms": {
+        "dense": 6428.48,
+        "U": 7522.14,
+        "C": 6774.95
+      },
+      "elapsed_sec": 1418.5
+    }
+  ]
+}
