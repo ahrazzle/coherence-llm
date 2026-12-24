@@ -14,15 +14,20 @@ from coherence_llm.living import (
     CLR_K0,
     CLR_R,
     LivingCursorState,
+    LivingFoldPage,
+    LivingReadWriteFoldCore,
     LivingReasoningConfig,
     LivingReasoningController,
+    MirrorDeliberationResult,
     attach_living_reasoning,
     bessel_i0_i1_ratio,
     build_prefill_isolation_4d_mask,
     build_retained_indices_with_seam,
     clr_step,
+    combine_mirror_scores,
     compact_prompt_ids,
     compute_unicity_fusion,
+    deliberate_mirror_clean_desk,
     delta_of_coupling,
     discover_living_bands,
     gen_update_u_candidate,
@@ -306,3 +311,79 @@ def test_discover_living_bands_and_wavefront_relay_on_tiny_qwen() -> None:
     assert getattr(model.config, "_attn_implementation", None) == prev_impl
     assert coherence_llm.discover_living_bands is discover_living_bands
     assert coherence_llm.run_wavefront_clean_desk is run_wavefront_clean_desk
+
+
+def test_mirror_symmetric_sink_cancellation_and_deliberation_on_tiny_qwen() -> None:
+    # Slot-0 primacy sink beats true block 2 in forward order, but flips to slot-last under reversal!
+    # Forward:  [slot0_sink=0.50, b1=0.05, true_b2=0.35, b3=0.05]
+    # Reversed (aligned back to block IDs): [b0=0.05, b1=0.05, true_b2=0.35, slot0_in_rev_b3=0.50]
+    g, margin = combine_mirror_scores([0.50, 0.05, 0.35, 0.05], [0.05, 0.05, 0.35, 0.50])
+    assert int(np.argmax(g)) == 2
+    assert margin > 0.55
+
+    model = _tiny_qwen(seed=303)
+    prev_impl = getattr(model.config, "_attn_implementation", None)
+    ids = list(range(5, 85))
+    spans = [(4 + 8 * i, 12 + 8 * i) for i in range(8)]
+    pre_cut = spans[-1][1]
+
+    r_fast = deliberate_mirror_clean_desk(
+        model, ids, spans, doc_start=4, pre_cut=pre_cut, q3_layers=(4, 5, 6, 7),
+        bracket_size=4, tau_fast=0.0, force_bracket=False,
+    )
+    assert isinstance(r_fast, MirrorDeliberationResult)
+    assert 0 <= r_fast.winner < 8
+    assert not r_fast.escalated_to_bracket
+    assert r_fast.silent_passes == 2
+
+    r_br = deliberate_mirror_clean_desk(
+        model, ids, spans, doc_start=4, pre_cut=pre_cut, q3_layers=(4, 5, 6, 7),
+        bracket_size=3, force_bracket=True,
+    )
+    assert r_br.escalated_to_bracket
+    assert 0 <= r_br.winner < 8
+    assert r_br.silent_passes >= 4
+    assert getattr(model.config, "_attn_implementation", None) == prev_impl
+    assert coherence_llm.deliberate_mirror_clean_desk is deliberate_mirror_clean_desk
+
+
+def test_living_readwrite_foldcore_certainty_gate_and_provenance_cooling() -> None:
+    fc = LivingReadWriteFoldCore(k_init=1.6, k_hot=2.4, k_cold_threshold=0.35)
+    p0 = fc.ingest_page("Project A -> Director B", session=1)
+    p1 = fc.ingest_page("Director B -> Port C", session=1)
+    p2 = fc.ingest_page("Port C -> Code OLD-1", session=1)
+
+    # Low-certainty guess MUST be rejected by the physical write gate
+    rej = fc.write_consolidation("Bad guess", session=1, source_pages=(p0, p1, p2), certainty=0.10, tau_write=0.25)
+    assert rej is None
+    assert len(fc.hot_pages()) == 3
+
+    # High-certainty clean-desk deduction MUST be accepted with boosted CLR coupling K > k_init
+    p_short = fc.write_consolidation(
+        "Consolidated: Project A -> Code OLD-1", session=1, source_pages=(p0, p1, p2), certainty=0.80, tau_write=0.25
+    )
+    assert p_short == 3
+    assert fc.pages[p_short].K > fc.k_init
+
+    # Transitive 2nd-level consolidation built on top of `p_short`
+    p_s2 = fc.ingest_page("Code OLD-1 -> Locker L9", session=2)
+    p_deep = fc.write_consolidation(
+        "Consolidated: Project A -> Locker L9", session=2, source_pages=(p_short, p_s2), certainty=0.90, tau_write=0.25
+    )
+    assert p_deep == 5
+
+    # Session 3 superseding revision cools `p2` AND transitively cools `p_short` and `p_deep`,
+    # WITHOUT touching unrelated `p0`, `p1`, `p_s2`, and NEVER deletes cooled pages!
+    cooled = fc.cool_superseded_and_dependents({p2}, session=3)
+    assert cooled == [p2, p_short, p_deep]
+    assert {p.page_id for p in fc.cold_audit_pages()} == {p2, p_short, p_deep}
+    assert {p.page_id for p in fc.hot_pages()} == {p0, p1, p_s2}
+    assert all(p.K < fc.k_cold_threshold for p in fc.cold_audit_pages())
+
+    # Lossless JSON round-trip preserves every page, K coupling, provenance tuple, and tier
+    fc2 = LivingReadWriteFoldCore.from_dict(fc.to_dict())
+    assert len(fc2.pages) == len(fc.pages)
+    assert [p.tier for p in fc2.pages] == [p.tier for p in fc.pages]
+    assert fc2.pages[p_deep].source_pages == (p_short, p_s2)
+    assert coherence_llm.LivingReadWriteFoldCore is LivingReadWriteFoldCore
+    assert coherence_llm.LivingFoldPage is LivingFoldPage
