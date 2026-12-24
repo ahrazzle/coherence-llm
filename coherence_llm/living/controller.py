@@ -68,9 +68,23 @@ def build_retained_indices(
 
 
 def compact_prompt_ids(
-    input_ids: list[int], spans: list[tuple[int, int]], pre_cut: int, hot_set: set[int]
+    input_ids: list[int],
+    spans: list[tuple[int, int]],
+    pre_cut: int,
+    hot_set: set[int],
+    *,
+    doc_start: int | None = None,
+    seam_overlap: int = 0,
 ) -> tuple[list[int], list[int]]:
-    ret = build_retained_indices(spans, pre_cut, hot_set)
+    if seam_overlap > 0:
+        from coherence_llm.living.anatomy_bands import build_retained_indices_with_seam
+
+        ds = doc_start if doc_start is not None else (spans[0][0] if spans else 0)
+        ret = build_retained_indices_with_seam(
+            spans, ds, pre_cut, hot_set, seam_overlap=seam_overlap
+        )
+    else:
+        ret = build_retained_indices(spans, pre_cut, hot_set)
     return [input_ids[i] for i in ret] + input_ids[pre_cut:], ret
 
 
@@ -159,10 +173,17 @@ class LivingReasoningController:
         model: nn.Module,
         tokenizer: Any,
         config: LivingReasoningConfig | None = None,
+        *,
+        auto_discover: bool = False,
     ) -> None:
         self.model = model
         self.tokenizer = tokenizer
-        self.config = config if config is not None else LivingReasoningConfig.from_model(model)
+        if config is not None:
+            self.config = config
+        elif auto_discover:
+            self.config = LivingReasoningConfig.discover(model, tokenizer)
+        else:
+            self.config = LivingReasoningConfig.from_model(model)
         self.eos_ids = get_eos_ids(model, tokenizer)
         self.q2_layers = list(self.config.q2_layers)
         self.q3_layers = list(self.config.q3_layers)
@@ -582,12 +603,15 @@ def run_clean_desk_decontam(
     mode: str = "compact",
     max_new_tokens: int = 48,
     config: LivingReasoningConfig | None = None,
+    auto_discover: bool = False,
 ) -> LivingGenerationResult:
     """High-level 1-call entry point for Living Coherence Reasoning & Clean-Desk Decontamination."""
     prepared = tokenize_blocked_prompt(
         tokenizer, blocks, question, system_prompt=system_prompt, demos=demos
     )
-    ctrl = LivingReasoningController(model, tokenizer, config=config)
+    ctrl = LivingReasoningController(
+        model, tokenizer, config=config, auto_discover=auto_discover
+    )
     return ctrl.generate(
         prepared["ids"],
         prepared["spans"],

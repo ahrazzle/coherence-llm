@@ -27,6 +27,7 @@ class LivingSDPAState:
     radar_q_offset: int = 0                     # Start row inside `query` for suffix radar (0 or pre_cut)
     bias_tensor: torch.Tensor | None = None     # [B, 1, 1, kv_pre_len] additive log-confinement bias
     prefill_4d_mask: torch.Tensor | None = None # [B, 1, pre_cut, pre_cut] additive isolation mask
+    mask_radar_with_bias: bool = False          # Apply bias_tensor before softmax inside radar (for Wavefront exclusion)
     radar_obs: dict[int, torch.Tensor] = field(default_factory=dict)  # layer -> [B, H_q, L_q, nb] float32
 
     def reset(self) -> None:
@@ -38,6 +39,7 @@ class LivingSDPAState:
         self.radar_q_offset = 0
         self.bias_tensor = None
         self.prefill_4d_mask = None
+        self.mask_radar_with_bias = False
         self.radar_obs = {}
 
 
@@ -145,6 +147,11 @@ def coherence_living_sdpa(
             elif L_r > 1:
                 aw = aw + build_rect_causal_mask(T_k - L_r, L_r, aw.dtype, aw.device)
             aw_f = aw.float()
+            if st.mask_radar_with_bias and st.bias_tensor is not None:
+                aw_f = aw_f.clone()
+                aw_f[:, :, :, : st.kv_pre_len] = aw_f[:, :, :, : st.kv_pre_len] + st.bias_tensor.to(
+                    device=aw_f.device, dtype=torch.float32
+                )
             lse = torch.logsumexp(aw_f, dim=-1, keepdim=True)
             aw_pre = aw_f[:, :, :, : st.kv_pre_len]
             obs_full = torch.full(
@@ -152,7 +159,8 @@ def coherence_living_sdpa(
             )
             idx = st.tok_to_block.view(B, 1, 1, st.kv_pre_len).expand(B, H_q, L_r, st.kv_pre_len)
             obs_full.scatter_reduce_(3, idx, aw_pre, reduce="amax", include_self=True)
-            st.radar_obs[lidx] = torch.exp(obs_full[:, :, :, 1:] - lse).detach()
+            probs = torch.exp(obs_full[:, :, :, 1:] - lse)
+            st.radar_obs[lidx] = torch.nan_to_num(probs, nan=0.0, posinf=0.0, neginf=0.0).detach()
 
     # 2. Additive mask composition (4D prefill isolation OR living confinement bias OR stock SDPA)
     em = attention_mask[:, :, :, :T_k] if attention_mask is not None else None

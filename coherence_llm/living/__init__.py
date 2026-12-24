@@ -1,6 +1,13 @@
 """Plug-and-play Living Coherence Reasoning & Clean-Desk Prefill Decontamination (`coherence_llm.living`)."""
 from __future__ import annotations
 
+from coherence_llm.living.anatomy_bands import (
+    BandDiscoveryReport,
+    build_retained_indices_with_seam,
+    discover_living_bands,
+    run_wavefront_clean_desk,
+    wavefront_relay_step,
+)
 from coherence_llm.living.controller import (
     LivingGenerationResult,
     LivingReasoningController,
@@ -27,6 +34,7 @@ from coherence_llm.living.kernels import (
     gen_update_frontier_hyst,
     gen_update_u_candidate,
     hill_gate,
+    layer_sinkfree_energy,
     margin_of,
     native_kernel_available,
     norm100,
@@ -52,6 +60,7 @@ __all__ = [
     "CLR_R",
     "EVICT_HARD",
     "LIVING_ATTN_IMPL_NAME",
+    "BandDiscoveryReport",
     "LivingCursorState",
     "LivingGenerationResult",
     "LivingReasoningConfig",
@@ -61,15 +70,18 @@ __all__ = [
     "build_prefill_isolation_4d_mask",
     "build_rect_causal_mask",
     "build_retained_indices",
+    "build_retained_indices_with_seam",
     "clr_step",
     "compact_prompt_ids",
     "compute_unicity_fusion",
     "delta_of_coupling",
     "deterministic_argmax",
+    "discover_living_bands",
     "ensure_living_sdpa_registered",
     "gen_update_frontier_hyst",
     "gen_update_u_candidate",
     "hill_gate",
+    "layer_sinkfree_energy",
     "margin_of",
     "native_kernel_available",
     "norm100",
@@ -77,6 +89,8 @@ __all__ = [
     "phase1_scan_python",
     "reset_living_sdpa_state",
     "run_clean_desk_decontam",
+    "run_wavefront_clean_desk",
     "sharpness",
     "tokenize_blocked_prompt",
+    "wavefront_relay_step",
 ]

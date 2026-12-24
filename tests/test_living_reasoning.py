@@ -10,6 +10,7 @@ from transformers import Qwen2Config, Qwen2ForCausalLM
 
 import coherence_llm
 from coherence_llm.living import (
+    BandDiscoveryReport,
     CLR_K0,
     CLR_R,
     LivingCursorState,
@@ -18,16 +19,21 @@ from coherence_llm.living import (
     attach_living_reasoning,
     bessel_i0_i1_ratio,
     build_prefill_isolation_4d_mask,
+    build_retained_indices_with_seam,
     clr_step,
     compact_prompt_ids,
     compute_unicity_fusion,
     delta_of_coupling,
+    discover_living_bands,
     gen_update_u_candidate,
     hill_gate,
+    layer_sinkfree_energy,
     native_kernel_available,
     phase1_scan,
     phase1_scan_python,
+    run_wavefront_clean_desk,
     sharpness,
+    wavefront_relay_step,
 )
 
 
@@ -224,3 +230,79 @@ def test_prefill_isolation_4d_mask_and_compaction() -> None:
     c_ids, ret = compact_prompt_ids(list(range(16)), spans, 12, {1})
     assert ret == [0, 1, 5, 6, 7, 8]
     assert c_ids == [0, 1, 5, 6, 7, 8, 12, 13, 14, 15]
+    # Clean-desk-only seam overlap stays clamped to [doc_start, pre_cut] and deduplicates
+    ret_seam = build_retained_indices_with_seam(spans, doc_start=2, pre_cut=12, hot_set={1}, seam_overlap=2)
+    assert ret_seam == [0, 1, 3, 4, 5, 6, 7, 8, 9, 10]
+    c_seam, r_seam = compact_prompt_ids(list(range(16)), spans, 12, {1}, doc_start=2, seam_overlap=2)
+    assert r_seam == ret_seam
+    assert c_seam == [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15]
+
+
+def test_temporal_q75_sink_neutralization_and_top2_heads() -> None:
+    """A persistent end-of-doc attention sink constant across query tokens must be neutralized
+    by temporal-q75 background subtraction while a transient sparse-head entity spike locks cleanly."""
+    H, Lp, nb = 8, 16, 10
+    obs = np.full((H, Lp, nb), 0.01, dtype=np.float32)
+    # Massive persistent attention sink on the last block (nb - 1) across ALL query tokens & heads
+    obs[:, :, nb - 1] = 0.85
+    # Transient entity lock on block 4 in just 2 sparse retrieval heads at query positions 6..7
+    obs[0:2, 6:8, 4] = 0.45
+
+    e_top2 = layer_sinkfree_energy(obs, head_agg="top2")
+    assert int(np.argmax(e_top2)) == 4
+    assert e_top2[4] > 0.0
+    assert e_top2[nb - 1] == 0.0
+
+    # Excluded segment must receive exact 0 energy
+    e_excl = layer_sinkfree_energy(obs, excluded={4}, head_agg="top2")
+    assert e_excl[4] == 0.0
+
+
+def test_discover_living_bands_and_wavefront_relay_on_tiny_qwen() -> None:
+    model = _tiny_qwen(seed=2026)
+    tok = _DummyTokenizer()
+    prev_impl = getattr(model.config, "_attn_implementation", None)
+
+    report = discover_living_bands(model, tok, k_q2=2, k_q3=2, head_agg="top2")
+    assert isinstance(report, BandDiscoveryReport)
+    assert report.num_layers == 8
+    assert len(report.q2_layers) >= 1 and all(0 <= l < 8 for l in report.q2_layers)
+    assert len(report.q3_layers) >= 1 and all(4 <= l < 8 for l in report.q3_layers)
+    assert getattr(model.config, "_attn_implementation", None) == prev_impl
+
+    cfg = LivingReasoningConfig.discover(model, tok, k_q2=2, k_q3=2)
+    assert cfg.q2_layers == report.q2_layers
+    assert cfg.q3_layers == report.q3_layers
+
+    # Verify wavefront_relay_step crops past_doc back to exact pre_cut (zero KV mutation)
+    ids = list(range(10, 60))
+    spans = [(4, 14), (14, 24), (24, 34), (34, 44)]
+    pre_cut = 44
+    full_t = torch.tensor([ids], dtype=torch.long)
+    with attach_living_reasoning(model):
+        past_doc = model(input_ids=full_t[:, :pre_cut], use_cache=True).past_key_values
+        cands1, _ = wavefront_relay_step(
+            model, past_doc, full_t[:, pre_cut:], spans, pre_cut, cfg.q2_layers, excluded=set(), top_k=1
+        )
+        assert len(cands1) == 1
+        assert int(past_doc.layers[0].keys.shape[2]) == pre_cut
+        cands2, _ = wavefront_relay_step(
+            model, past_doc, full_t[:, 4:14], spans, pre_cut, cfg.q2_layers, excluded={cands1[0]}, top_k=2
+        )
+        assert cands1[0] not in cands2
+        assert int(past_doc.layers[0].keys.shape[2]) == pre_cut
+
+    # Verify end-to-end clean-desk wavefront relay with seam_overlap=0 vs seam_overlap=3
+    r0 = run_wavefront_clean_desk(
+        model, tok, ids, spans, doc_start=4, pre_cut=pre_cut, q2_layers=cfg.q2_layers,
+        n_hops=2, wave2_branch=1, seam_overlap=0, max_new_tokens=4,
+    )
+    r3 = run_wavefront_clean_desk(
+        model, tok, ids, spans, doc_start=4, pre_cut=pre_cut, q2_layers=cfg.q2_layers,
+        n_hops=2, wave2_branch=1, seam_overlap=3, max_new_tokens=4,
+    )
+    assert r0["selected_segments"] == r3["selected_segments"]
+    assert r3["retained_doc_tokens"] >= r0["retained_doc_tokens"]
+    assert getattr(model.config, "_attn_implementation", None) == prev_impl
+    assert coherence_llm.discover_living_bands is discover_living_bands
+    assert coherence_llm.run_wavefront_clean_desk is run_wavefront_clean_desk

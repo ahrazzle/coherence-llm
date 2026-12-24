@@ -69,6 +69,29 @@ class LivingReasoningConfig:
             raise ValueError("Could not determine num_hidden_layers from model.config")
         return cls.from_num_layers(num_layers, **kwargs)
 
+    @classmethod
+    def discover(
+        cls,
+        model: Any,
+        tokenizer: Any,
+        *,
+        k_q2: int = 4,
+        k_q3: int = 6,
+        head_agg: str = "top2",
+        **kwargs: Any,
+    ) -> "LivingReasoningConfig":
+        """Run 1-time task-disjoint geometric anatomy discovery to locate sparse Q2/Q3 bands."""
+        from coherence_llm.living.anatomy_bands import discover_living_bands
+
+        report = discover_living_bands(
+            model, tokenizer, k_q2=k_q2, k_q3=k_q3, head_agg=head_agg
+        )
+        return cls(
+            q2_layers=tuple(report.q2_layers),
+            q3_layers=tuple(report.q3_layers),
+            **kwargs,
+        )
+
 
 # ==============================================================================
 # PURE-PYTHON EXACT REFERENCE KERNELS
@@ -173,6 +196,71 @@ def expand_pad(cores: set[int], nb: int, pad: int) -> set[int]:
             if 0 <= p + dp < nb:
                 out.add(p + dp)
     return out
+
+
+def layer_sinkfree_energy(
+    obs_l: np.ndarray,
+    excluded: set[int] | None = None,
+    *,
+    head_agg: str = "top2",
+    pad: int = 0,
+) -> np.ndarray:
+    """Temporal-quantile (`q75`) sink-free `sharpness^4` block energy for ONE layer `[H, Lp, nb]`.
+
+    Subtracting the per-head, per-block 75th percentile across query tokens cancels persistent
+    attention sinks (e.g., end-of-document recency sinks) while preserving transient entity
+    resonance spikes. Sparse `top2` head aggregation prevents dilution in deeper/wider stacks.
+    """
+    arr = np.nan_to_num(np.asarray(obs_l, dtype=np.float32), nan=0.0, posinf=0.0, neginf=0.0)
+    if arr.ndim != 3:
+        raise ValueError(f"Expected obs_l shape [H, Lp, nb], got {arr.shape}")
+    H, Lp, nb = arr.shape
+    excluded = excluded or set()
+    if nb == 0 or Lp == 0 or H == 0:
+        return np.zeros(nb, dtype=np.float64)
+
+    bg = np.percentile(arr, 75.0, axis=1, keepdims=True) if Lp >= 4 else arr[:, :1, :]
+    delta = np.maximum(0.0, arr - bg)
+    if head_agg == "max":
+        ev_u = delta.max(axis=0)
+    elif head_agg == "top2":
+        k = min(2, H)
+        ev_u = np.partition(delta, H - k, axis=0)[H - k :].mean(axis=0)
+    elif head_agg == "mean":
+        ev_u = delta.mean(axis=0)
+    else:
+        raise ValueError(f"Unsupported head_agg={head_agg!r}; expected 'top2', 'max', or 'mean'")
+
+    energy = np.zeros(nb, dtype=np.float64)
+    avail = np.ones(nb, dtype=bool)
+    for ex in excluded:
+        if 0 <= ex < nb:
+            avail[ex] = False
+    if not avail.any():
+        return energy
+
+    for u in range(Lp):
+        v = ev_u[u]
+        mn = float(v[avail].min())
+        c = np.where(avail, np.maximum(0.0, v - mn), 0.0)
+        mc = float(c.max())
+        if mc <= 1e-12:
+            continue
+        p_star = int(np.argmax(c))
+        if pad == 0:
+            tmp = c.copy()
+            tmp[p_star] = -1.0
+            second = float(tmp.max()) if nb > 1 else 0.0
+        else:
+            mask = np.abs(np.arange(nb) - p_star) > pad
+            second = float(c[mask].max()) if mask.any() else 0.0
+        sh = max(0.0, min(1.0, (mc - second) / (mc + 1e-12)))
+        g = sh**4
+        eff = mc * g
+        act = (eff * eff) / (eff * eff + 0.015**2) if eff > 0.0 else 0.0
+        if act > 0.0:
+            energy += act * g * c
+    return energy
 
 
 def compute_unicity_fusion(
