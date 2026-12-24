@@ -172,6 +172,103 @@ class LivingReadWriteFoldCore:
         )
         return pid
 
+    def patch_consolidation(
+        self,
+        old_shortcut_pid: int,
+        revision_pid: int,
+        patched_text: str,
+        session: int,
+        certainty: float,
+        *,
+        tau_write: float = 0.25,
+        sleep_revision: bool = True,
+        relax_steps: int = 12,
+        metadata: dict[str, Any] | None = None,
+    ) -> int | None:
+        """In-place certainty-gated shortcut patching on a live contradiction.
+
+        When an incoming `revision_pid` supersedes an existing consolidated shortcut
+        `old_shortcut_pid` in mirror-symmetric deliberation, writes a fresh patched shortcut
+        (`v2`) to hot memory with boosted CLR coupling, inherits the original upstream
+        provenance plus `(old_shortcut_pid, revision_pid)`, cools `old_shortcut_pid` (and
+        any downstream shortcuts descended from it) into `cold_audit`, and optionally sleeps
+        the absorbed `revision_pid` into `cold_audit` so 1-hop unicity stays sharp.
+        """
+        cert = float(certainty)
+        if cert < float(tau_write):
+            self.write_events.append(
+                {
+                    "session": int(session),
+                    "kind": "patch",
+                    "accepted": False,
+                    "old_shortcut_pid": int(old_shortcut_pid),
+                    "revision_pid": int(revision_pid),
+                    "certainty": round(cert, 4),
+                }
+            )
+            return None
+        if not (0 <= int(old_shortcut_pid) < len(self.pages)):
+            raise IndexError(f"Invalid old_shortcut_pid: {old_shortcut_pid}")
+        if not (0 <= int(revision_pid) < len(self.pages)):
+            raise IndexError(f"Invalid revision_pid: {revision_pid}")
+
+        old_pg = self.pages[int(old_shortcut_pid)]
+        # Cool old shortcut + any stale descendants BEFORE creating the new patched page
+        cooled = self.cool_superseded_and_dependents(
+            {int(old_shortcut_pid)}, session=session, relax_steps=relax_steps
+        )
+        # Preserve full audit lineage (upstream raw sources + superseded v1 + superseding revision)
+        lineage = tuple(
+            dict.fromkeys([*old_pg.source_pages, int(old_shortcut_pid), int(revision_pid)])
+        )
+        pid = len(self.pages)
+        k_new = clr_step(
+            [self.k_hot], [1.0], eta=self.clr_eta, r=self.clr_r, k_max=self.clr_k_max
+        )[0]
+        self.pages.append(
+            LivingFoldPage(
+                page_id=pid,
+                session=int(session),
+                text=patched_text,
+                K=k_new,
+                kind="consolidated",
+                source_pages=lineage,
+                tier="hot",
+                certainty=cert,
+                metadata={
+                    "patched_from": int(old_shortcut_pid),
+                    "revision_pid": int(revision_pid),
+                    **dict(metadata or {}),
+                },
+            )
+        )
+        slept_rev = False
+        if sleep_revision and self.pages[int(revision_pid)].tier == "hot":
+            k_val = self.pages[int(revision_pid)].K
+            for _ in range(max(1, int(relax_steps))):
+                k_val = clr_step(
+                    [k_val], [0.0], eta=self.clr_eta, r=self.clr_r, k_max=self.clr_k_max
+                )[0]
+            self.pages[int(revision_pid)].K = k_val
+            if self.pages[int(revision_pid)].K < self.k_cold_threshold:
+                self.pages[int(revision_pid)].tier = "cold_audit"
+                slept_rev = True
+
+        self.write_events.append(
+            {
+                "session": int(session),
+                "kind": "patch",
+                "accepted": True,
+                "page_id": pid,
+                "old_shortcut_pid": int(old_shortcut_pid),
+                "revision_pid": int(revision_pid),
+                "cooled_pages": cooled,
+                "slept_revision": slept_rev,
+                "certainty": round(cert, 4),
+            }
+        )
+        return pid
+
     def wake_pages(self, pids: set[int] | list[int]) -> list[int]:
         """Provenance Unfold: re-awaken cold_audit source pages back to hot working memory."""
         woken: list[int] = []

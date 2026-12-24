@@ -404,3 +404,28 @@ def test_living_readwrite_foldcore_certainty_gate_and_provenance_cooling() -> No
     assert fc2.pages[p_deep].source_pages == (p_short, p_s2)
     assert coherence_llm.LivingReadWriteFoldCore is LivingReadWriteFoldCore
     assert coherence_llm.LivingFoldPage is LivingFoldPage
+
+    # In-place shortcut patching on live contradiction: promotes v2, cools v1 + revision, keeps cold audit!
+    fc_p = LivingReadWriteFoldCore(k_init=1.6, k_hot=2.4, k_cold_threshold=0.35)
+    a0 = fc_p.ingest_page("Project A -> Director B", session=1)
+    a1 = fc_p.ingest_page("Director B -> Port C", session=1)
+    a2 = fc_p.ingest_page("Port C -> Code OLD-1", session=1)
+    s1 = fc_p.write_consolidation(
+        "Consolidated Project A: Director B | Port C | Code OLD-1",
+        session=1, source_pages=(a0, a1, a2), certainty=0.85, sleep_sources=True,
+    )
+    assert s1 is not None
+    rev = fc_p.ingest_page("Superseding directive: Port C -> Code NEW-2", session=2, kind="revision")
+    # Low-certainty patch must be rejected without touching s1
+    assert fc_p.patch_consolidation(s1, rev, "bad patch", session=2, certainty=0.10, tau_write=0.25) is None
+    assert fc_p.pages[s1].tier == "hot"
+    # High-certainty patch promotes s2 to hot, cools s1 + rev into cold_audit, preserves lineage!
+    s2 = fc_p.patch_consolidation(
+        s1, rev, "Consolidated Project A: Director B | Port C | Code NEW-2",
+        session=2, certainty=0.90, tau_write=0.25, sleep_revision=True,
+    )
+    assert s2 is not None
+    assert {p.page_id for p in fc_p.hot_pages()} == {s2}
+    assert {p.page_id for p in fc_p.cold_audit_pages()} == {a0, a1, a2, s1, rev}
+    assert s1 in fc_p.pages[s2].source_pages and rev in fc_p.pages[s2].source_pages
+    assert "OLD-1" in " ".join(p.text for p in fc_p.cold_audit_pages())
