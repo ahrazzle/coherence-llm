@@ -358,19 +358,36 @@ def test_living_readwrite_foldcore_certainty_gate_and_provenance_cooling() -> No
     assert rej is None
     assert len(fc.hot_pages()) == 3
 
-    # High-certainty clean-desk deduction MUST be accepted with boosted CLR coupling K > k_init
+    # High-certainty clean-desk Sleep Consolidation accepts shortcut AND sleeps raw sources [p0,p1,p2]!
     p_short = fc.write_consolidation(
-        "Consolidated: Project A -> Code OLD-1", session=1, source_pages=(p0, p1, p2), certainty=0.80, tau_write=0.25
+        "Consolidated: Project A -> Code OLD-1",
+        session=1,
+        source_pages=(p0, p1, p2),
+        certainty=0.80,
+        tau_write=0.25,
+        sleep_sources=True,
     )
     assert p_short == 3
     assert fc.pages[p_short].K > fc.k_init
+    assert {p.page_id for p in fc.hot_pages()} == {p_short}
+    assert {p.page_id for p in fc.cold_audit_pages()} == {p0, p1, p2}
 
-    # Transitive 2nd-level consolidation built on top of `p_short`
+    # Transitive 2nd-level consolidation built on top of `p_short` (keep sources hot to test cascade)
     p_s2 = fc.ingest_page("Code OLD-1 -> Locker L9", session=2)
     p_deep = fc.write_consolidation(
-        "Consolidated: Project A -> Locker L9", session=2, source_pages=(p_short, p_s2), certainty=0.90, tau_write=0.25
+        "Consolidated: Project A -> Locker L9",
+        session=2,
+        source_pages=(p_short, p_s2),
+        certainty=0.90,
+        tau_write=0.25,
+        sleep_sources=False,
     )
     assert p_deep == 5
+
+    # Provenance Unfold: wake [p0, p1, p2] cleanly back into hot memory when a contradiction hits!
+    woken = fc.wake_pages([p0, p1, p2])
+    assert woken == [p0, p1, p2]
+    assert {p.page_id for p in fc.hot_pages()} == {p0, p1, p2, p_short, p_s2, p_deep}
 
     # Session 3 superseding revision cools `p2` AND transitively cools `p_short` and `p_deep`,
     # WITHOUT touching unrelated `p0`, `p1`, `p_s2`, and NEVER deletes cooled pages!

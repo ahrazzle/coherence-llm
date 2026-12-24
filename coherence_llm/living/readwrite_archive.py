@@ -115,9 +115,14 @@ class LivingReadWriteFoldCore:
         certainty: float,
         *,
         tau_write: float = 0.25,
+        sleep_sources: bool = True,
+        relax_steps: int = 12,
         metadata: dict[str, Any] | None = None,
     ) -> int | None:
-        """Certainty-gated write-back of a verified clean-desk consolidation page."""
+        """Certainty-gated Sleep Consolidation: write a verified clean-desk shortcut page to hot
+        memory and (when `sleep_sources=True`) cool absorbed raw episodic `source_pages` via
+        literal CLR decay into `cold_audit` (shrinking hot memory and preventing unicity
+        collisions while preserving complete audit/unfold provenance)."""
         cert = float(certainty)
         if cert < float(tau_write):
             self.write_events.append(
@@ -142,16 +147,41 @@ class LivingReadWriteFoldCore:
                 metadata=dict(metadata or {}),
             )
         )
+        slept_ids: list[int] = []
+        if sleep_sources and src_tuple:
+            for spid in src_tuple:
+                if 0 <= spid < len(self.pages) and self.pages[spid].tier == "hot":
+                    k_val = self.pages[spid].K
+                    for _ in range(max(1, int(relax_steps))):
+                        k_val = clr_step(
+                            [k_val], [0.0], eta=self.clr_eta, r=self.clr_r, k_max=self.clr_k_max
+                        )[0]
+                    self.pages[spid].K = k_val
+                    if self.pages[spid].K < self.k_cold_threshold:
+                        self.pages[spid].tier = "cold_audit"
+                    slept_ids.append(spid)
         self.write_events.append(
             {
                 "session": int(session),
                 "accepted": True,
                 "page_id": pid,
                 "source_pages": list(src_tuple),
+                "slept_sources": slept_ids,
                 "certainty": round(cert, 4),
             }
         )
         return pid
+
+    def wake_pages(self, pids: set[int] | list[int]) -> list[int]:
+        """Provenance Unfold: re-awaken cold_audit source pages back to hot working memory."""
+        woken: list[int] = []
+        for pid in sorted(set(int(x) for x in pids)):
+            if 0 <= pid < len(self.pages):
+                pg = self.pages[pid]
+                pg.K = self.k_init
+                pg.tier = "hot"
+                woken.append(pid)
+        return woken
 
     def cool_superseded_and_dependents(
         self, superseded_pids: set[int] | list[int], session: int, *, relax_steps: int = 12
