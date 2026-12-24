@@ -863,31 +863,47 @@ _MOUTH_ACT_PROMPTS: dict[str, str] = {
 
 _PROSE_EAR_SYSTEM_PROMPT = (
     "You are a strictly stateless semantic parser for messy open-form human prose and conversation.\n"
-    "Output ONLY one compact JSON array on a single line (with NO markdown or explanation).\n"
-    "Ignore greetings, filler, jokes, apologies, and small talk. NEVER answer questions yourself and NEVER "
-    "invent words not present in the message.\n"
-    "Extract EVERY concrete fact, update, question, route request, or context switch in order as objects inside the JSON array:\n"
-    '- Fact / link / transfer / correction stated in prose: {"intent":"TEACH","subject":"<Entity>","object":"<Target>"}\n'
-    '- Question about one entity (ignore guesses/lures inside the question; extract ONLY the asked entity): {"intent":"ASK","subject":"<Entity>"}\n'
-    '- Route / travel / path question from A to B: {"intent":"PLAN","start":"<A>","goal":"<B>"}\n'
-    '- Operating mode / situation change: {"intent":"CONTEXT","situation":"<Mode>"}\n'
-    "- Pure small talk / thanks / greetings with NO facts and NO questions: output []\n"
+    "Output ONE JSON object per line (no markdown, no explanations, no prose). If there are zero facts and zero "
+    "questions (pure small talk only), output ONLY the single word: NONE\n"
+    "Ignore filler, jokes, apologies, and greetings. NEVER answer questions yourself and NEVER invent entities "
+    "not present in the message.\n"
+    "Allowed JSON object formats (exact double quotes and curly braces):\n"
+    '{"intent": "TEACH", "subject": "EntityA", "object": "EntityB"}\n'
+    '{"intent": "ASK", "subject": "EntityA"}\n'
+    '{"intent": "PLAN", "start": "EntityA", "goal": "EntityB"}\n'
+    '{"intent": "CONTEXT", "situation": "ModeName"}\n'
     "Examples:\n"
     'Input: Hey sorry I am late! Quick update: Mira moved to East Wing, and East Wing connects straight to Lab Nine.\n'
-    'Output: [{"intent":"TEACH","subject":"Mira","object":"East Wing"},{"intent":"TEACH","subject":"East Wing","object":"Lab Nine"}]\n'
-    'Input: Oh wait, Lab Nine now links to Roof Deck. By the way, how do we get from East Wing to Roof Deck?\n'
-    'Output: [{"intent":"TEACH","subject":"Lab Nine","object":"Roof Deck"},{"intent":"PLAN","start":"East Wing","goal":"Roof Deck"}]\n'
-    'Input: Wait a sec, where did Mira end up again? Was she in Basement or somewhere else?\n'
-    'Output: [{"intent":"ASK","subject":"Mira"}]\n'
+    'Output:\n'
+    '{"intent": "TEACH", "subject": "Mira", "object": "East Wing"}\n'
+    '{"intent": "TEACH", "subject": "East Wing", "object": "Lab Nine"}\n'
     'Input: Haha awesome, thanks so much! Hope your afternoon is going great.\n'
-    "Output: []"
+    'Output:\n'
+    'NONE\n'
+    'Input: Wait a sec, where did Mira end up again? Was she in Basement or somewhere else?\n'
+    'Output:\n'
+    '{"intent": "ASK", "subject": "Mira"}\n'
+    'Input: Oh wait, Lab Nine now links to Roof Deck. By the way, how do we get from East Wing to Roof Deck?\n'
+    'Output:\n'
+    '{"intent": "TEACH", "subject": "Lab Nine", "object": "Roof Deck"}\n'
+    '{"intent": "PLAN", "start": "East Wing", "goal": "Roof Deck"}'
 )
 
 _PROSE_MOUTH_CHAT_PROMPT = (
     "You are the friendly, stateless voice interface of a pure-physics Living Mind core. "
-    "The user just made casual small talk with no facts to learn and no questions to answer. "
-    "Reply briefly and warmly in one natural conversational sentence without inventing or claiming any facts."
+    "The user just made brief casual small talk with no facts to store and no questions to answer. "
+    "Reply with one short, warm, polite acknowledgement only. "
+    "STRICT RULE: NEVER answer trivia, NEVER name cities or places, and NEVER state or invent any facts."
 )
+
+_QUESTION_GUARD_RE = re.compile(
+    r"(\?|\b(?:what|where|who|which|when|why|how)\b)",
+    flags=re.IGNORECASE,
+)
+
+
+def _looks_like_question(text: str) -> bool:
+    return bool(_QUESTION_GUARD_RE.search(text.strip()))
 
 _PROSE_MOUTH_MULTI_PROMPT = (
     "You are the stateless conversational voice of a pure-physics Living Mind core. "
@@ -901,31 +917,87 @@ _PROSE_MOUTH_MULTI_PROMPT = (
 
 
 def _extract_json_array(text: str) -> list[dict[str, Any]] | None:
+    """Parse JSON array, line-delimited JSON objects (JSONL), or explicit NONE/[] from Ear output.
+
+    Returns:
+      - `[]` ONLY when the Ear explicitly signaled empty/NONE (`[]` or `NONE`).
+      - `[dict, ...]` when one or more valid JSON objects were extracted.
+      - `None` on genuine parse failure (caller MUST fail closed into HOLD — never CHAT!).
+    """
     cleaned = text.strip()
     if cleaned.startswith("```"):
         cleaned = re.sub(r"^```[a-zA-Z]*\s*", "", cleaned)
         cleaned = re.sub(r"\s*```$", "", cleaned)
-    start_arr = cleaned.find("[")
+    cleaned = cleaned.strip()
+    if not cleaned:
+        return None
+    if cleaned.upper() in ("NONE", "NONE.", "[]"):
+        return []
+
+    # Repair single-char `"),` / `")]` brace typo occasionally emitted by BPE tokenizers
+    repaired = re.sub(r'"\)\s*([,\]\n]|$)', r'"}\1', cleaned)
+
+    start_arr = repaired.find("[")
     if start_arr >= 0:
         depth = 0
-        for idx in range(start_arr, len(cleaned)):
-            ch = cleaned[idx]
+        for idx in range(start_arr, len(repaired)):
+            ch = repaired[idx]
             if ch == "[":
                 depth += 1
             elif ch == "]":
                 depth -= 1
                 if depth == 0:
-                    frag = cleaned[start_arr : idx + 1]
+                    frag = repaired[start_arr : idx + 1]
                     try:
                         arr = json.loads(frag)
                         if isinstance(arr, list):
                             return [x for x in arr if isinstance(x, dict)]
                     except json.JSONDecodeError:
                         break
-    obj = _extract_first_json_object(cleaned)
-    if obj is not None:
-        return [obj]
-    return None
+
+    # Scan for one or more sequential top-level `{...}` JSON objects (JSONL or concatenated)
+    objs: list[dict[str, Any]] = []
+    pos = 0
+    n = len(repaired)
+    while pos < n:
+        st = repaired.find("{", pos)
+        if st < 0:
+            break
+        depth = 0
+        in_str = False
+        esc = False
+        end_idx = -1
+        for idx in range(st, n):
+            ch = repaired[idx]
+            if esc:
+                esc = False
+                continue
+            if ch == "\\" and in_str:
+                esc = True
+                continue
+            if ch == '"':
+                in_str = not in_str
+                continue
+            if not in_str:
+                if ch == "{":
+                    depth += 1
+                elif ch == "}":
+                    depth -= 1
+                    if depth == 0:
+                        end_idx = idx
+                        break
+        if end_idx < 0:
+            break
+        frag = repaired[st : end_idx + 1]
+        try:
+            obj = json.loads(frag)
+            if isinstance(obj, dict):
+                objs.append(obj)
+        except json.JSONDecodeError:
+            pass
+        pos = end_idx + 1
+
+    return objs if objs else None
 
 
 def _dict_to_core_intent(obj: dict[str, Any], raw: str) -> CoreIntent | None:
@@ -1122,8 +1194,14 @@ class FrozenHFLanguageShell:
         """Causal control: run the exact same stateless shell with NO Living Mind core attached."""
         return self._run_stateless_chat(_NOCORE_SYSTEM_PROMPT, user_text.strip(), self._max_mouth_tokens)
 
-    def parse_prose_turn(self, user_text: str, *, max_new_tokens: int = 160) -> list[CoreIntent]:
-        """Stateless Ear for messy multi-sentence prose & conversation (returns 0..N atomic intents)."""
+    def parse_prose_turn(self, user_text: str, *, max_new_tokens: int = 200) -> list[CoreIntent]:
+        """Stateless Ear for messy multi-sentence prose & conversation (returns 0..N atomic intents).
+
+        Fail-closed guarantee:
+          - Valid explicit `NONE`/`[]` returns `[]` (pure small talk ONLY when text is not a question).
+          - Malformed/unparseable Ear output returns `[CoreIntent("UNKNOWN", ...)]` so `step_prose`
+            fails closed into `HOLD` instead of ever falling through into unconstrained `CHAT`!
+        """
         raw = self._run_stateless_chat(
             _PROSE_EAR_SYSTEM_PROMPT,
             f"Input: {user_text.strip()}\nOutput:",
@@ -1131,12 +1209,14 @@ class FrozenHFLanguageShell:
         )
         items = _extract_json_array(raw)
         if items is None:
-            return []
+            return [CoreIntent("UNKNOWN", raw_output=raw)]
         out: list[CoreIntent] = []
         for obj in items:
             ci = _dict_to_core_intent(obj, raw)
             if ci is not None:
                 out.append(ci)
+        if items and not out:
+            return [CoreIntent("UNKNOWN", raw_output=raw)]
         return out
 
     def verbalize_turn_verdicts(
@@ -1327,6 +1407,20 @@ class DetachableLivingMindSession:
         t1 = time.perf_counter()
         verdicts: list[CoreVerdict] = []
         any_write_executed = False
+        # FAIL-CLOSED QUESTION GUARD: if the user asked a question (`?`/wh-word) and the Ear
+        # emitted 0 intents, NEVER route to unconstrained CHAT — force epistemic HOLD!
+        if (not intents) and _looks_like_question(user_text):
+            verdicts.append(
+                CoreVerdict(
+                    act="HOLD",
+                    held=True,
+                    core_backend=self.core.backend_name,
+                    state_digest=dig_before,
+                    query_subject="that question",
+                    cut_mask=int(read_cut_mask),
+                    detail="unparsed_question_fail_closed",
+                )
+            )
         for intent in intents:
             if (not allow_writes) and intent.intent in ("TEACH", "CONTEXT"):
                 verdicts.append(

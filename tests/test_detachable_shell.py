@@ -103,6 +103,13 @@ def test_clr_core_detach_hotswap_and_zero_bit_read_invariance() -> None:
     assert r_chat.intents == () and r_chat.verdicts == ()
     assert r_chat.digest_before == dig_after_e == r_chat.digest_after
 
+    # Fail-closed question guard: an unparsed question MUST emit HOLD (never fall through to CHAT!)
+    r_q_failclosed = sess.step_prose("Wait, what is the capital of Australia?")
+    assert len(r_q_failclosed.verdicts) == 1
+    assert r_q_failclosed.verdicts[0].act == "HOLD" and r_q_failclosed.verdicts[0].held is True
+    assert r_q_failclosed.verdicts[0].detail == "unparsed_question_fail_closed"
+    assert r_q_failclosed.digest_before == dig_after_e == r_q_failclosed.digest_after
+
 
 def test_u9_compiled_core_bridge_if_available() -> None:
     u9_root = os.environ.get("COHERENCE_CORE_U9_ROOT")
