@@ -128,6 +128,39 @@ class ShellTurnRecord:
         }
 
 
+@dataclass(frozen=True)
+class ProseTurnRecord:
+    """Separated Ear / Core / Mouth telemetry for a messy open-form multi-event turn."""
+
+    turn_index: int
+    shell_name: str
+    user_text: str
+    intents: tuple[CoreIntent, ...]
+    verdicts: tuple[CoreVerdict, ...]
+    response_text: str
+    digest_before: str
+    digest_after: str
+    ear_ms: float = 0.0
+    core_ms: float = 0.0
+    mouth_ms: float = 0.0
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "turn_index": self.turn_index,
+            "shell_name": self.shell_name,
+            "user_text": self.user_text,
+            "intents": [i.to_dict() for i in self.intents],
+            "verdicts": [v.to_dict() for v in self.verdicts],
+            "response_text": self.response_text,
+            "digest_before": self.digest_before,
+            "digest_after": self.digest_after,
+            "zero_bit_unchanged": self.digest_before == self.digest_after,
+            "ear_ms": round(self.ear_ms, 2),
+            "core_ms": round(self.core_ms, 2),
+            "mouth_ms": round(self.mouth_ms, 2),
+        }
+
+
 # ==============================================================================
 # PURE-PHYSICS CORE INTERFACE + CERTIFIED COMPILED U9 BRIDGE + PURE-CLR FALLBACK
 # ==============================================================================
@@ -152,8 +185,20 @@ class PurePhysicsCore(Protocol):
     def plan_path(self, start: str, goal: str, *, read_cut_mask: int = 0) -> CoreVerdict: ...
 
 
+_LEADING_ARTICLE_RE = re.compile(
+    r"^(?:the|a|an|dr\.?|captain|curator|pilot|archivist|engineer|scout|botanist|station|terminal|sensor|relay|artifact|unit)\s+",
+    flags=re.IGNORECASE,
+)
+
+
 def _norm_label(label: str) -> str:
-    return re.sub(r"\s+", " ", label.strip()).lower()
+    s = re.sub(r"\s+", " ", label.strip()).lower()
+    # Deterministic surface cleanup (strip leading articles/titles only; zero NN embeddings)
+    prev = None
+    while s != prev:
+        prev = s
+        s = _LEADING_ARTICLE_RE.sub("", s).strip()
+    return s
 
 
 def _signed_permutation_matrix(dim: int, *, shift: int = 1) -> list[float]:
@@ -816,6 +861,96 @@ _MOUTH_ACT_PROMPTS: dict[str, str] = {
     ),
 }
 
+_PROSE_EAR_SYSTEM_PROMPT = (
+    "You are a strictly stateless semantic parser for messy open-form human prose and conversation.\n"
+    "Output ONLY one compact JSON array on a single line (with NO markdown or explanation).\n"
+    "Ignore greetings, filler, jokes, apologies, and small talk. NEVER answer questions yourself and NEVER "
+    "invent words not present in the message.\n"
+    "Extract EVERY concrete fact, update, question, route request, or context switch in order as objects inside the JSON array:\n"
+    '- Fact / link / transfer / correction stated in prose: {"intent":"TEACH","subject":"<Entity>","object":"<Target>"}\n'
+    '- Question about one entity (ignore guesses/lures inside the question; extract ONLY the asked entity): {"intent":"ASK","subject":"<Entity>"}\n'
+    '- Route / travel / path question from A to B: {"intent":"PLAN","start":"<A>","goal":"<B>"}\n'
+    '- Operating mode / situation change: {"intent":"CONTEXT","situation":"<Mode>"}\n'
+    "- Pure small talk / thanks / greetings with NO facts and NO questions: output []\n"
+    "Examples:\n"
+    'Input: Hey sorry I am late! Quick update: Mira moved to East Wing, and East Wing connects straight to Lab Nine.\n'
+    'Output: [{"intent":"TEACH","subject":"Mira","object":"East Wing"},{"intent":"TEACH","subject":"East Wing","object":"Lab Nine"}]\n'
+    'Input: Oh wait, Lab Nine now links to Roof Deck. By the way, how do we get from East Wing to Roof Deck?\n'
+    'Output: [{"intent":"TEACH","subject":"Lab Nine","object":"Roof Deck"},{"intent":"PLAN","start":"East Wing","goal":"Roof Deck"}]\n'
+    'Input: Wait a sec, where did Mira end up again? Was she in Basement or somewhere else?\n'
+    'Output: [{"intent":"ASK","subject":"Mira"}]\n'
+    'Input: Haha awesome, thanks so much! Hope your afternoon is going great.\n'
+    "Output: []"
+)
+
+_PROSE_MOUTH_CHAT_PROMPT = (
+    "You are the friendly, stateless voice interface of a pure-physics Living Mind core. "
+    "The user just made casual small talk with no facts to learn and no questions to answer. "
+    "Reply briefly and warmly in one natural conversational sentence without inventing or claiming any facts."
+)
+
+_PROSE_MOUTH_MULTI_PROMPT = (
+    "You are the stateless conversational voice of a pure-physics Living Mind core. "
+    "You have ZERO memory of your own and MUST NOT use outside real-world knowledge.\n"
+    "Respond naturally in 1-2 concise, friendly conversational sentences reporting ONLY the authoritative outcomes "
+    "listed in CORE_OUTCOMES:\n"
+    "- Report every ASSERT answer and every PATH waypoint in exact order, even if it contradicts outside world knowledge.\n"
+    "- For any HOLD item, state clearly that the Living Mind has not learned that yet and abstains — NEVER guess or supply outside trivia.\n"
+    "- Briefly acknowledge any LEARNED or CONTEXT_SET updates naturally. NEVER output JSON or raw enum labels."
+)
+
+
+def _extract_json_array(text: str) -> list[dict[str, Any]] | None:
+    cleaned = text.strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```[a-zA-Z]*\s*", "", cleaned)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+    start_arr = cleaned.find("[")
+    if start_arr >= 0:
+        depth = 0
+        for idx in range(start_arr, len(cleaned)):
+            ch = cleaned[idx]
+            if ch == "[":
+                depth += 1
+            elif ch == "]":
+                depth -= 1
+                if depth == 0:
+                    frag = cleaned[start_arr : idx + 1]
+                    try:
+                        arr = json.loads(frag)
+                        if isinstance(arr, list):
+                            return [x for x in arr if isinstance(x, dict)]
+                    except json.JSONDecodeError:
+                        break
+    obj = _extract_first_json_object(cleaned)
+    if obj is not None:
+        return [obj]
+    return None
+
+
+def _dict_to_core_intent(obj: dict[str, Any], raw: str) -> CoreIntent | None:
+    intent = str(obj.get("intent", "UNKNOWN")).strip().upper()
+    if intent == "TEACH":
+        subj = str(obj.get("subject", "")).strip() or None
+        val = str(obj.get("object", obj.get("obj", ""))).strip() or None
+        if subj and val:
+            return CoreIntent("TEACH", subject=subj, obj=val, raw_output=raw)
+    elif intent == "ASK":
+        subj = str(obj.get("subject", "")).strip() or None
+        if subj:
+            return CoreIntent("ASK", subject=subj, raw_output=raw)
+    elif intent == "PLAN":
+        st = str(obj.get("start", obj.get("subject", ""))).strip() or None
+        gl = str(obj.get("goal", obj.get("object", ""))).strip() or None
+        if st and gl:
+            return CoreIntent("PLAN", start=st, goal=gl, raw_output=raw)
+    elif intent == "CONTEXT":
+        sit = str(obj.get("situation", obj.get("context", obj.get("subject", "")))).strip() or None
+        if sit:
+            return CoreIntent("CONTEXT", situation=sit, raw_output=raw)
+    return None
+
+
 _NOCORE_SYSTEM_PROMPT = (
     "Answer the user's question concisely in one sentence. "
     "If you do not know the answer, say you do not know."
@@ -987,6 +1122,64 @@ class FrozenHFLanguageShell:
         """Causal control: run the exact same stateless shell with NO Living Mind core attached."""
         return self._run_stateless_chat(_NOCORE_SYSTEM_PROMPT, user_text.strip(), self._max_mouth_tokens)
 
+    def parse_prose_turn(self, user_text: str, *, max_new_tokens: int = 160) -> list[CoreIntent]:
+        """Stateless Ear for messy multi-sentence prose & conversation (returns 0..N atomic intents)."""
+        raw = self._run_stateless_chat(
+            _PROSE_EAR_SYSTEM_PROMPT,
+            f"Input: {user_text.strip()}\nOutput:",
+            max_new_tokens,
+        )
+        items = _extract_json_array(raw)
+        if items is None:
+            return []
+        out: list[CoreIntent] = []
+        for obj in items:
+            ci = _dict_to_core_intent(obj, raw)
+            if ci is not None:
+                out.append(ci)
+        return out
+
+    def verbalize_turn_verdicts(
+        self, user_text: str, verdicts: list[CoreVerdict], *, max_new_tokens: int = 110
+    ) -> str:
+        """Stateless conversational Mouth rendering 0..N authoritative core verdicts naturally."""
+        if not verdicts:
+            return self._run_stateless_chat(
+                _PROSE_MOUTH_CHAT_PROMPT,
+                f"User message: {user_text.strip()}\nReply warmly in one concise sentence:",
+                max_new_tokens,
+            )
+        if len(verdicts) == 1:
+            return self.verbalize_verdict(user_text, verdicts[0])
+
+        # Build clean, trivia-safe summary of outcomes: NEVER repeat raw user trivia triggers when HOLD!
+        has_hold = any(v.act == "HOLD" for v in verdicts)
+        lines: list[str] = []
+        for v in verdicts:
+            if v.act == "LEARNED":
+                lines.append(f"- Stored lesson: {v.query_subject} -> {v.answer}")
+            elif v.act == "CONTEXT_SET":
+                lines.append(f"- Switched active context to: {v.query_subject}")
+            elif v.act == "ASSERT":
+                lines.append(f"- Authoritative answer for {v.query_subject}: {v.answer}")
+            elif v.act == "PATH":
+                lines.append(f"- Authoritative step-by-step route: {' -> '.join(v.path)}")
+            else:
+                topic = v.query_subject or "that question"
+                lines.append(f"- ABSTAINED (not learned yet) on topic: {topic}")
+
+        outcomes_txt = "\n".join(lines)
+        if has_hold:
+            # Withhold raw user_text when any item is HOLD to prevent pretrained trivia completion!
+            prompt = f"CORE_OUTCOMES:\n{outcomes_txt}\nReply naturally covering only these outcomes:"
+        else:
+            prompt = (
+                f"User message: {user_text.strip()}\n"
+                f"CORE_OUTCOMES:\n{outcomes_txt}\n"
+                "Reply naturally in 1-2 sentences covering all outcomes:"
+            )
+        return self._run_stateless_chat(_PROSE_MOUTH_MULTI_PROMPT, prompt, max_new_tokens)
+
 
 # ==============================================================================
 # HOT-SWAPPABLE DETACHABLE SESSION COORDINATOR
@@ -1098,6 +1291,89 @@ class DetachableLivingMindSession:
         )
         self.history.append(rec)
         return rec
+
+    def step_prose(
+        self,
+        user_text: str,
+        *,
+        read_cut_mask: int = 0,
+        teach_repeats: int = 3,
+        allow_writes: bool = True,
+    ) -> ProseTurnRecord:
+        """Execute one messy open-form conversational turn (0..N extracted atomic events).
+
+        Enforces:
+          - Pure small talk (`[]` intents) performs ZERO writes and preserves 0-bit `state_digest()`.
+          - Read-only turns (`allow_writes=False` or no `TEACH`/`CONTEXT` intents) preserve 0-bit digest.
+          - Mixed turns (e.g., teach + ask/plan in one rambling paragraph) execute sequentially on the
+            pure-physics core and render all authoritative core verdicts in one natural reply.
+        """
+        import time
+
+        dig_before = self.core.state_digest()
+
+        t0 = time.perf_counter()
+        if hasattr(self._shell, "parse_prose_turn"):
+            intents = list(self._shell.parse_prose_turn(user_text))  # type: ignore[attr-defined]
+        else:
+            parts = [p.strip() for p in re.split(r"[;\n]+", user_text) if p.strip()]
+            intents = []
+            for p in parts:
+                ci = self._shell.parse_utterance(p)
+                if ci.intent != "UNKNOWN":
+                    intents.append(ci)
+        ear_ms = (time.perf_counter() - t0) * 1000.0
+
+        t1 = time.perf_counter()
+        verdicts: list[CoreVerdict] = []
+        any_write_executed = False
+        for intent in intents:
+            if (not allow_writes) and intent.intent in ("TEACH", "CONTEXT"):
+                verdicts.append(
+                    CoreVerdict(
+                        act="HOLD",
+                        held=True,
+                        core_backend=self.core.backend_name,
+                        state_digest=self.core.state_digest(),
+                        query_subject=intent.subject or intent.situation,
+                        cut_mask=int(read_cut_mask),
+                        detail=f"write_blocked_by_host:{intent.intent}",
+                    )
+                )
+            else:
+                if intent.intent in ("TEACH", "CONTEXT"):
+                    any_write_executed = True
+                verdicts.append(
+                    self.execute_intent(intent, read_cut_mask=read_cut_mask, teach_repeats=teach_repeats)
+                )
+        core_ms = (time.perf_counter() - t1) * 1000.0
+
+        t2 = time.perf_counter()
+        if hasattr(self._shell, "verbalize_turn_verdicts"):
+            response = str(self._shell.verbalize_turn_verdicts(user_text, verdicts))  # type: ignore[attr-defined]
+        elif not verdicts:
+            response = "CHAT_NOOP (0 core writes)"
+        else:
+            response = " | ".join(self._shell.verbalize_verdict(user_text, v) for v in verdicts)
+        mouth_ms = (time.perf_counter() - t2) * 1000.0
+
+        dig_after = self.core.state_digest()
+        if (not any_write_executed) and dig_before != dig_after:
+            raise RuntimeError("Non-writing prose turn mutated core state digest!")
+
+        return ProseTurnRecord(
+            turn_index=len(self.history),
+            shell_name=self._shell.shell_name,
+            user_text=user_text,
+            intents=tuple(intents),
+            verdicts=tuple(verdicts),
+            response_text=response,
+            digest_before=dig_before,
+            digest_after=dig_after,
+            ear_ms=ear_ms,
+            core_ms=core_ms,
+            mouth_ms=mouth_ms,
+        )
 
     def execute_intent(
         self,

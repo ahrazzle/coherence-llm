@@ -92,6 +92,17 @@ def test_clr_core_detach_hotswap_and_zero_bit_read_invariance() -> None:
     assert r_cut.verdict.act == "HOLD" and r_cut.verdict.held is True
     assert r_cut.digest_after == dig_after_teach
 
+    # Multi-event prose turn + pure small-talk 0-bit digest invariance
+    r_multi = sess.step_prose("TEACH: D -> E; PLAN: A -> E")
+    assert len(r_multi.verdicts) == 2
+    assert r_multi.verdicts[0].act == "LEARNED"
+    assert r_multi.verdicts[1].act == "PATH" and r_multi.verdicts[1].path == ("A", "B", "C", "D", "E")
+    dig_after_e = core.state_digest()
+
+    r_chat = sess.step_prose("Haha thanks, appreciate it!")
+    assert r_chat.intents == () and r_chat.verdicts == ()
+    assert r_chat.digest_before == dig_after_e == r_chat.digest_after
+
 
 def test_u9_compiled_core_bridge_if_available() -> None:
     u9_root = os.environ.get("COHERENCE_CORE_U9_ROOT")
