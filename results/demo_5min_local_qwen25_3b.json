@@ -1,0 +1,137 @@
+{
+  "benchmark": "demo_5min_fold_kv",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "device": "mps",
+  "platform": "arm64",
+  "dtype": "torch.bfloat16",
+  "config": {
+    "exact_window": 256,
+    "sink_tokens": 4,
+    "block_size": 32,
+    "k_unfold": 8,
+    "cold_bits": 3,
+    "rebase_positions": false,
+    "max_new_tokens": 10
+  },
+  "model_geometry": {
+    "model_type": "qwen2",
+    "num_layers": 36,
+    "num_kv_heads": 2,
+    "head_dim": 128,
+    "ir_dim_count": 100
+  },
+  "total_elapsed_s": 557.63,
+  "rows": [
+    {
+      "target_length": 1024,
+      "actual_prompt_tokens": 1024,
+      "needle_position": 229,
+      "passkey": "749281",
+      "native": {
+        "hit": true,
+        "output_preview": "749281Human:",
+        "kv_mib": 36.32,
+        "prefill_s": 1.59,
+        "decode_tok_s": 24.71
+      },
+      "monoid_lossy": {
+        "hit": false,
+        "output_preview": "123456\nThe provided",
+        "n_live_entries": 264,
+        "n_live_bins": 4,
+        "active_kv_mib": 9.28,
+        "slot_compression_ratio": 3.91,
+        "prefill_s": 34.11,
+        "decode_tok_s": 2.68
+      },
+      "fold_reversible": {
+        "hit": true,
+        "output_preview": "749281\nNote:",
+        "archived_blocks_per_layer": 24,
+        "hot_total_mib": 9.49,
+        "unfold_working_mib": 9.0,
+        "radar_index_mib": 0.18,
+        "cold_packed_mib": 6.12,
+        "whole_cache_mib": 15.61,
+        "hot_compression_ratio": 3.83,
+        "whole_cache_compression_ratio": 2.33,
+        "prefill_s": 17.17,
+        "decode_tok_s": 0.34
+      }
+    },
+    {
+      "target_length": 2048,
+      "actual_prompt_tokens": 2048,
+      "needle_position": 454,
+      "passkey": "385194",
+      "native": {
+        "hit": true,
+        "output_preview": "385194\nThe exact",
+        "kv_mib": 72.32,
+        "prefill_s": 3.06,
+        "decode_tok_s": 23.74
+      },
+      "monoid_lossy": {
+        "hit": false,
+        "output_preview": "123456\nNote:",
+        "n_live_entries": 265,
+        "n_live_bins": 5,
+        "active_kv_mib": 9.32,
+        "slot_compression_ratio": 7.76,
+        "prefill_s": 74.88,
+        "decode_tok_s": 2.54
+      },
+      "fold_reversible": {
+        "hit": true,
+        "output_preview": "385194\n(Note:",
+        "archived_blocks_per_layer": 56,
+        "hot_total_mib": 9.73,
+        "unfold_working_mib": 9.0,
+        "radar_index_mib": 0.42,
+        "cold_packed_mib": 14.27,
+        "whole_cache_mib": 24.01,
+        "hot_compression_ratio": 7.43,
+        "whole_cache_compression_ratio": 3.01,
+        "prefill_s": 66.77,
+        "decode_tok_s": 0.27
+      }
+    },
+    {
+      "target_length": 4096,
+      "actual_prompt_tokens": 4096,
+      "needle_position": 905,
+      "passkey": "612847",
+      "native": {
+        "hit": true,
+        "output_preview": "612847\nThe exact",
+        "kv_mib": 144.32,
+        "prefill_s": 8.68,
+        "decode_tok_s": 19.05
+      },
+      "monoid_lossy": {
+        "hit": false,
+        "output_preview": "123456\nNote:",
+        "n_live_entries": 266,
+        "n_live_bins": 6,
+        "active_kv_mib": 9.35,
+        "slot_compression_ratio": 15.43,
+        "prefill_s": 117.35,
+        "decode_tok_s": 2.55
+      },
+      "fold_reversible": {
+        "hit": true,
+        "output_preview": "612847\nThe archival",
+        "archived_blocks_per_layer": 120,
+        "hot_total_mib": 10.21,
+        "unfold_working_mib": 9.0,
+        "radar_index_mib": 0.89,
+        "cold_packed_mib": 30.59,
+        "whole_cache_mib": 40.79,
+        "hot_compression_ratio": 14.14,
+        "whole_cache_compression_ratio": 3.54,
+        "prefill_s": 137.19,
+        "decode_tok_s": 0.44
+      }
+    }
+  ]
+}

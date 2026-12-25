@@ -1,8 +1,50 @@
 # Coherence LLM (`project-89/coherence-llm`)
 
-**Plug-and-play Lohe Dynamical Anatomy, Real-Time Binary-Counter Monoid Folding (`W + O(log T)` flat inference), Reversible Virtual-Memory KV (`M7+M8` + DeepSeek MLA + `LivingCache`), Platonic Portable Cross-Model Memory, Audited Zero-Training Geometric Optimizations, and Zero-Backprop / Zero-Drift Healing for standard HuggingFace LLMs.**
+**Plug-and-play Reversible Virtual-Memory KV (`M7+M8` + 3-bit KIVI Cold + 4-bit Clean IR Radar + IVF + 64K Re-Basing + DeepSeek MLA), Real-Time Binary-Counter Monoid Folding (`W + O(log T)`), Platonic Portable Cross-Model Memory, Lohe Dynamical Anatomy, Audited Zero-Training Geometric Optimizations, and Zero-Backprop / Zero-Drift Healing for standard HuggingFace LLMs.**
 
-> **Core Ethos:** *No hype, all physics, math, and geometry.* Every mechanism in `coherence_llm` is mapped in [`CLAIM_THEOREM_MAP.yaml`](CLAIM_THEOREM_MAP.yaml) to its frozen benchmark scripts (`gates/`), raw multi-family JSON artifacts (`results/`), explicit negative/retracted results (`papers/knife_edge/`, `Gates 16B/17B`), verbatim independent Claude Opus adversarial referee audits (`audits/OPUS_PASS*.md`), automated pytest claim checks (`tests/`), and machine-checked Lean 4 theorems in [`project-89/Foundation`](https://github.com/project-89/Foundation) (**3,036 registered nodes**, `0 sorry`, standard axioms only, including [`CoherenceLLMPlugAndPlayLaws.lean`](../foundation/Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean)).
+> **Core Ethos:** *No hype, all physics, math, and geometry.* Every mechanism in `coherence_llm` is mapped in [`CLAIM_THEOREM_MAP.yaml`](CLAIM_THEOREM_MAP.yaml) to frozen benchmark scripts (`gates/`), raw multi-family JSON artifacts (`results/`), explicit negative/retracted results (`papers/knife_edge/`, `Gates 16B/17B`), verbatim independent Claude Opus adversarial referee audits (`audits/OPUS_PASS*.md`), automated pytest checks (`tests/`), and machine-checked Lean 4 theorems in [`project-89/Foundation`](https://github.com/project-89/Foundation) (**3,637 proven theorems**, `0 sorry`, standard axioms only, including [`CoherenceLLMPlugAndPlayLaws.lean`](https://github.com/project-89/Foundation/blob/main/Foundation/Rung0_Substrate/CoherenceLLMPlugAndPlayLaws.lean)).
+
+---
+
+## Why We Never Claim an "$O(1)$ General KV Cache" (Radical-Honesty Virtual Memory)
+
+Lossy KV summaries alone **cannot** recover arbitrary buried exact facts (passkeys, UUIDs, single-character flags) once evicted — we proved and published that boundary in [`papers/knife_edge/`](papers/knife_edge/) (`0/6` clean decision flips recovered across 7 lossy repair actuators on Gemma 4 26B).
+
+Instead of hiding cold storage behind an "$O(1)$" headline, `coherence-llm` separates **active accelerator KV** from **reversible cold storage** and **always reports both**:
+
+- **Hot Active KV (`W + O(log T)` or `S + W + k·B`):** stays flat on-accelerator independent of total context length $T$.
+- **Reversible Cold Shadow (3-bit KIVI + 4-bit clean pre-RoPE IR centroid radar):** scales linearly $O(T)$ in host RAM at `~3.5–5×` **whole-cache** compression, unfolding only the top-$k$ matching blocks back into exact attention on demand.
+
+### Reproduce It Locally on Your Own Machine (`examples/demo_5min_fold_kv.py`)
+
+```bash
+pip install -e ".[dev]"
+python examples/demo_5min_fold_kv.py --model Qwen/Qwen2.5-3B-Instruct --lengths 1024,2048,4096
+# Runs in <1 min on NVIDIA CUDA, ~9 min on Apple Silicon MPS (pass --lengths 1024,2048 for ~3 min, or --dry-run-tiny for <2s CPU)
+```
+
+Measured locally on `Qwen/Qwen2.5-3B-Instruct` (BF16, Apple Silicon MPS, `W = 256`, `block_size = 32`, `k_unfold = 8`, `3-bit` KIVI cold archive; raw receipt: [`results/demo_5min_local_qwen25_3b.json`](results/demo_5min_local_qwen25_3b.json)):
+
+| Prompt Length $T$ | Native Full BF16 KV | `MonoidFold` Lossy-Only (`W + O(log T)`) | `FoldKV` Hot KV + 4-bit IR Radar | `FoldKV` **Whole-Cache** (Hot + 3-bit Cold Archive) | Buried 6-Digit Passkey (`Native` / `Lossy` / `FoldKV Unfold`) |
+|---:|---:|---:|---:|---:|:---:|
+| **1,024** | `36.32 MiB` | `264` slots (`4` bins, `3.91×`) | **`9.49 MiB`** (`3.83×` hot) | **`15.61 MiB`** (`2.33×` whole) | `HIT` / `MISS` / **`HIT`** |
+| **2,048** | `72.32 MiB` | `265` slots (`5` bins, `7.76×`) | **`9.73 MiB`** (`7.43×` hot) | **`24.01 MiB`** (`3.01×` whole) | `HIT` / `MISS` / **`HIT`** |
+| **4,096** | `144.32 MiB` | `266` slots (`6` bins, `15.43×`) | **`10.21 MiB`** (`14.14×` hot) | **`40.79 MiB`** (`3.54×` whole) | `HIT` / `MISS` / **`HIT`** |
+
+*Every doubling of $T$ adds exactly `+1` binary-counter summary bin (`4 → 5 → 6`) while lossy-only folding drops every buried passkey (`0/3` — live Knife-Edge Law) and `FoldKV` reversible unfold recovers `3/3 (100%)` while keeping hot KV virtually flat (`9.49 → 10.21 MiB`, plus a fixed `9.00 MiB` transient decode unfold slice) and reporting every byte of the 3-bit cold shadow.*
+
+### Companion Compiled C++/Metal/CUDA Runtime (`project-89/llama.cpp-fold`)
+
+This repository (`coherence-llm`) is the **pure-PyTorch HuggingFace reference library & multi-family audit suite**. For compiled flat-throughput GGUF inference on Apple Silicon Metal, CUDA, or CPU, use our companion fork **[`project-89/llama.cpp-fold`](https://github.com/project-89/llama.cpp-fold)** ([`FOLD_RUNTIME_README.md`](https://github.com/project-89/llama.cpp-fold/blob/fold-kv/FOLD_RUNTIME_README.md)):
+
+```bash
+./build/bin/llama-cli -m gemma-4-26b-a4b.gguf \
+  --fold-kv --fold-exact-window 256 \
+  --fold-unfold --fold-unfold-tau 0.52 --fold-unfold-span 16
+```
+
+- **Measured on Gemma 4 26B hybrid (Apple Silicon Metal):** flat **`44.5–46 tok/s`** and flat **`13.2 GB RSS`** across **`2K → 524K`** (`swa_full=false`, lossy `--fold-kv`), byte-identical for $T \le W$, and exact needle ceiling parity with `--fold-unfold` (`6/9` exact, `9/9` first-token; `Ahab@16K_k3` `9/9`).
+- **Explicit architectural disclosure:** Gemma 4 26B is a hybrid model (`5/30` full-attention layers folded by `--fold-kv`, `25/30` native SWA layers), so flat `2K → 524K` scaling combines Fold-KV on global layers with native SWA on local layers; `--fold-unfold` adds an $O(T)$ host-side exact retention mirror + BLAS cosine index. Non-Gemma-4 architectures and YaRN RoPE fail closed cleanly (`tests/test-fold-runtime-hazards.cpp`).
 
 ---
 
@@ -78,11 +120,14 @@ coherence-llm verify
 # Inspect any HuggingFace model's RoPE UV/IR bands & virtual-memory projections (no weights downloaded)
 coherence-llm info Qwen/Qwen3-8B
 
-# Run full CPU end-to-end test suite (tests live HF Llama, Qwen3, GPT-2, FoldKVCache parity, IVF, 64K re-basing, PortableVault, SplitUV, mean-bias fold, and zero-leak checks)
+# Run full CPU end-to-end test suite (live HF Llama, Qwen3, GPT-2, FoldKVCache parity, IVF, 64K re-basing, PortableVault, SplitUV, mean-bias fold, and zero-leak checks)
 pytest tests
 
-# Run self-contained quickstart demo (CPU, <2s)
+# Run self-contained synthetic CPU quickstart (<2s, zero downloads)
 python examples/quickstart.py
+
+# Run real-model local Fold-KV vs MonoidFold vs Native demo
+python examples/demo_5min_fold_kv.py --model Qwen/Qwen2.5-3B-Instruct --lengths 1024,2048,4096
 
 # Build & test optional native Rust kernels (CPU-only; drop flags for Apple Silicon Metal)
 cargo test --manifest-path clr_runtime_rs/Cargo.toml --no-default-features --features cpu-only
@@ -103,16 +148,16 @@ coherence-llm/
 │   ├── heal/                  # Zero-Backprop Analytical Tuning Fork & Zero-Drift Top-K Chord-KL Micro-TX
 │   └── cli.py                 # Unified CLI (`coherence-llm info | scan | imatrix | verify`)
 ├── CLAIM_THEOREM_MAP.yaml     # Machine-verified claim <-> Lean 4 theorem <-> Gate JSON <-> pytest map
-├── tests/                     # End-to-end CPU unit, HF parity, claim, Lean-link, and integrity tests
-├── examples/                  # Self-contained quickstart scripts
-├── gates/                     # Frozen benchmark scripts (Gates 1–18)
-├── results/                   # Raw multi-family JSON artifacts (Gates 1–18)
+├── tests/                     # End-to-end CPU unit, HF parity, claim, Lean-link, demo, and integrity tests
+├── examples/                  # Self-contained quickstart & real-model radical-honesty Fold-KV demo
+├── gates/                     # Frozen benchmark scripts (Gates 1–18 + v0.3.0 GPU qualification)
+├── results/                   # Raw multi-family JSON artifacts (Gates 1–18 + local demo receipt)
 ├── audits/                    # Verbatim independent Claude Opus audits (Passes 1–3C)
 ├── papers/knife_edge/         # Pre-registered knife-edge KV falsification study
 ├── docs/anatomy/              # Deep technical anatomy references
 ├── modalities/video_dit/      # Video DiT exact dead-write pruning (MiniMax-H3)
 ├── clr_runtime_rs/            # Optional native Rust/Metal kernels (TQ3 / Q4 / RR-KV)
-└── legacy/                    # Preserved April–July clr_optimize & clr_runtime prototypes (archival)
+└── legacy/                    # Preserved archival clr_optimize & clr_runtime prototypes
 ```
 
 ---
@@ -123,10 +168,10 @@ coherence-llm/
 
 | Repository | Scope |
 |---|---|
-| **`project-89/coherence-lattice`** | Thin workspace entry-point meta-repo (`.gitmodules`, `PROGRAM_MAP.md`, `CONVERGENCE_LEDGER.md`, portal `site/`) |
-| **`project-89/Foundation`** | Lean 4 formal proofs (**3,036** nodes, `0 sorry`) + `Living Mind` physics & lattice-physics experiments |
-| **`project-89/coherence-llm`** | **This repository** — Plug-and-play Lohe Anatomy, Reversible Virtual-Memory KV (`M7+M8`), Platonic Portable Memory, & Zero-Training Optimizations for standard LLMs |
-| **`project-89/llama.cpp-fold`** | Companion C++/Metal/CUDA `llama.cpp` GGUF runtime fork (`--fold-kv` / `--fold-unfold`) |
-| **`project-89/platonic-manifolds`** | Zero-NN analytical representation geometry (`zero_nn`), Platonic Rotation & 3D molecular resonance |
-| **`project-89/geometry-of-consciousness`** | Falsifiable consciousness measurement framework for brains (EEG/ECoG) & transformers |
+| **[`project-89/coherence-lattice`](https://github.com/project-89/coherence-lattice)** | Thin workspace entry-point meta-repo (`.gitmodules`, `PROGRAM_MAP.md`, `CONVERGENCE_LEDGER.md`, portal `site/`) |
+| **[`project-89/Foundation`](https://github.com/project-89/Foundation)** | Lean 4 formal proofs (**3,637 proven**, `0 sorry`) + `Living Mind` physics & lattice-physics experiments |
+| **[`project-89/coherence-llm`](https://github.com/project-89/coherence-llm)** | **This repository** — Plug-and-play Lohe Anatomy, Reversible Virtual-Memory KV (`M7+M8`), Platonic Portable Memory, & Zero-Training Optimizations for standard LLMs |
+| **[`project-89/llama.cpp-fold`](https://github.com/project-89/llama.cpp-fold)** | Companion C++/Metal/CUDA `llama.cpp` GGUF runtime fork (`--fold-kv` / `--fold-unfold`) |
+| **[`project-89/platonic-manifolds`](https://github.com/project-89/platonic-manifolds)** | Zero-NN analytical representation geometry (`zero_nn`), Platonic Rotation & 3D molecular resonance |
+| **[`project-89/geometry-of-consciousness`](https://github.com/project-89/geometry-of-consciousness)** | Falsifiable consciousness measurement framework for brains (EEG/ECoG) & transformers |
 | **`project-89/living-mind`** | Pure-physics continuous-time coupled-oscillator organism (zero neural nets, zero PyTorch) |

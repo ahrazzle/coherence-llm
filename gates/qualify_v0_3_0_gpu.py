@@ -40,13 +40,19 @@ import json
 import math
 from pathlib import Path
 import random
+import sys
 import tempfile
 import time
 from typing import Any
 
+# Ensure uploaded package in a live Colab IPython kernel is immediately importable
+if Path("/content/coherence-llm/coherence_llm").is_dir() and "/content/coherence-llm" not in sys.path:
+    sys.path.insert(0, "/content/coherence-llm")
+
 import numpy as np
 import torch
 import torch.nn.functional as F
+import transformers
 from datasets import load_dataset
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -126,11 +132,20 @@ def _build_passkey_prompt(
     return torch.tensor([ids], dtype=torch.long), passkey
 
 
+def _load_bf16_model(model_id: str, device: torch.device) -> torch.nn.Module:
+    """Load a CausalLM in BF16 cleanly across both Transformers 4.x and 5.x."""
+    major = int(transformers.__version__.split(".")[0])
+    dtype_kw = {"dtype": torch.bfloat16} if major >= 5 else {"torch_dtype": torch.bfloat16}
+    return AutoModelForCausalLM.from_pretrained(
+        model_id, attn_implementation="sdpa", **dtype_kw
+    ).to(device).eval()
+
+
 def _chunked_native_prefill(
     model: torch.nn.Module,
     ids: torch.Tensor,
     *,
-    chunk_size: int = 4096,
+    chunk_size: int = 2048,
 ):
     """Chunked native prefill so 32K exact OOD evaluation never OOMs on MLP/logit activations."""
     pkv = None
@@ -142,6 +157,23 @@ def _chunked_native_prefill(
         pkv = out.past_key_values
     assert out is not None
     return out, pkv
+
+
+def _chunked_cache_prefill(
+    model: torch.nn.Module,
+    ids: torch.Tensor,
+    cache: Any,
+    *,
+    chunk_size: int = 2048,
+):
+    """Chunked streaming prefill for FoldKVCache / MonoidFoldCache to keep lm_head/MLP peak tiny."""
+    out = None
+    L = int(ids.shape[1])
+    for c0 in range(0, L, chunk_size):
+        c1 = min(L, c0 + chunk_size)
+        out = model(input_ids=ids[:, c0:c1], past_key_values=cache, use_cache=True)
+    assert out is not None
+    return out
 
 
 def _greedy_decode_passkey(
@@ -157,7 +189,7 @@ def _greedy_decode_passkey(
     t0 = time.perf_counter()
     if fold_cfg is None:
         with torch.inference_mode():
-            out, pkv = _chunked_native_prefill(model, ids, chunk_size=4096)
+            out, pkv = _chunked_native_prefill(model, ids, chunk_size=2048)
             gen_ids = [int(out.logits[0, -1].argmax().item())]
             for _ in range(max_new_tokens - 1):
                 nxt = torch.tensor([[gen_ids[-1]]], device=device, dtype=torch.long)
@@ -171,7 +203,7 @@ def _greedy_decode_passkey(
 
     with attach_fold_memory(model, config=fold_cfg) as cache:
         with torch.inference_mode():
-            out = model(input_ids=ids, past_key_values=cache, use_cache=True)
+            out = _chunked_cache_prefill(model, ids, cache, chunk_size=2048)
             gen_ids = [int(out.logits[0, -1].argmax().item())]
             for _ in range(max_new_tokens - 1):
                 nxt = torch.tensor([[gen_ids[-1]]], device=device, dtype=torch.long)
@@ -200,18 +232,18 @@ def _eval_continuation_nll(
     if fold_cfg is not None:
         with attach_fold_memory(model, config=fold_cfg) as cache:
             with torch.inference_mode():
-                out_p = model(input_ids=prefix, past_key_values=cache, use_cache=True)
+                out_p = _chunked_cache_prefill(model, prefix, cache, chunk_size=2048)
                 out_t = model(input_ids=tail, past_key_values=cache, use_cache=True)
         logits = torch.cat([out_p.logits[:, -1:, :], out_t.logits[:, :-1, :]], dim=1).float()
     elif monoid_cfg is not None:
         with attach_monoid_fold(model, config=monoid_cfg) as cache:
             with torch.inference_mode():
-                out_p = model(input_ids=prefix, past_key_values=cache, use_cache=True)
+                out_p = _chunked_cache_prefill(model, prefix, cache, chunk_size=2048)
                 out_t = model(input_ids=tail, past_key_values=cache, use_cache=True)
         logits = torch.cat([out_p.logits[:, -1:, :], out_t.logits[:, :-1, :]], dim=1).float()
     else:
         with torch.inference_mode():
-            out_p, pkv = _chunked_native_prefill(model, prefix, chunk_size=4096)
+            out_p, pkv = _chunked_native_prefill(model, prefix, chunk_size=2048)
             out_t = model(input_ids=tail, past_key_values=pkv, use_cache=True)
         del pkv
         logits = torch.cat([out_p.logits[:, -1:, :], out_t.logits[:, :-1, :]], dim=1).float()
@@ -265,9 +297,7 @@ def run_suite1_llama3(raw_wt: str, paras: list[str], device: torch.device, recei
     print(f"\n================ SUITE 1: {LLAMA_ID} (8K native, non-QK-Norm) ================", flush=True)
     t0 = time.perf_counter()
     tok = AutoTokenizer.from_pretrained(LLAMA_ID)
-    model = AutoModelForCausalLM.from_pretrained(
-        LLAMA_ID, dtype=torch.bfloat16, attn_implementation="sdpa"
-    ).to(device).eval()
+    model = _load_bf16_model(LLAMA_ID, device)
 
     spec = coherence_llm.inspect_model(model, block_size=32)
     print(f"Loaded {LLAMA_ID}: {spec.to_dict()}", flush=True)
@@ -371,8 +401,7 @@ def run_suite1_llama3(raw_wt: str, paras: list[str], device: torch.device, recei
         p_ids = torch.tensor([wt_ids[:ctx_len]], dtype=torch.long, device=device)
         # Dense decode latency (16 steps)
         with torch.inference_mode():
-            out = model(input_ids=p_ids, use_cache=True)
-            pkv = out.past_key_values
+            out, pkv = _chunked_native_prefill(model, p_ids, chunk_size=2048)
             nxt = out.logits[:, -1:].argmax(dim=-1)
             _sync()
             t_s = time.perf_counter()
@@ -388,7 +417,7 @@ def run_suite1_llama3(raw_wt: str, paras: list[str], device: torch.device, recei
         mcfg = MonoidFoldConfig(sink_tokens=4, exact_window=256, rung="floor")
         with attach_monoid_fold(model, config=mcfg) as mcache:
             with torch.inference_mode():
-                out = model(input_ids=p_ids, past_key_values=mcache, use_cache=True)
+                out = _chunked_cache_prefill(model, p_ids, mcache, chunk_size=2048)
                 nxt = out.logits[:, -1:].argmax(dim=-1)
                 _sync()
                 t_s = time.perf_counter()
@@ -455,9 +484,7 @@ def run_suite2_qwen3(
     print(f"\n================ SUITE 2: {QWEN_ID} (40K native, QK-Norm) ================", flush=True)
     t0 = time.perf_counter()
     tok = AutoTokenizer.from_pretrained(QWEN_ID)
-    model = AutoModelForCausalLM.from_pretrained(
-        QWEN_ID, dtype=torch.bfloat16, attn_implementation="sdpa"
-    ).to(device).eval()
+    model = _load_bf16_model(QWEN_ID, device)
     spec = coherence_llm.inspect_model(model, block_size=32)
     print(f"Loaded {QWEN_ID}: {spec.to_dict()}", flush=True)
     wt_ids = tok(raw_wt, add_special_tokens=False)["input_ids"]
@@ -643,17 +670,31 @@ def run_suite2_qwen3(
     )
 
     # Stage 4: Zero-Drift Top-K Chord-KL Micro-TX Repair
-    ckl_layers = list(range(16, 28)) if receipt["vram_gib"] < 40.0 else None
+    gc.collect()
+    torch.cuda.empty_cache()
+    if receipt["vram_gib"] < 28.0:
+        ckl_layers: list[int] | None = list(range(16, 24))
+        ckl_targets: tuple[str, ...] = ("o_proj",)
+        ckl_bs = 1
+    elif receipt["vram_gib"] < 65.0:
+        ckl_layers = list(range(16, 28))
+        ckl_targets = ("o_proj", "down_proj")
+        ckl_bs = 1
+    else:
+        ckl_layers = None
+        ckl_targets = ("o_proj", "down_proj")
+        ckl_bs = 2
     ckl_rep = heal.heal_chord_kl_microtx(
         model,
         cal_ids,
         val_ids,
         train_chord,
         val_chord,
+        target_modules=ckl_targets,
         layers=ckl_layers,
         n_steps=20,
         lr=3e-5,
-        batch_size=1 if receipt["vram_gib"] < 40.0 else 2,
+        batch_size=ckl_bs,
         val_every=5,
         device=device,
     )
@@ -715,6 +756,7 @@ def main() -> None:
         "gpu": gpu_name,
         "vram_gib": round(vram_gib, 1),
         "torch_version": torch.__version__,
+        "transformers_version": transformers.__version__,
         "cuda_version": torch.version.cuda,
     }
     _save_receipt(receipt)
