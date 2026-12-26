@@ -19,6 +19,7 @@ from coherence_llm.memory.quant import (
     PackedKIVIBlock,
     pack_kivi_groupwise,
     quantize_4bit_clean,
+    quantize_nbit_clean,
     unpack_kivi_groupwise,
 )
 from coherence_llm.memory.rope import apply_rope, invert_rope, rope_cos_sin, rotate_half
@@ -45,6 +46,7 @@ __all__ = [
     "pack_kivi_groupwise",
     "unpack_kivi_groupwise",
     "quantize_4bit_clean",
+    "quantize_nbit_clean",
     "rotate_half",
     "apply_rope",
     "invert_rope",

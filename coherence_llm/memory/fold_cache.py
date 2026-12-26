@@ -16,6 +16,7 @@ FoldCoreGaugeCapitalBridge):
 from __future__ import annotations
 
 from dataclasses import dataclass, asdict
+import math
 from typing import Any
 
 import torch
@@ -28,6 +29,7 @@ from coherence_llm.memory.quant import (
     PackedKIVIBlock,
     pack_kivi_groupwise,
     quantize_4bit_clean,
+    quantize_nbit_clean,
     unpack_kivi_groupwise,
 )
 from coherence_llm.memory.rope import apply_rope, invert_rope, rope_cos_sin
@@ -49,7 +51,10 @@ class FoldKVConfig:
     k_unfold: int = 8
     cold_bits: int | None = 3           # 3 = audited KIVI-3 cold shadow; None/16 = exact lossless
     kivi_group_size: int = 64
-    radar_mode: str = "auto"            # "auto" | "ir_centroid_clean" | "content_ir_box" | "exact_oracle"
+    radar_mode: str = "auto"            # "auto" | "ir_centroid_clean" | "content_ir_box" | "depth_adaptive_ir" | "exact_oracle"
+    envelope_layer_frac: float = 0.36   # Fraction of early lexical layers using Clean Pre-RoPE IR Envelope in depth_adaptive_ir mode
+    envelope_bits: int = 4              # Clean floor/ceil quantization bits for Pre-RoPE IR Envelope (4 or 8)
+    seam_halo: int = 0                  # Optional +-token boundary overlap halo unfolded around selected blocks (0 extra index bytes)
     index_mode: str = "flat"            # "flat" | "ivf"
     ivf_clusters: int = 32
     ivf_nprobe: int = 6
@@ -75,6 +80,8 @@ class FoldKVLayer(CacheLayerMixin):
         ir_mask: torch.Tensor | None = None,
         radar_mode: str = "ir_centroid_clean",
         is_global: bool = True,
+        use_ir_envelope: bool = False,
+        envelope_bits: int = 4,
     ) -> None:
         super().__init__()
         self.layer_idx = int(layer_idx)
@@ -88,6 +95,8 @@ class FoldKVLayer(CacheLayerMixin):
         )
         self.radar_mode = radar_mode
         self.is_global = bool(is_global)
+        self.use_ir_envelope = bool(use_ir_envelope)
+        self.envelope_bits = int(envelope_bits)
 
         self.reset()
 
@@ -109,8 +118,10 @@ class FoldKVLayer(CacheLayerMixin):
         # 4-bit clean IR centroids per block
         self.radar_centroids_pre: list[torch.Tensor] = []  # each [B, n_kv, 1, d_h] float32
         self.radar_centroids_lab: list[torch.Tensor] = []  # each [B, n_kv, 1, d_h] float32
-        self.radar_box_min: list[torch.Tensor] = []        # each [B, n_kv, 1, d_h] float32
+        self.radar_box_min: list[torch.Tensor] = []        # each [B, n_kv, 1, d_h] float32 (lab mean_pos or content frame)
         self.radar_box_max: list[torch.Tensor] = []        # each [B, n_kv, 1, d_h] float32
+        self.radar_box_min_pre: list[torch.Tensor] = []    # each [B, n_kv, 1, d_h] float32 (pure content frame for re-basing)
+        self.radar_box_max_pre: list[torch.Tensor] = []    # each [B, n_kv, 1, d_h] float32
         self.block_mean_pos: list[float] = []
 
         # Cached IVF index (invalidated whenever a new block is archived)
@@ -206,8 +217,22 @@ class FoldKVLayer(CacheLayerMixin):
         c_lab_q = quantize_4bit_clean(c_lab, mask=ir_m, mode="nearest").float()
         self.radar_centroids_lab.append(c_lab_q)
 
-        # 3. Content-IR bounding box (Gate 11A-v2 non-QK-Norm option)
-        if self.radar_mode == "content_ir_box":
+        # 3. Clean Pre-RoPE IR Bounding Envelope (content_ir_box or early lexical layers of depth_adaptive_ir)
+        if self.use_ir_envelope:
+            nb = self.envelope_bits
+            k_min_pre = quantize_nbit_clean(kp_ir.amin(dim=2, keepdim=True), mask=ir_m, n_bits=nb, mode="floor").float()
+            k_max_pre = quantize_nbit_clean(kp_ir.amax(dim=2, keepdim=True), mask=ir_m, n_bits=nb, mode="ceil").float()
+            self.radar_box_min_pre.append(k_min_pre)
+            self.radar_box_max_pre.append(k_max_pre)
+            if self.inv_freq is not None:
+                kp_ir_mp = apply_rope(kp_ir, cos_b.view(1, 1, 1, rot_d), sin_b.view(1, 1, 1, rot_d))
+            else:
+                kp_ir_mp = kp_ir
+            k_min_lab = quantize_nbit_clean(kp_ir_mp.amin(dim=2, keepdim=True), mask=ir_m, n_bits=nb, mode="floor").float()
+            k_max_lab = quantize_nbit_clean(kp_ir_mp.amax(dim=2, keepdim=True), mask=ir_m, n_bits=nb, mode="ceil").float()
+            self.radar_box_min.append(k_min_lab)
+            self.radar_box_max.append(k_max_lab)
+        elif self.radar_mode == "content_ir_box":
             k_min_q = quantize_4bit_clean(kp_ir.amin(dim=2, keepdim=True), mask=ir_m, mode="floor").float()
             k_max_q = quantize_4bit_clean(kp_ir.amax(dim=2, keepdim=True), mask=ir_m, mode="ceil").float()
             self.radar_box_min.append(k_min_q)
@@ -381,6 +406,21 @@ class FoldKVLayer(CacheLayerMixin):
                 sc_b = torch.einsum("bhgld,bhtd->bhglt", q_use, k_b) * scaling
                 scores_list.append(sc_b.amax(dim=(2, 4)))  # [B, n_kv, L_q]
             blk_score = torch.stack(scores_list, dim=-1)  # [B, n_kv, L_q, N_b]
+        elif self.use_ir_envelope and len(self.radar_box_min) == n_b:
+            if self.config.rebase_positions and len(self.radar_box_min_pre) == n_b:
+                k_min = torch.cat(self.radar_box_min_pre, dim=2).to(device=dev)
+                k_max = torch.cat(self.radar_box_max_pre, dim=2).to(device=dev)
+                q_use = q_pre_g
+            else:
+                k_min = torch.cat(self.radar_box_min, dim=2).to(device=dev)
+                k_max = torch.cat(self.radar_box_max, dim=2).to(device=dev)
+                q_use = q_lab_g
+            qp = F.relu(q_use)
+            qn = q_use - qp
+            blk_score = (
+                (torch.einsum("bhgld,bhnd->bhgln", qp, k_max) + torch.einsum("bhgld,bhnd->bhgln", qn, k_min))
+                * scaling
+            ).amax(dim=2)
         elif self.radar_mode == "content_ir_box" and len(self.radar_box_min) == n_b:
             k_min = torch.cat(self.radar_box_min, dim=2).to(device=dev)  # [B, n_kv, N_b, d_h]
             k_max = torch.cat(self.radar_box_max, dim=2).to(device=dev)
@@ -459,6 +499,69 @@ class FoldKVLayer(CacheLayerMixin):
         k_unf = k_stack[b_idx, h_idx, remapped].reshape(B_batch, n_kv, L_q, k_eff * B_blk, self.head_dim)
         v_unf = v_stack[b_idx, h_idx, remapped].reshape(B_batch, n_kv, L_q, k_eff * B_blk, self.head_dim)
         return k_unf, v_unf
+
+    def unfold_blocks_with_halo(
+        self,
+        top_blk: torch.Tensor,
+        *,
+        halo: int,
+        device: torch.device,
+        dtype: torch.dtype,
+        content_frame: bool = False,
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Gather selected cold blocks expanded by ``+-halo`` boundary tokens, deduplicated in ascending order.
+
+        Returns ``(k_unf, v_unf, keep_mask)`` where ``keep_mask`` has shape ``[B, n_kv, L_q, U]``
+        and masks invalid/duplicate seam-overlap tokens so softmax never double-counts any token.
+        """
+        B_batch, n_kv, L_q, k_eff = top_blk.shape
+        B_blk = self.config.block_size
+        n_b = self.num_archived_blocks
+        n_arch = n_b * B_blk
+        if k_eff == 0 or halo <= 0 or n_b == 0:
+            k_unf, v_unf = self.unfold_blocks(top_blk, device=device, dtype=dtype, content_frame=content_frame)
+            keep = torch.ones((B_batch, n_kv, L_q, int(k_unf.shape[3])), dtype=torch.bool, device=device)
+            return k_unf, v_unf, keep
+
+        h_eff = min(int(halo), B_blk)
+        span = B_blk + 2 * h_eff
+        offsets = torch.arange(-h_eff, B_blk + h_eff, device=device, dtype=torch.long)
+        pos = top_blk.unsqueeze(-1) * B_blk + offsets.view(1, 1, 1, 1, span)  # [B, n_kv, L_q, k_eff, span]
+        valid = (pos >= 0) & (pos < n_arch)
+        pos_flat = pos.reshape(B_batch, n_kv, L_q, k_eff * span)
+        valid_flat = valid.reshape(B_batch, n_kv, L_q, k_eff * span)
+
+        sort_key = torch.where(valid_flat, pos_flat, torch.full_like(pos_flat, n_arch + 1))
+        sorted_pos, _ = torch.sort(sort_key, dim=-1)
+        is_valid = sorted_pos < n_arch
+        is_dup = torch.zeros_like(is_valid)
+        is_dup[..., 1:] = (sorted_pos[..., 1:] == sorted_pos[..., :-1]) & is_valid[..., 1:]
+        keep = is_valid & (~is_dup)
+
+        safe_pos = sorted_pos.clamp(0, n_arch - 1)
+        blk_ids = safe_pos // B_blk
+        in_blk = safe_pos % B_blk
+
+        source_list = self.cold_blocks_pre if content_frame else self.cold_blocks
+        uniq_t = torch.unique(blk_ids)
+        uniq_ids = uniq_t.tolist()
+        k_pool, v_pool = [], []
+        for bid in uniq_ids:
+            kb, vb = unpack_kivi_groupwise(source_list[bid], device=device, dtype=dtype)
+            k_pool.append(kb)
+            v_pool.append(vb)
+        k_stack = torch.stack(k_pool, dim=2)  # [B, n_kv, U_blk, B_blk, d_h]
+        v_stack = torch.stack(v_pool, dim=2)
+
+        lut = torch.empty(len(source_list), dtype=torch.long, device=device)
+        lut[uniq_t] = torch.arange(len(uniq_ids), dtype=torch.long, device=device)
+        remapped_blk = lut[blk_ids]
+
+        b_idx = torch.arange(B_batch, device=device).view(B_batch, 1, 1, 1)
+        h_idx = torch.arange(n_kv, device=device).view(1, n_kv, 1, 1)
+        k_unf = k_stack[b_idx, h_idx, remapped_blk, in_blk]  # [B, n_kv, L_q, U, d_h]
+        v_unf = v_stack[b_idx, h_idx, remapped_blk, in_blk]
+        return k_unf, v_unf, keep
 
     def get_hot_sw_kv(self) -> tuple[torch.Tensor, torch.Tensor]:
         """Return exact hot ``[sinks | sliding_window]`` tensors ``[B, n_kv, L_sw, d_h]``."""
@@ -588,9 +691,12 @@ class FoldKVLayer(CacheLayerMixin):
         n_kv = int(self.k_sink.shape[1]) if self.k_sink is not None else 0
         b_sz = int(self.k_sink.shape[0]) if self.k_sink is not None else 1
         n_ir = int(self.ir_mask.sum().item())
-        radar_bytes_per_blk = (n_ir + 1) // 2 + 4
-        if self.radar_mode == "content_ir_box":
-            radar_bytes_per_blk *= 2
+        if self.use_ir_envelope:
+            radar_bytes_per_blk = 2 * (math.ceil(n_ir * self.envelope_bits / 8.0) + 4)
+        else:
+            radar_bytes_per_blk = (n_ir + 1) // 2 + 4
+            if self.radar_mode == "content_ir_box":
+                radar_bytes_per_blk *= 2
         radar_bytes = b_sz * n_kv * n_b * radar_bytes_per_blk
 
         cold_packed = sum(blk.theoretical_packed_bytes for blk in self.cold_blocks)
@@ -637,6 +743,11 @@ class FoldKVCache(Cache):
         self.resolved_radar_mode = resolved_radar
 
         glob_set = set(global_layer_indices) if global_layer_indices is not None else set(range(num_layers))
+        env_cut = (
+            int(math.ceil(num_layers * max(0.0, min(1.0, float(self.fold_config.envelope_layer_frac)))))
+            if resolved_radar == "depth_adaptive_ir"
+            else 0
+        )
         layers = [
             FoldKVLayer(
                 layer_idx=li,
@@ -646,6 +757,8 @@ class FoldKVCache(Cache):
                 ir_mask=self.ir_mask,
                 radar_mode=resolved_radar,
                 is_global=(li in glob_set),
+                use_ir_envelope=(resolved_radar == "depth_adaptive_ir" and li < env_cut),
+                envelope_bits=self.fold_config.envelope_bits,
             )
             for li in range(num_layers)
         ]

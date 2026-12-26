@@ -18,6 +18,9 @@ RECEIPT_3B_PATH = REPO_ROOT / "results" / "demo_5min_local_qwen25_3b.json"
 RECEIPT_1M_PATH = REPO_ROOT / "results" / "llamacpp_fold_1m_apple_silicon.json"
 RECEIPT_PG19_1M_PATH = REPO_ROOT / "results" / "llamacpp_fold_pg19_ppl_1m_apple_silicon.json"
 RECEIPT_FAIR_QUEST_PATH = REPO_ROOT / "results" / "fair_fp16_quest_vs_ir_apple_silicon.json"
+RECEIPT_SEAM_PATH = REPO_ROOT / "results" / "diag_multikey_seam_qwen25_7b.json"
+RECEIPT_ADAPTIVE_PATH = REPO_ROOT / "results" / "diag_adaptive_envelope_apple_silicon.json"
+RECEIPT_RULER_PATH = REPO_ROOT / "results" / "honest_ruler_qwen25_7b_v04_before_after_apple_silicon.json"
 RECEIPT_7B_PATH = REPO_ROOT / "results" / "full_stack_7b_apple_silicon.json"
 
 
@@ -96,6 +99,24 @@ def test_llamacpp_1m_and_full_stack_7b_receipts_integrity() -> None:
         assert arms["window_only_k0"]["exact_hits"] == 0, f"Leakage detected on {model_id}"
         assert arms["quest_fp16_per_head"]["meta_bytes_per_head_block"] == 512
         assert arms["ir_centroid_4bit"]["meta_bytes_per_head_block"] < 60
+
+    assert RECEIPT_ADAPTIVE_PATH.exists(), f"Missing adaptive envelope receipt: {RECEIPT_ADAPTIVE_PATH}"
+    dad = json.loads(RECEIPT_ADAPTIVE_PATH.read_text())
+    qwen_ad = dad["models"]["Qwen/Qwen2.5-7B"]["arms"]
+    assert qwen_ad["exact_full_kv"]["hits"] == 8
+    assert qwen_ad["window_only_k0"]["hits"] == 0
+    assert qwen_ad["ir_adaptive_q4_third_halo"]["hits"] > qwen_ad["ir_centroid_4bit_k8"]["hits"]
+    assert qwen_ad["ir_adaptive_q4_third_halo"]["smaller_than_fp16_quest"] > 6.5
+
+    assert RECEIPT_RULER_PATH.exists(), f"Missing Honest RULER receipt: {RECEIPT_RULER_PATH}"
+    dr = json.loads(RECEIPT_RULER_PATH.read_text())
+    expected_tasks = {"niah_single", "niah_multikey", "niah_multivalue", "vt_multihop", "cwe_aggregation", "qa_multidoc"}
+    assert set(dr["tasks"].keys()) == expected_tasks
+    for tname, tdata in dr["tasks"].items():
+        assert tdata["window_only_k0"]["mean_recall"] == 0.0, f"Leakage in RULER {tname}"
+        assert tdata["monoid_lossy_off"]["mean_recall"] == 0.0, f"Unexpected lossy hit in RULER {tname}"
+    for tname in ("niah_single", "niah_multikey", "niah_multivalue", "qa_multidoc"):
+        assert dr["tasks"][tname]["foldkv_v04_adaptive_k16"]["mean_recall"] == 1.0
 
 
 def test_qk_norm_supports_per_head_and_full_width_olmo2() -> None:

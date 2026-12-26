@@ -56,6 +56,9 @@ coherence-llm = "coherence_llm.cli:main"
 where = ["."]
 include = ["coherence_llm*"]
 
+[tool.setuptools.package-data]
+coherence_llm = ["living/_native/*.cpp"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]

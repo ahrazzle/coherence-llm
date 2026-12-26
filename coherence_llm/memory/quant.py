@@ -172,17 +172,21 @@ def unpack_kivi_groupwise(
     return k_rec.to(dtype=dtype), v_rec.to(dtype=dtype)
 
 
-def quantize_4bit_clean(
+def quantize_nbit_clean(
     x: torch.Tensor,
     mask: torch.Tensor | None = None,
     *,
+    n_bits: int = 4,
     mode: str = "nearest",
 ) -> torch.Tensor:
-    """Gate 15/16A clean post-quantization masked 4-bit radar quantization.
+    """Clean post-quantization masked ``n_bits`` radar quantization.
 
     Computes min/max strictly over active ``mask`` dimensions and hard-zeros
     inactive (UV) dimensions AFTER dequantization so ``max|UV_after_quant| == 0.0``.
     """
+    if not (1 <= n_bits <= 8):
+        raise ValueError(f"n_bits must be in [1, 8], got {n_bits}")
+    qmax = float((1 << n_bits) - 1)
     xf = x.float()
     if mask is not None:
         m = mask.to(device=xf.device, dtype=torch.bool).view(*([1] * (xf.ndim - 1)), -1).expand_as(xf)
@@ -193,7 +197,7 @@ def quantize_4bit_clean(
         xmin = xf.amin(dim=-1, keepdim=True)
         xmax = xf.amax(dim=-1, keepdim=True)
 
-    sc = (xmax - xmin).clamp_min(1e-8) / 15.0
+    sc = (xmax - xmin).clamp_min(1e-8) / qmax
     q = (xf - xmin) / sc
     if mode == "floor":
         q = torch.floor(q)
@@ -204,7 +208,17 @@ def quantize_4bit_clean(
     else:
         raise ValueError(f"Unknown rounding mode {mode!r}; expected 'nearest', 'floor', or 'ceil'.")
 
-    out = q.clamp(0.0, 15.0) * sc + xmin
+    out = q.clamp(0.0, qmax) * sc + xmin
     if m is not None:
         out = torch.where(m, out, torch.zeros_like(out))
     return out.to(dtype=x.dtype)
+
+
+def quantize_4bit_clean(
+    x: torch.Tensor,
+    mask: torch.Tensor | None = None,
+    *,
+    mode: str = "nearest",
+) -> torch.Tensor:
+    """Gate 15/16A clean post-quantization masked 4-bit radar quantization."""
+    return quantize_nbit_clean(x, mask=mask, n_bits=4, mode=mode)

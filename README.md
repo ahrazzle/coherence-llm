@@ -40,7 +40,7 @@ We explicitly separate our two KV cache implementations because they use **diffe
 | **Hot Active KV** | Exact sinks $S$ + sliding window $W$ + top-$k$ unfolded blocks (`S + W + k·B`) | Exact sinks $S$ + sliding window $W$ + $\le \lfloor \log_2 M \rfloor + 1$ binary-counter summary bins (`W + O(log T)`) |
 | **Monoid Bins / Moment Subtraction?** | **No.** Pure paged virtual memory (blocks are either cold or unfolded). | **Yes.** Power-of-two carry bins with exact $+\log(\text{mass})$; unfolding subtracts exact FP16 moments and sets `bin_log_mass[b] = -inf`. |
 | **Cold Storage Format** | **3-bit KIVI** group-64 packed blocks in host RAM (`~3.5–5×` whole-cache compression) | **FP16** host cold mirror (`--fold-unfold` in C++, `retain_evicted=True` in Python) |
-| **Routing Index** | **4-bit clean pre-RoPE IR centroid** (`~53 B/head/blk`) + optional `SphericalIVFIndex` | Cosine scan over retained keys (`--fold-unfold-tau`, `--fold-unfold-span`) |
+| **Routing Index** | **4-bit clean pre-RoPE IR centroid** (`~53 B/head/blk`) or **`v0.4` Depth-Adaptive Pre-RoPE IR Envelope + Centroid + Zero-Cost Seam Halo** (`~73 B/head/blk`, `~7×` smaller than FP16 Quest) + optional `SphericalIVFIndex` | Cosine scan over retained keys (`--fold-unfold-tau`, `--fold-unfold-span`); `O(log N)` vectorized chunk folding (`~170×` faster on MPS/CUDA) |
 | **Beyond-Native Context (`> n_ctx_train`)** | **Content-frame position re-basing** (`rebase_positions=True`, `12/12` @ `64K` on `40K`-native Qwen3-8B) | Raw positions today (porting 3-bit KIVI + IVF + re-basing into C++ is next) |
 
 ### Why We Never Claim an "$O(1)$ General KV Cache"
@@ -74,6 +74,22 @@ In our earlier NVIDIA L4 gates (Gates 16A/16B/17A), the Quest baseline quantized
 | **Pooled (`n = 32` PG-19 trials)** | **`32/32` / `0/32`** | `25/32 (78.1%)` · blk `53.6%` | `20/32 (62.5%)` · blk `47.4%` | **`27/32 (84.4%)` · blk `58.7%`** (**`~9.6×` smaller index**) | `26/32 (81.2%)` · blk **`61.4%`** |
 
 - **Key finding (radical honesty):** Unquantized FP16 Quest **does** recover sharply on non-QK-Norm outlier models (`12/16 → 16/16` on `Qwen2.5-7B`), confirming that 4-bit floor/ceil quantization hurt Quest in earlier Gates 16A/16B/17A. Even against **unquantized FP16 Quest**, our **4-bit Clean Pre-RoPE IR Centroid matches or outperforms overall (`27/32` vs. `25/32`, winning `+18.8 pp` on QK-Norm `OLMo-2-7B` and tying `15/16` vs `16/16` on `Qwen2.5-7B`) while using `9.5–9.7×` less index memory (`53–54 B` vs `512 B` per head-block).**
+
+### 2B. Honest 4-Category RULER Stress Suite (`Flags OFF` vs. `ON` & `v0.3` → `v0.4` Depth-Adaptive Upgrade)
+
+To stress-test beyond single-needle retrieval across all four NVIDIA RULER categories (retrieval, multi-key/multi-value, multi-hop variable tracking, word-frequency aggregation, and multi-doc QA), we ran [`gates/bench_ruler_honest.py`](gates/bench_ruler_honest.py) on `Qwen/Qwen2.5-7B` (`BF16`, Apple M1 Max MPS, `hist=4096, W=256, B=32, cold_bits=3, envelope_bits=4, halo=8, n=3/task`, real PG-19 books; raw receipt: [`results/honest_ruler_qwen25_7b_v04_before_after_apple_silicon.json`](results/honest_ruler_qwen25_7b_v04_before_after_apple_silicon.json)):
+
+| RULER Task | `exact_full_kv` (Ceiling) | `window_only_k0` / `monoid_lossy_off` *(Flags OFF)* | `monoid_unfold_on` *(Flags ON)* | `quest_fp16_k8` (`512 B/blk`) | `v0.3` `centroid_k8` (`54 B/blk`) | `v0.4` `adaptive_k8` (`73.3 B/blk`) | **`v0.4` `adaptive_k16` (`73.3 B/blk`, `7×` smaller)** |
+|---|---:|:---:|---:|---:|---:|---:|---:|
+| **`niah_single`** | `100.0%` | `0.0%` / `0.0%` | **`100.0%`** | `100.0%` | `100.0%` | `100.0%` | **`100.0%`** |
+| **`niah_multikey`** *(8 decoy keys)* | `100.0%` | `0.0%` / `0.0%` | `66.7%` | `100.0%` | `66.7%` | `66.7%` | **`100.0%`** |
+| **`niah_multivalue`** *(4 scattered vals)* | `100.0%` | `0.0%` / `0.0%` | `33.3%` | `100.0%` | `50.0%` | **`75.0%`** | **`100.0%`** |
+| **`vt_multihop`** *(4-hop chain)* | `33.3%` | `0.0%` / `0.0%` | `0.0%` | **`41.7%`** | `0.0%` | `0.0%` | `16.7%` |
+| **`cwe_aggregation`** *(10 common words)* | `56.7%` | `0.0%` / `0.0%` | `13.3%` | `50.0%` | `43.3%` | `46.7%` | **`60.0%`** |
+| **`qa_multidoc`** *(8 factual docs)* | `100.0%` | `0.0%` / `0.0%` | `0.0%` | `66.7%` | `100.0%` | `83.3%` | **`100.0%`** |
+| **Macro Mean (`6` Tasks)** | **`81.7%`** | **`0.0%` / `0.0%`** | **`35.6%`** | **`76.4%`** | **`60.0%`** | **`62.0%`** | **`79.4%`** (`97.2%` of ceiling) |
+
+- **Diagnostic insight & honest boundaries:** Root-cause ablation ([`diag_multikey_seam_qwen25_7b.json`](results/diag_multikey_seam_qwen25_7b.json), [`diag_adaptive_envelope_apple_silicon.json`](results/diag_adaptive_envelope_apple_silicon.json)) proved that multi-key misses under `v0.3` stemmed from `32×` single-word centroid dilution in early lexical layers (`L02–L08`) while upper layers (`L10–L27`) hit `100%` at ranks `1–2`. Switching only the lower `1/3` layers to a 4-bit Clean Pre-RoPE IR Envelope + `±8` zero-cost seam halo (`radar_mode="depth_adaptive_ir", seam_halo=8`) lifted `n=8` `niah_multikey` `+25 pp` (`4/8 → 6/8` at `k=8`) and RULER `niah_multivalue` `+25 pp` (`50% → 75%` at `k=8`), reaching `79.4%` macro across all 6 RULER tasks at `k=16` (`+3.0 pp` over FP16 Quest at `6.99×` smaller index + 3-bit cold cache). **Honest limits:** (1) `monoid_lossy_off` collapses to `0.0%` everywhere without unfold; (2) `vt_multihop` (`16.7%` vs `33.3%` full-KV) and `OLMo-2-7B` 32-head MHA 8-decoy multi-key (`0/8` vs FP16 Quest `3/8`) remain open frontiers; (3) `cwe_aggregation` holds at `4K` because `k=16` samples `~22%` of the list, and will degrade at `32K–128K` under fixed `k`.
 
 ### 3. Companion Compiled C++/Metal/CUDA Runtime ([`project-89/llama.cpp-fold`](https://github.com/project-89/llama.cpp-fold)) — Verified Live to `1,048,576` (`1M`) Tokens
 
@@ -175,7 +191,8 @@ coherence-llm/
 │   ├── LOHE_SOURCE_OF_TRUTH.md    # Archival single source of truth across Gates 1–19
 │   └── anatomy/                   # Deep technical attention/MLP anatomy notes
 ├── coherence_llm/             # Audited plug-and-play Python library & CLI
-│   ├── memory/                # Engine A (FoldKVCache, 3-bit KIVI, IVF, 64K re-basing, MLA, LivingCache) & Engine B (MonoidFoldCache)
+│   ├── memory/                # Engine A (FoldKVCache w/ depth_adaptive_ir + seam_halo, 3-bit KIVI, IVF, 64K re-basing, MLA, LivingCache) & Engine B (vectorized MonoidFoldCache)
+│   ├── living/                # Standalone pure-LLM adaptive tools (C++17 native scan kernel, band discovery, prose seams, wavefront relay, silent deliberation, LivingReadWriteFoldCore)
 │   ├── optimize/              # Optional SplitUV, mean-bias fold, physical GQA compact, imatrix, Casimir ASVD, RR-KV
 │   ├── heal/                  # Optional zero-backprop Tuning Fork & validation-gated Chord-KL Micro-TX
 │   ├── portable/              # Cross-model OutOfSampleCRTChart, CrossModelAligner & SHA-256 PortableVault

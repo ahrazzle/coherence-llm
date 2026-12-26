@@ -106,14 +106,10 @@ def _make_fold_attention_forward(
         scaling = float(getattr(self, "scaling", 1.0 / math.sqrt(d_h)))
 
         # Project Q, K, V in pre-RoPE content frame
-        q_pre = self.q_proj(hidden_states).view(B_batch, L_q, -1, d_h)
-        k_pre = self.k_proj(hidden_states).view(B_batch, L_q, -1, d_h)
-        v_raw = self.v_proj(hidden_states).view(B_batch, L_q, -1, d_h)
+        q_pre = self.q_proj(hidden_states).view(B_batch, L_q, -1, d_h).transpose(1, 2)  # [B, n_q, L_q, d_h]
+        k_pre = self.k_proj(hidden_states).view(B_batch, L_q, -1, d_h).transpose(1, 2)  # [B, n_kv, L_q, d_h]
+        v_raw = self.v_proj(hidden_states).view(B_batch, L_q, -1, d_h).transpose(1, 2)  # [B, n_kv, L_q, d_h]
         q_pre, k_pre = _apply_optional_qk_norm(self, q_pre, k_pre)
-
-        q_pre = q_pre.transpose(1, 2)  # [B, n_q, L_q, d_h]
-        k_pre = k_pre.transpose(1, 2)  # [B, n_kv, L_q, d_h]
-        v_raw = v_raw.transpose(1, 2)  # [B, n_kv, L_q, d_h]
         n_q = int(q_pre.shape[1])
         n_kv = int(k_pre.shape[1])
         n_groups = max(1, n_q // n_kv)
@@ -250,10 +246,20 @@ def _step_chunk_attention(
             out = torch.matmul(probs, v_sw_e.float()).to(dtype=dt)
         else:
             top_blk = layer_cache.select_blocks(q_lab_c, q_pre=q_pre_c, scaling=scaling)
-            k_unf, v_unf = layer_cache.unfold_blocks(top_blk, device=dev, dtype=torch.float32, content_frame=False)
+            halo = int(getattr(layer_cache.config, "seam_halo", 0))
+            if halo > 0:
+                k_unf, v_unf, keep_m = layer_cache.unfold_blocks_with_halo(
+                    top_blk, halo=halo, device=dev, dtype=torch.float32, content_frame=False
+                )
+            else:
+                k_unf, v_unf = layer_cache.unfold_blocks(top_blk, device=dev, dtype=torch.float32, content_frame=False)
+                keep_m = None
             U_len = int(k_unf.shape[3])
             q_g = q_lab_c.float().reshape(B_batch, n_kv, n_groups, L_c, d_h)
-            sc_unf = (torch.einsum("bhgld,bhlud->bhglu", q_g, k_unf) * scaling).reshape(B_batch, n_q, L_c, U_len)
+            sc_unf_g = torch.einsum("bhgld,bhlud->bhglu", q_g, k_unf) * scaling
+            if keep_m is not None:
+                sc_unf_g = sc_unf_g.masked_fill(~keep_m.unsqueeze(2), float("-inf"))
+            sc_unf = sc_unf_g.reshape(B_batch, n_q, L_c, U_len)
 
             probs = F.softmax(torch.cat([sc_sw, sc_unf], dim=-1), dim=-1)
             out_sw = torch.matmul(probs[:, :, :, :L_sw], v_sw_e.float())
@@ -338,22 +344,45 @@ def _step_chunk_attention(
         out = torch.matmul(probs, v_loc_e).to(dtype=dt)
     else:
         top_blk = layer_cache.select_blocks(q_re, q_pre=q_pre_c, scaling=scaling)
-        k_unf_pre, v_unf = layer_cache.unfold_blocks(top_blk, device=dev, dtype=torch.float32, content_frame=True)
-        pos_u = torch.arange(S_len, S_len + U_len, device=dev, dtype=torch.float32)
+        halo = int(getattr(layer_cache.config, "seam_halo", 0))
+        if halo > 0:
+            k_unf_pre, v_unf, keep_m = layer_cache.unfold_blocks_with_halo(
+                top_blk, halo=halo, device=dev, dtype=torch.float32, content_frame=True
+            )
+            U_actual = int(k_unf_pre.shape[3])
+            pos_u = torch.arange(S_len, S_len + U_actual, device=dev, dtype=torch.float32)
+            # Re-base local window & query cleanly past U_actual when halo expands U
+            pos_w_h = torch.arange(S_len + U_actual, S_len + U_actual + W_total, device=dev, dtype=torch.float32)
+            cs_wh, sn_wh = rope_cos_sin(inv_f, pos_w_h)
+            k_w_h = apply_rope(k_w_all_pre.float(), cs_wh.view(1, 1, W_total, rot_d), sn_wh.view(1, 1, W_total, rot_d))
+            k_loc_h = torch.cat([k_loc_parts[0], k_w_h], dim=2) if S_len > 0 else k_w_h
+            q_re = apply_rope(q_pre_c.float(), cs_wh[-L_c:].view(1, 1, L_c, rot_d), sn_wh[-L_c:].view(1, 1, L_c, rot_d))
+            sc_loc = torch.matmul(q_re, k_loc_h.repeat_interleave(n_groups, dim=1).transpose(-2, -1)) * scaling
+            if L_c > 1:
+                tail_start = L_loc - L_c
+                sc_loc[:, :, :, tail_start:] = sc_loc[:, :, :, tail_start:] + causal_triu
+        else:
+            k_unf_pre, v_unf = layer_cache.unfold_blocks(top_blk, device=dev, dtype=torch.float32, content_frame=True)
+            keep_m = None
+            U_actual = U_len
+            pos_u = torch.arange(S_len, S_len + U_actual, device=dev, dtype=torch.float32)
         cs_u, sn_u = rope_cos_sin(inv_f, pos_u)
         k_unf_re = apply_rope(
             k_unf_pre,
-            cs_u.view(1, 1, 1, U_len, rot_d),
-            sn_u.view(1, 1, 1, U_len, rot_d),
+            cs_u.view(1, 1, 1, U_actual, rot_d),
+            sn_u.view(1, 1, 1, U_actual, rot_d),
         )
         q_re_g = q_re.reshape(B_batch, n_kv, n_groups, L_c, d_h)
-        sc_unf = (torch.einsum("bhgld,bhlud->bhglu", q_re_g, k_unf_re) * scaling).reshape(B_batch, n_q, L_c, U_len)
+        sc_unf_g = torch.einsum("bhgld,bhlud->bhglu", q_re_g, k_unf_re) * scaling
+        if keep_m is not None:
+            sc_unf_g = sc_unf_g.masked_fill(~keep_m.unsqueeze(2), float("-inf"))
+        sc_unf = sc_unf_g.reshape(B_batch, n_q, L_c, U_actual)
 
         probs = F.softmax(torch.cat([sc_loc, sc_unf], dim=-1), dim=-1)
         out_loc = torch.matmul(probs[:, :, :, :L_loc], v_loc_e)
         out_unf = torch.einsum(
             "bhglu,bhlud->bhgld",
-            probs[:, :, :, L_loc:].reshape(B_batch, n_kv, n_groups, L_c, U_len),
+            probs[:, :, :, L_loc:].reshape(B_batch, n_kv, n_groups, L_c, U_actual),
             v_unf,
         ).reshape(B_batch, n_q, L_c, d_h)
         out = (out_loc + out_unf).to(dtype=dt)

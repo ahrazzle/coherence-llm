@@ -1,0 +1,267 @@
+{
+  "benchmark": "depth_adaptive_prerope_ir_envelope_multikey",
+  "device": "mps",
+  "dtype": "torch.bfloat16",
+  "n_trials": 8,
+  "k_unfold": 8,
+  "halo": 8,
+  "models": {
+    "Qwen/Qwen2.5-7B": {
+      "model_id": "Qwen/Qwen2.5-7B",
+      "num_layers": 28,
+      "early_third_cut": 10,
+      "early_half_cut": 14,
+      "ir_dims": "100/128",
+      "arms": {
+        "exact_full_kv": {
+          "hits": 8,
+          "n": 8,
+          "acc": 1.0,
+          "per_trial_hits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "avg_meta_bytes_per_head_block": 0.0,
+          "smaller_than_fp16_quest": null
+        },
+        "window_only_k0": {
+          "hits": 0,
+          "n": 8,
+          "acc": 0.0,
+          "per_trial_hits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "avg_meta_bytes_per_head_block": 0.0,
+          "smaller_than_fp16_quest": null
+        },
+        "quest_fp16_k8": {
+          "hits": 8,
+          "n": 8,
+          "acc": 1.0,
+          "per_trial_hits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "avg_meta_bytes_per_head_block": 512.0,
+          "smaller_than_fp16_quest": 1.0
+        },
+        "ir_centroid_4bit_k8": {
+          "hits": 4,
+          "n": 8,
+          "acc": 0.5,
+          "per_trial_hits": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "avg_meta_bytes_per_head_block": 54.0,
+          "smaller_than_fp16_quest": 9.48
+        },
+        "ir_adaptive_q4_third_halo": {
+          "hits": 6,
+          "n": 8,
+          "acc": 0.75,
+          "per_trial_hits": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "avg_meta_bytes_per_head_block": 73.29,
+          "smaller_than_fp16_quest": 6.99
+        },
+        "ir_adaptive_q8_third_halo": {
+          "hits": 6,
+          "n": 8,
+          "acc": 0.75,
+          "per_trial_hits": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "avg_meta_bytes_per_head_block": 109.0,
+          "smaller_than_fp16_quest": 4.7
+        },
+        "ir_adaptive_q8_half_halo": {
+          "hits": 6,
+          "n": 8,
+          "acc": 0.75,
+          "per_trial_hits": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "avg_meta_bytes_per_head_block": 131.0,
+          "smaller_than_fp16_quest": 3.91
+        }
+      }
+    },
+    "allenai/OLMo-2-1124-7B": {
+      "model_id": "allenai/OLMo-2-1124-7B",
+      "num_layers": 32,
+      "early_third_cut": 11,
+      "early_half_cut": 16,
+      "ir_dims": "98/128",
+      "arms": {
+        "exact_full_kv": {
+          "hits": 8,
+          "n": 8,
+          "acc": 1.0,
+          "per_trial_hits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "avg_meta_bytes_per_head_block": 0.0,
+          "smaller_than_fp16_quest": null
+        },
+        "window_only_k0": {
+          "hits": 0,
+          "n": 8,
+          "acc": 0.0,
+          "per_trial_hits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "avg_meta_bytes_per_head_block": 0.0,
+          "smaller_than_fp16_quest": null
+        },
+        "quest_fp16_k8": {
+          "hits": 3,
+          "n": 8,
+          "acc": 0.375,
+          "per_trial_hits": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "avg_meta_bytes_per_head_block": 512.0,
+          "smaller_than_fp16_quest": 1.0
+        },
+        "ir_centroid_4bit_k8": {
+          "hits": 0,
+          "n": 8,
+          "acc": 0.0,
+          "per_trial_hits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "avg_meta_bytes_per_head_block": 53.0,
+          "smaller_than_fp16_quest": 9.66
+        },
+        "ir_adaptive_q4_third_halo": {
+          "hits": 0,
+          "n": 8,
+          "acc": 0.0,
+          "per_trial_hits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "avg_meta_bytes_per_head_block": 71.22,
+          "smaller_than_fp16_quest": 7.19
+        },
+        "ir_adaptive_q8_third_halo": {
+          "hits": 0,
+          "n": 8,
+          "acc": 0.0,
+          "per_trial_hits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "avg_meta_bytes_per_head_block": 104.91,
+          "smaller_than_fp16_quest": 4.88
+        },
+        "ir_adaptive_q8_half_halo": {
+          "hits": 0,
+          "n": 8,
+          "acc": 0.0,
+          "per_trial_hits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "avg_meta_bytes_per_head_block": 128.5,
+          "smaller_than_fp16_quest": 3.98
+        }
+      }
+    }
+  },
+  "elapsed_s": 711.5
+}

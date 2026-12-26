@@ -38,7 +38,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from coherence_llm.memory.hooks import _apply_norm_tensor
 from coherence_llm.memory.monoid_fold import MonoidFoldConfig, MonoidFoldLayer
-from coherence_llm.memory.quant import pack_kivi_groupwise, quantize_4bit_clean, unpack_kivi_groupwise
+from coherence_llm.memory.quant import pack_kivi_groupwise, quantize_4bit_clean, quantize_nbit_clean, unpack_kivi_groupwise
 from coherence_llm.memory.rope import apply_rope, invert_rope, rope_cos_sin
 from coherence_llm.model_adapter import compute_rope_ir_mask, extract_inv_freq, get_attention_module, get_transformer_layers
 
@@ -195,7 +195,7 @@ def build_ruler_tasks(
         q_s = f"\nQuestion: What is the special magic number for {key_w} mentioned in the provided text?\nAnswer: The special magic number for {key_w} mentioned in the provided text is "
         tasks["niah_single"].append({
             "idx": i, "hist_ids": hist, "q_ids": tok.encode(q_s, add_special_tokens=False),
-            "targets": [val_s], "max_new_tokens": 12,
+            "targets": [val_s], "max_new_tokens": 10,
         })
 
         # 1b. NIAH-MultiKey (MK2: 8 distinct keys buried, query 1)
@@ -211,7 +211,7 @@ def build_ruler_tasks(
         q_mk = f"\nQuestion: What is the special magic number for {tk} mentioned in the provided text?\nAnswer: The special magic number for {tk} mentioned in the provided text is "
         tasks["niah_multikey"].append({
             "idx": i, "hist_ids": hist_mk, "q_ids": tok.encode(q_mk, add_special_tokens=False),
-            "targets": [tv], "max_new_tokens": 12,
+            "targets": [tv], "max_new_tokens": 10,
         })
 
         # 1c. NIAH-MultiValue (MV: 4 distinct values for the SAME key scattered across archived blocks)
@@ -225,7 +225,7 @@ def build_ruler_tasks(
         q_mv = f"\nQuestion: What are all the special magic numbers for {key_mv} mentioned in the provided text?\nAnswer: The special magic numbers for {key_mv} mentioned in the provided text are: "
         tasks["niah_multivalue"].append({
             "idx": i, "hist_ids": hist_mv, "q_ids": tok.encode(q_mv, add_special_tokens=False),
-            "targets": vals_mv, "max_new_tokens": 44,
+            "targets": vals_mv, "max_new_tokens": 36,
         })
 
         # 2. Variable Tracking (VT: 4-hop chain scattered across archived blocks)
@@ -244,10 +244,14 @@ def build_ruler_tasks(
             tok, filler_ids, spans_vt,
             hist_len=hist_len, sink_tokens=sink_tokens, window_size=window_size, rng=rng, offset=offset + 911,
         )
-        q_vt = f"\nQuestion: Find all 4 variables in the text above that are assigned the value {vnum}.\nAnswer: According to the text above, the 4 variables assigned the value {vnum} are: "
+        q_vt = (
+            f"\nExample: If VAR A = 111, VAR B = A, VAR C = B, the variables assigned 111 are: A, B, C.\n"
+            f"Question: Find all 4 variables in the text above that are assigned the value {vnum}.\n"
+            f"Answer: The 4 variables assigned the value {vnum} are: "
+        )
         tasks["vt_multihop"].append({
             "idx": i, "hist_ids": hist_vt, "q_ids": tok.encode(q_vt, add_special_tokens=False),
-            "targets": vnames, "max_new_tokens": 36,
+            "targets": vnames, "max_new_tokens": 28,
         })
 
         # 3. Common Words Extraction (CWE: 10 common words repeated 15x uniformly across the entire context)
@@ -272,10 +276,13 @@ def build_ruler_tasks(
         cwe_ids = tok.encode("".join(cwe_pieces), add_special_tokens=False)
         bos = [tok.bos_token_id] if tok.bos_token_id is not None else []
         hist_cwe = (bos + cwe_ids)[:hist_len]
-        q_cwe = "\nQuestion: What are the 10 most common words in the numbered list above?\nAnswer: The 10 most common words in the list are: "
+        q_cwe = (
+            "\nQuestion: List the 10 most common words that appear most frequently in the numbered list above, separated by commas.\n"
+            "Answer: The 10 most common words are: "
+        )
         tasks["cwe_aggregation"].append({
             "idx": i, "hist_ids": hist_cwe, "q_ids": tok.encode(q_cwe, add_special_tokens=False),
-            "targets": common_words, "max_new_tokens": 48,
+            "targets": common_words, "max_new_tokens": 36,
         })
 
         # 4. Multi-Doc QA (8 factual mini-documents embedded in haystack, natural language question)
@@ -293,7 +300,7 @@ def build_ruler_tasks(
         q_qa = f"\nQuestion: Based on the documents above, who directs {org} and in which city is it located?\nAnswer: {org} is directed by "
         tasks["qa_multidoc"].append({
             "idx": i, "hist_ids": hist_qa, "q_ids": tok.encode(q_qa, add_special_tokens=False),
-            "targets": [lead, city], "max_new_tokens": 28,
+            "targets": [lead, city], "max_new_tokens": 22,
         })
 
     return tasks
@@ -303,6 +310,49 @@ def _score_recall(generated: str, targets: list[str]) -> float:
     low = generated.lower()
     hits = sum(1 for t in targets if t.lower() in low)
     return hits / max(1, len(targets))
+
+
+def _dedup_halo_scores(
+    k_arch_flat: torch.Tensor,
+    v_arch_flat: torch.Tensor,
+    top_idx: torch.Tensor,
+    *,
+    block_size: int,
+    halo: int,
+    n_arch: int,
+    q_lab: torch.Tensor,
+    n_groups: int,
+    scaling: float,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Gather top-k blocks with +-halo boundary expansion, ascending deduplicated before softmax."""
+    n_kv = k_arch_flat.shape[1]
+    L_cur = top_idx.shape[2]
+    k_eff = top_idx.shape[3]
+    span = block_size + 2 * halo
+    dev = k_arch_flat.device
+    offsets = torch.arange(-halo, block_size + halo, device=dev, dtype=torch.long)
+    pos = top_idx[0].unsqueeze(-1) * block_size + offsets.view(1, 1, 1, span)
+    valid = (pos >= 0) & (pos < n_arch)
+    pos_flat = pos.reshape(n_kv, L_cur, k_eff * span)
+    valid_flat = valid.reshape(n_kv, L_cur, k_eff * span)
+    sort_key = torch.where(valid_flat, pos_flat, torch.full_like(pos_flat, n_arch + 1))
+    sorted_pos, _ = torch.sort(sort_key, dim=-1)
+    is_valid = sorted_pos < n_arch
+    is_dup = torch.zeros_like(is_valid)
+    is_dup[..., 1:] = (sorted_pos[..., 1:] == sorted_pos[..., :-1]) & is_valid[..., 1:]
+    keep = is_valid & (~is_dup)
+
+    safe_pos = sorted_pos.clamp(0, n_arch - 1)
+    h_idx = torch.arange(n_kv, device=dev).view(n_kv, 1, 1)
+    k_u = k_arch_flat[0][h_idx, safe_pos].unsqueeze(0)
+    v_u = v_arch_flat[0][h_idx, safe_pos].unsqueeze(0)
+    keep_exp = keep.unsqueeze(0).repeat_interleave(n_groups, dim=1) if n_groups > 1 else keep.unsqueeze(0)
+    k_u_exp = k_u.repeat_interleave(n_groups, dim=1) if n_groups > 1 else k_u
+    v_u_exp = v_u.repeat_interleave(n_groups, dim=1) if n_groups > 1 else v_u
+
+    sc_u = torch.einsum("bhld,bhlud->bhlu", q_lab.float(), k_u_exp.float()) * scaling
+    sc_u = sc_u.masked_fill(~keep_exp, -1e9)
+    return sc_u, v_u_exp
 
 
 def _run_model_ruler(
@@ -315,6 +365,10 @@ def _run_model_ruler(
     sink_tokens: int = 4,
     window_size: int = 256,
     cold_bits: int = 3,
+    envelope_bits: int = 4,
+    halo: int = 8,
+    checkpoint_path: Path | None = None,
+    meta_payload: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     layers = get_transformer_layers(model)
     n_layers = len(layers)
@@ -325,6 +379,11 @@ def _run_model_ruler(
     d_h = int(getattr(cfg, "head_dim", cfg.hidden_size // n_q))
     inv_freq = extract_inv_freq(model).to(device=device, dtype=torch.float32)
     ir_mask = compute_rope_ir_mask(inv_freq, d_h, block_size=block_size).to(device=device)
+    n_ir = int(ir_mask.sum().item())
+    env_cut = math.ceil(n_layers / 3)
+    b_cent = (n_ir + 1) // 2 + 4
+    b_env = 2 * (math.ceil(n_ir * envelope_bits / 8.0) + 4)
+    b_adapt = round((env_cut * b_env + (n_layers - env_cut) * b_cent) / n_layers, 2)
 
     arm_specs = [
         ("exact_full_kv", "exact", 0),
@@ -332,21 +391,24 @@ def _run_model_ruler(
         ("monoid_lossy_off", "monoid_lossy", 0),
         ("monoid_unfold_on", "monoid_unfold", 8),
         ("quest_fp16_k8", "quest_fp16", 8),
-        ("foldkv_ir4bit_k8", "ir_4bit", 8),
-        ("foldkv_ir4bit_k16", "ir_4bit", 16),
+        ("foldkv_v03_centroid_k8", "ir_4bit", 8),
+        ("foldkv_v04_adaptive_k8", "adaptive_halo", 8),
+        ("foldkv_v04_adaptive_k16", "adaptive_halo", 16),
     ]
 
     summary: dict[str, Any] = {
         "meta_bytes_per_head_block": {
-            "quest_fp16_k8": d_h * 4,
-            "foldkv_ir4bit_k8": (int(ir_mask.sum().item()) + 1) // 2 + 4,
-            "foldkv_ir4bit_k16": (int(ir_mask.sum().item()) + 1) // 2 + 4,
+            "quest_fp16_k8": float(d_h * 4),
+            "foldkv_v03_centroid_k8": float(b_cent),
+            "foldkv_v04_adaptive_k8": b_adapt,
+            "foldkv_v04_adaptive_k16": b_adapt,
         },
         "tasks": {},
     }
 
     for task_name, items in tasks.items():
         task_res: dict[str, list[float]] = {name: [] for name, _, _ in arm_specs}
+        sample_outs: dict[str, str] = {}
         for item in items:
             hist_ids = torch.tensor([item["hist_ids"]], device=device, dtype=torch.long)
             q_ids = torch.tensor([item["q_ids"]], device=device, dtype=torch.long)
@@ -354,7 +416,7 @@ def _run_model_ruler(
             L_q = q_ids.shape[1]
             max_new = int(item["max_new_tokens"])
 
-            with torch.no_grad():
+            with torch.inference_mode():
                 out_h = model(input_ids=hist_ids, use_cache=True)
                 pkv = out_h.past_key_values
 
@@ -371,6 +433,10 @@ def _run_model_ruler(
                 cos_a, sin_a = rope_cos_sin(inv_freq, pos_arch)
                 cos_a = cos_a.view(1, 1, n_arch_tok, d_h)
                 sin_a = sin_a.view(1, 1, n_arch_tok, d_h)
+                mean_pos = pos_arch.view(n_blk, block_size).mean(dim=1)
+                cos_b, sin_b = rope_cos_sin(inv_freq, mean_pos)
+                cos_b = cos_b.view(1, 1, n_blk, d_h)
+                sin_b = sin_b.view(1, 1, n_blk, d_h)
                 pos_full = torch.arange(0, L_hist, device=device, dtype=torch.float32)
                 cos_f, sin_f = rope_cos_sin(inv_freq, pos_full)
                 cos_f = cos_f.view(1, 1, L_hist, d_h)
@@ -389,33 +455,43 @@ def _run_model_ruler(
                     if cold_bits in (2, 3, 4):
                         packed = pack_kivi_groupwise(k_arch, v_arch, n_bits=cold_bits, group_size=64, offload_to_cpu=False)
                         ku, vu = unpack_kivi_groupwise(packed, device=device, dtype=k_all.dtype)
+                        k_cold_flat, v_cold_flat = ku, vu
                         k_cold = ku.view(1, n_kv, n_blk, block_size, d_h)
                         v_cold = vu.view(1, n_kv, n_blk, block_size, d_h)
                     else:
+                        k_cold_flat, v_cold_flat = k_arch, v_arch
                         k_cold = k_arch.view(1, n_kv, n_blk, block_size, d_h)
                         v_cold = v_arch.view(1, n_kv, n_blk, block_size, d_h)
 
                     k_pre_full = invert_rope(k_all.float(), cos_f, sin_f).to(dtype=k_all.dtype)
-                    k_pre = invert_rope(k_arch.float(), cos_a, sin_a)
-                    k_pre_blk = k_pre.view(1, n_kv, n_blk, block_size, d_h)
+                    k_pre = invert_rope(k_arch.float(), cos_a, sin_a).view(1, n_kv, n_blk, block_size, d_h)
 
-                    # Quest FP16 (post-RoPE min/max per KV head)
+                    # Exact published Quest FP16 (post-RoPE min/max per KV head, stored in FP16)
                     k_lab_blk = k_arch.float().view(1, n_kv, n_blk, block_size, d_h)
-                    q_min = k_lab_blk.min(dim=3).values
-                    q_max = k_lab_blk.max(dim=3).values
+                    q_min = k_lab_blk.amin(dim=3).to(torch.float16).float()
+                    q_max = k_lab_blk.amax(dim=3).to(torch.float16).float()
 
-                    # Clean 4-bit pre-RoPE IR centroid
-                    c_ir = (k_pre_blk.mean(dim=3) * ir_mask.view(1, 1, 1, d_h))
-                    c_ir_4b = quantize_4bit_clean(c_ir, ir_mask)
+                    # Exact FoldKVLayer clean 4-bit lab-frame IR centroid
+                    k_pre_ir = torch.where(ir_mask.view(1, 1, 1, 1, d_h), k_pre, torch.zeros_like(k_pre))
+                    norms = k_pre_ir.norm(dim=-1, keepdim=True).clamp_min(1e-6)
+                    c_pre = (k_pre_ir / norms).mean(dim=3) * norms.mean(dim=3)
+                    c_lab = apply_rope(c_pre, cos_b, sin_b)
+                    c_ir_4b = quantize_4bit_clean(c_lab, mask=ir_mask, mode="nearest").float()
 
-                    layer_state.append({
+                    st_l: dict[str, Any] = {
                         "k_full": k_all, "v_full": v_all,
                         "k_pre_full": k_pre_full,
                         "k_sw": k_sw, "v_sw": v_sw,
                         "k_cold": k_cold, "v_cold": v_cold,
+                        "k_cold_flat": k_cold_flat, "v_cold_flat": v_cold_flat,
                         "q_min": q_min, "q_max": q_max,
                         "c_ir_4b": c_ir_4b,
-                    })
+                    }
+                    if l < env_cut:
+                        k_ir_mp = apply_rope(k_pre_ir, cos_b.unsqueeze(3), sin_b.unsqueeze(3))
+                        st_l["env_min"] = quantize_nbit_clean(k_ir_mp.amin(dim=3), mask=ir_mask, n_bits=envelope_bits, mode="floor").float()
+                        st_l["env_max"] = quantize_nbit_clean(k_ir_mp.amax(dim=3), mask=ir_mask, n_bits=envelope_bits, mode="ceil").float()
+                    layer_state.append(st_l)
 
                 del out_h, pkv, hist_k, hist_v
 
@@ -522,26 +598,43 @@ def _run_model_ruler(
                             k_eff = min(k_unfold, n_blk)
                             q_g = q_lab.float().view(B_sz, n_kv, n_groups, L_cur, d_h)
                             if selector == "quest_fp16":
-                                p1 = torch.einsum("bgqld,bgnd->bgqln", q_g, st["q_min"])
-                                p2 = torch.einsum("bgqld,bgnd->bgqln", q_g, st["q_max"])
-                                sc_blk = torch.maximum(p1, p2).amax(dim=2)
+                                qp = F.relu(q_g)
+                                qn = q_g - qp
+                                sc_blk = (
+                                    torch.einsum("bhgld,bhnd->bhgln", qp, st["q_max"])
+                                    + torch.einsum("bhgld,bhnd->bhgln", qn, st["q_min"])
+                                ) * scaling
+                            elif selector == "adaptive_halo" and layer_idx < env_cut:
+                                qp = F.relu(q_g)
+                                qn = q_g - qp
+                                sc_blk = (
+                                    torch.einsum("bhgld,bhnd->bhgln", qp, st["env_max"])
+                                    + torch.einsum("bhgld,bhnd->bhgln", qn, st["env_min"])
+                                ) * scaling
                             else:
-                                q_ir = (q_pre * ir_mask.view(1, 1, 1, d_h)).view(B_sz, n_kv, n_groups, L_cur, d_h)
-                                sc_blk = torch.einsum("bgqld,bgnd->bgqln", q_ir, st["c_ir_4b"]).amax(dim=2)
+                                sc_blk = torch.einsum("bhgld,bhnd->bhgln", q_g, st["c_ir_4b"]) * scaling
 
-                            # Pool top-k blocks across the current chunk/step per KV head
-                            top_idx = torch.topk(sc_blk.amax(dim=2), k=k_eff, dim=-1).indices  # [1, n_kv, k_eff]
-                            idx_exp = top_idx.view(1, n_kv, k_eff, 1, 1).expand(1, n_kv, k_eff, block_size, d_h)
-                            k_u = torch.gather(st["k_cold"], 2, idx_exp).reshape(1, n_kv, k_eff * block_size, d_h)
-                            v_u = torch.gather(st["v_cold"], 2, idx_exp).reshape(1, n_kv, k_eff * block_size, d_h)
-                            k_u_exp = k_u.repeat_interleave(n_groups, dim=1) if n_groups > 1 else k_u
-                            v_u_exp = v_u.repeat_interleave(n_groups, dim=1) if n_groups > 1 else v_u
+                            # Exact per-position top-k selection per KV head [1, n_kv, L_cur, k_eff]
+                            top_idx = torch.topk(sc_blk.amax(dim=2), k=k_eff, dim=-1).indices
+                            if selector == "adaptive_halo" and halo > 0:
+                                sc_u, v_u_exp = _dedup_halo_scores(
+                                    st["k_cold_flat"], st["v_cold_flat"], top_idx,
+                                    block_size=block_size, halo=halo, n_arch=n_arch_tok,
+                                    q_lab=q_lab, n_groups=n_groups, scaling=scaling,
+                                )
+                            else:
+                                h_idx = torch.arange(n_kv, device=device).view(n_kv, 1, 1)
+                                k_u = st["k_cold"][0][h_idx, top_idx[0]].view(1, n_kv, L_cur, k_eff * block_size, d_h)
+                                v_u = st["v_cold"][0][h_idx, top_idx[0]].view(1, n_kv, L_cur, k_eff * block_size, d_h)
+                                k_u_exp = k_u.repeat_interleave(n_groups, dim=1) if n_groups > 1 else k_u
+                                v_u_exp = v_u.repeat_interleave(n_groups, dim=1) if n_groups > 1 else v_u
+                                sc_u = torch.einsum("bhld,bhlud->bhlu", q_lab.float(), k_u_exp.float()) * scaling
 
-                            sc_u = torch.matmul(q_lab.float(), k_u_exp.float().transpose(-2, -1)) * scaling
                             probs = F.softmax(torch.cat([sc_base, sc_u], dim=-1), dim=-1).to(dtype=v_b_exp.dtype)
                             n_b = k_base.shape[2]
-                            out = torch.matmul(probs[..., :n_b], v_b_exp) + torch.matmul(probs[..., n_b:], v_u_exp)
-                            out = out.transpose(1, 2).contiguous().view(B_sz, L_cur, n_q * d_h)
+                            out_b = torch.matmul(probs[..., :n_b], v_b_exp)
+                            out_u = torch.einsum("bhlu,bhlud->bhld", probs[..., n_b:], v_u_exp)
+                            out = (out_b + out_u).transpose(1, 2).contiguous().view(B_sz, L_cur, n_q * d_h)
                             return attn_mod.o_proj(out), None
 
                         return _fwd
@@ -561,9 +654,11 @@ def _run_model_ruler(
                         cur_pos = L_hist + L_q
                         eos_id = getattr(tok, "eos_token_id", None)
 
-                        # 2. Greedy decode up to max_new tokens
-                        for _ in range(max_new - 1):
+                        # 2. Greedy decode up to max_new tokens (stop early on newline once >= 4 tokens emitted)
+                        for step_i in range(max_new - 1):
                             if eos_id is not None and next_tok == eos_id:
+                                break
+                            if step_i >= 4 and "\n" in tok.decode([next_tok], skip_special_tokens=True):
                                 break
                             inp = torch.tensor([[next_tok]], device=device, dtype=torch.long)
                             p_t = torch.tensor([[cur_pos]], device=device, dtype=torch.long)
@@ -577,6 +672,8 @@ def _run_model_ruler(
 
                     gen_text = tok.decode(gen_ids, skip_special_tokens=True)
                     task_res[arm_name].append(_score_recall(gen_text, item["targets"]))
+                    if item["idx"] == 0:
+                        sample_outs[arm_name] = gen_text[:160].replace("\n", " ")
 
                 del layer_state
                 if device.type == "mps":
@@ -589,6 +686,7 @@ def _run_model_ruler(
                 "mean_recall": round(sum(vals) / max(1, len(vals)), 4),
                 "exact_all_hits": sum(1 for v in vals if v >= 0.9999),
                 "n_trials": len(vals),
+                "sample_trial0_output": sample_outs.get(arm, ""),
             }
             for arm, vals in task_res.items()
         }
@@ -600,6 +698,10 @@ def _run_model_ruler(
             ),
             flush=True,
         )
+        if checkpoint_path is not None:
+            checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+            ckpt = {**(meta_payload or {}), **summary}
+            checkpoint_path.write_text(json.dumps(ckpt, indent=2))
 
     return summary
 
@@ -612,6 +714,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--window-size", type=int, default=256)
     p.add_argument("--n-per-task", type=int, default=4)
     p.add_argument("--cold-bits", type=int, default=3)
+    p.add_argument("--envelope-bits", type=int, default=4)
+    p.add_argument("--halo", type=int, default=8)
     p.add_argument("--device", default="auto")
     p.add_argument("--dry-run-tiny", action="store_true")
     p.add_argument("--output", default="")
@@ -638,7 +742,7 @@ def main(argv: list[str] | None = None) -> int:
         model = LlamaForCausalLM(cfg).eval()
         tok = _TinyTok()
         tasks = build_ruler_tasks(tok, _fallback_filler_text(), hist_len=512, window_size=64, sink_tokens=4, n_per_task=1)
-        res = _run_model_ruler(model, tok, tasks, device=torch.device("cpu"), block_size=16, sink_tokens=4, window_size=64, cold_bits=3)
+        res = _run_model_ruler(model, tok, tasks, device=torch.device("cpu"), block_size=16, sink_tokens=4, window_size=64, cold_bits=3, envelope_bits=4, halo=4)
         assert len(res["tasks"]) == 6
         print("DRY_RUN_RULER_OK", list(res["tasks"].keys()), flush=True)
         return 0
@@ -655,10 +759,7 @@ def main(argv: list[str] | None = None) -> int:
         tok, corpus_text,
         hist_len=args.hist_len, window_size=args.window_size, sink_tokens=4, n_per_task=args.n_per_task,
     )
-    res = _run_model_ruler(
-        model, tok, tasks, device=device, block_size=32, sink_tokens=4, window_size=args.window_size, cold_bits=args.cold_bits,
-    )
-    payload = {
+    meta_payload = {
         "benchmark": "honest_ruler_4cat_stress",
         "model": args.model,
         "device": str(device),
@@ -667,7 +768,18 @@ def main(argv: list[str] | None = None) -> int:
         "window_size": args.window_size,
         "block_size": 32,
         "cold_bits": args.cold_bits,
+        "envelope_bits": args.envelope_bits,
+        "halo": args.halo,
         "n_per_task": args.n_per_task,
+    }
+    res = _run_model_ruler(
+        model, tok, tasks, device=device, block_size=32, sink_tokens=4, window_size=args.window_size, cold_bits=args.cold_bits,
+        envelope_bits=args.envelope_bits, halo=args.halo,
+        checkpoint_path=(Path(args.output) if args.output else None),
+        meta_payload=meta_payload,
+    )
+    payload = {
+        **meta_payload,
         "elapsed_s": round(time.perf_counter() - t0, 2),
         **res,
     }

@@ -1,0 +1,124 @@
+"""Plug-and-play Standalone Adaptive Fold & Clean-Desk Prefill Decontamination (`coherence_llm.living`).
+
+Includes strictly standalone pure-LLM geometric mechanisms (no external compiled organism binary):
+  - `anatomy_bands`: task-disjoint band discovery, sink-free multi-hop wavefront relay, & overlapping prose seams
+  - `controller`: adaptive F1/F2 clean-desk prefill decontamination controller
+  - `kernels` + `_native/living_scan.cpp`: vectorized CLR coupling laws & compiled C++17 native scan kernel
+  - `sdpa`: block-aware GQA-native SDPA hook (`coherence_living_sdpa`)
+  - `deliberation`: mirror-symmetric silent inner-layer deliberation
+  - `readwrite_archive`: read/write FoldCore archive with sleep consolidation, provenance unfold, & contradiction patching
+"""
+
+from __future__ import annotations
+
+from coherence_llm.living.anatomy_bands import (
+    BandDiscoveryReport,
+    build_retained_indices_with_seam,
+    discover_living_bands,
+    run_wavefront_clean_desk,
+    wavefront_relay_step,
+)
+from coherence_llm.living.controller import (
+    LivingGenerationResult,
+    LivingReasoningController,
+    build_retained_indices,
+    compact_prompt_ids,
+    run_clean_desk_decontam,
+    tokenize_blocked_prompt,
+)
+from coherence_llm.living.deliberation import (
+    MirrorDeliberationResult,
+    combine_mirror_scores,
+    deliberate_mirror_clean_desk,
+    extract_subdesk_prompt,
+    score_mirror_symmetric_q3,
+)
+from coherence_llm.living.kernels import (
+    CAP_LOG_DEEP,
+    CAP_LOG_FRONTIER,
+    CLR_ETA_DEFAULT,
+    CLR_K0,
+    CLR_K_MAX,
+    CLR_R,
+    EVICT_HARD,
+    LivingCursorState,
+    LivingReasoningConfig,
+    bessel_i0_i1_ratio,
+    clr_step,
+    compute_unicity_fusion,
+    delta_of_coupling,
+    deterministic_argmax,
+    gen_update_frontier_hyst,
+    gen_update_u_candidate,
+    hill_gate,
+    layer_sinkfree_energy,
+    margin_of,
+    native_kernel_available,
+    norm100,
+    phase1_scan,
+    phase1_scan_python,
+    sharpness,
+)
+from coherence_llm.living.readwrite_archive import (
+    LivingFoldPage,
+    LivingReadWriteFoldCore,
+)
+from coherence_llm.living.sdpa import (
+    LIVING_ATTN_IMPL_NAME,
+    attach_living_reasoning,
+    build_prefill_isolation_4d_mask,
+    build_rect_causal_mask,
+    ensure_living_sdpa_registered,
+    reset_living_sdpa_state,
+)
+
+__all__ = [
+    "CAP_LOG_DEEP",
+    "CAP_LOG_FRONTIER",
+    "CLR_ETA_DEFAULT",
+    "CLR_K0",
+    "CLR_K_MAX",
+    "CLR_R",
+    "EVICT_HARD",
+    "LIVING_ATTN_IMPL_NAME",
+    "BandDiscoveryReport",
+    "LivingCursorState",
+    "LivingFoldPage",
+    "LivingGenerationResult",
+    "LivingReadWriteFoldCore",
+    "LivingReasoningConfig",
+    "LivingReasoningController",
+    "MirrorDeliberationResult",
+    "attach_living_reasoning",
+    "bessel_i0_i1_ratio",
+    "build_prefill_isolation_4d_mask",
+    "build_rect_causal_mask",
+    "build_retained_indices",
+    "build_retained_indices_with_seam",
+    "clr_step",
+    "combine_mirror_scores",
+    "compact_prompt_ids",
+    "compute_unicity_fusion",
+    "deliberate_mirror_clean_desk",
+    "delta_of_coupling",
+    "deterministic_argmax",
+    "discover_living_bands",
+    "ensure_living_sdpa_registered",
+    "extract_subdesk_prompt",
+    "gen_update_frontier_hyst",
+    "gen_update_u_candidate",
+    "hill_gate",
+    "layer_sinkfree_energy",
+    "margin_of",
+    "native_kernel_available",
+    "norm100",
+    "phase1_scan",
+    "phase1_scan_python",
+    "reset_living_sdpa_state",
+    "run_clean_desk_decontam",
+    "run_wavefront_clean_desk",
+    "score_mirror_symmetric_q3",
+    "sharpness",
+    "tokenize_blocked_prompt",
+    "wavefront_relay_step",
+]

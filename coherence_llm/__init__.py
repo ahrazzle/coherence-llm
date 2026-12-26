@@ -24,7 +24,20 @@ Quick start::
 
 __version__ = "0.3.0"
 
-from coherence_llm import anatomy, heal, memory, optimize, portable
+from coherence_llm import anatomy, heal, living, memory, optimize, portable
+from coherence_llm.living import (
+    BandDiscoveryReport,
+    LivingFoldPage,
+    LivingReadWriteFoldCore,
+    LivingReasoningConfig,
+    LivingReasoningController,
+    MirrorDeliberationResult,
+    attach_living_reasoning,
+    build_retained_indices_with_seam,
+    deliberate_mirror_clean_desk,
+    discover_living_bands,
+    run_wavefront_clean_desk,
+)
 from coherence_llm.memory import (
     FoldKVCache,
     FoldKVConfig,
@@ -43,9 +56,21 @@ __all__ = [
     "__version__",
     "anatomy",
     "heal",
+    "living",
     "memory",
     "portable",
     "optimize",
+    "BandDiscoveryReport",
+    "LivingFoldPage",
+    "LivingReadWriteFoldCore",
+    "LivingReasoningConfig",
+    "LivingReasoningController",
+    "MirrorDeliberationResult",
+    "attach_living_reasoning",
+    "build_retained_indices_with_seam",
+    "deliberate_mirror_clean_desk",
+    "discover_living_bands",
+    "run_wavefront_clean_desk",
     "FoldKVConfig",
     "FoldKVCache",
     "attach_fold_memory",

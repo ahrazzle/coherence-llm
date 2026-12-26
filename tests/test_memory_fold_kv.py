@@ -196,3 +196,62 @@ def test_pure_hf_cache_without_hooks_and_spherical_ivf_unit() -> None:
     mask, scanned = ivf.probe(q, n_probe=2)
     assert mask.shape == (4, 5, 64)
     assert scanned < 64.0
+
+
+def test_depth_adaptive_ir_envelope_and_seam_halo_end_to_end() -> None:
+    """Verify depth_adaptive_ir (early Pre-RoPE IR envelope + deep 4-bit centroid) + zero-cost seam halo."""
+    torch.manual_seed(17)
+    cfg_m = Qwen3Config(
+        vocab_size=128,
+        hidden_size=64,
+        intermediate_size=128,
+        num_hidden_layers=6,
+        num_attention_heads=4,
+        num_key_value_heads=2,
+        head_dim=16,
+        max_position_embeddings=512,
+    )
+    model = Qwen3ForCausalLM(cfg_m).eval()
+    prompt = torch.randint(0, 128, (1, 120))
+
+    for rebase in (False, True):
+        cfg = FoldKVConfig(
+            block_size=8,
+            sink_tokens=4,
+            window_size=24,
+            k_unfold=3,
+            cold_bits=3,
+            radar_mode="depth_adaptive_ir",
+            envelope_layer_frac=0.34,
+            envelope_bits=4,
+            seam_halo=3,
+            rebase_positions=rebase,
+        )
+        with attach_fold_memory(model, cfg) as cache:
+            with torch.inference_mode():
+                gen = model.generate(
+                    input_ids=prompt,
+                    past_key_values=cache,
+                    max_new_tokens=5,
+                    do_sample=False,
+                    pad_token_id=0,
+                )
+            assert gen.shape == (1, 125)
+            # Layers 0, 1, 2 (ceil(6 * 0.34) == 3) use Pre-RoPE IR Envelope; layers 3, 4, 5 use 4-bit centroid
+            assert [cache.get_layer(i).use_ir_envelope for i in range(6)] == [True, True, True, False, False, False]
+            l0 = cache.get_layer(0)
+            l5 = cache.get_layer(5)
+            assert l0.num_archived_blocks >= 8
+            # Zero UV leak on both lab-frame mean-pos envelope and content-frame envelope
+            uv_mask = ~l0.ir_mask
+            if bool(uv_mask.any()):
+                assert float(l0.radar_box_min[0][..., uv_mask].abs().max().item()) == 0.0
+                assert float(l0.radar_box_max[0][..., uv_mask].abs().max().item()) == 0.0
+                assert float(l0.radar_box_min_pre[0][..., uv_mask].abs().max().item()) == 0.0
+                assert float(l0.radar_box_max_pre[0][..., uv_mask].abs().max().item()) == 0.0
+            # Honest byte accounting: envelope layer costs exactly 2x centroid layer at 4-bit
+            assert l0.memory_bytes()["radar_bytes"] == 2 * l5.memory_bytes()["radar_bytes"]
+            # Halo deduplication on adjacent blocks [1, 2]: total span = 2*(8+6)=28, unique valid = (16+6)=22
+            adj = torch.tensor([[[[1, 2]], [[1, 2]]]], dtype=torch.long)  # [1, 2, 1, 2]
+            _, _, keep = l0.unfold_blocks_with_halo(adj, halo=3, device=torch.device("cpu"), dtype=torch.float32)
+            assert int(keep[0, 0, 0].sum().item()) == 22

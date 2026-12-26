@@ -201,6 +201,7 @@ class MonoidFoldLayer(CacheLayerMixin):
         self._ret_v: list[torch.Tensor] = []    # [B, n_kv, m, d_h] float16 cpu
         self._ret_pos: list[torch.Tensor] = []  # [m] float32 cpu
         self._ret_cat: tuple[torch.Tensor, torch.Tensor, torch.Tensor] | None = None
+        self._ret_ir_norm: torch.Tensor | None = None
 
         # Currently unfolded exact rows (subtracted from their owning bin moments)
         self.unf_k_pre: torch.Tensor | None = None  # [B, n_kv, U, d_h]
@@ -307,13 +308,45 @@ class MonoidFoldLayer(CacheLayerMixin):
             self._ret_v.append(self.v_win[:, :, :n_over, :].detach().to("cpu", dtype=torch.float16).contiguous())
             self._ret_pos.append(self.pos_win[:n_over].detach().to("cpu", dtype=torch.float32).contiguous())
             self._ret_cat = None
+            self._ret_ir_norm = None
 
-        for i in range(n_over):
-            self._push_bin(
-                k0=self.k_win_pre[:, :, i, :],
-                v0=self.v_win[:, :, i, :],
-                p0=float(self.pos_win[i].item()),
+        kf_all = self.k_win_pre[:, :, :n_over, :].detach().float()
+        vf_all = self.v_win[:, :, :n_over, :].detach().float()
+        p_list = self.pos_win[:n_over].detach().cpu().tolist()
+        cursor = 0
+        while cursor < n_over:
+            rem = n_over - cursor
+            max_lvl = rem.bit_length() - 1
+            if self.bins:
+                max_lvl = min(max_lvl, self.bins[-1].level)
+            step = 1 << max_lvl
+            kc = kf_all[:, :, cursor : cursor + step, :]
+            vc = vf_all[:, :, cursor : cursor + step, :]
+            sum_k = kc.sum(dim=2)
+            sum_v = vc.sum(dim=2)
+            sum_k2 = sum_kv = sum_kkT = None
+            if self.config.rung != "floor":
+                sum_k2 = (kc * kc).sum(dim=2)
+                sum_kv = (kc * vc).sum(dim=2)
+                if self.config.rung == "c3l-full":
+                    sum_kkT = torch.einsum("bhld,bhle->bhde", kc, kc)
+            b = MonoidBin(
+                level=max_lvl,
+                mass=step,
+                sum_k=sum_k,
+                sum_v=sum_v,
+                sum_pos=float(sum(p_list[cursor : cursor + step])),
+                pos_lo=float(p_list[cursor]),
+                pos_hi=float(p_list[cursor + step - 1]),
+                sum_k2=sum_k2,
+                sum_kv=sum_kv,
+                sum_kkT=sum_kkT,
             )
+            self.bins.append(b)
+            while len(self.bins) >= 2 and self.bins[-1].level == self.bins[-2].level:
+                younger = self.bins.pop()
+                self.bins[-1].merge_(younger)
+            cursor += step
         self.evicted_tokens += n_over
         self.k_win_pre = self.k_win_pre[:, :, n_over:, :].contiguous()
         self.v_win = self.v_win[:, :, n_over:, :].contiguous()
@@ -477,25 +510,36 @@ class MonoidFoldLayer(CacheLayerMixin):
             self.unf_last_used[slot] = stamp
 
         added = 0
-        for idx, p, b in plan:
-            if not strict and self.n_unfolded >= self.config.unfold_cap:
-                oldest = min(range(len(self.unf_last_used)), key=lambda i: self.unf_last_used[i])
-                self.refold_indices([oldest])
-            k_row = rk[:, :, idx, :].to(device=dev, dtype=dt)
-            v_row = rv[:, :, idx, :].to(device=dev, dtype=dt)
-            self._apply_row_surgery(b, k_row, v_row, p, sign=-1.0)
-            p_t = torch.tensor([p], device=dev, dtype=torch.float32)
+        if plan:
+            if not strict and self.n_unfolded + len(plan) > self.config.unfold_cap:
+                if len(plan) >= self.config.unfold_cap:
+                    if self.n_unfolded > 0:
+                        self.refold_indices(list(range(self.n_unfolded)))
+                    plan = plan[-self.config.unfold_cap :]
+                else:
+                    n_evict = self.n_unfolded + len(plan) - self.config.unfold_cap
+                    oldest_order = sorted(range(len(self.unf_last_used)), key=lambda i: self.unf_last_used[i])
+                    self.refold_indices(oldest_order[:n_evict])
+
+            plan_idx = torch.tensor([idx for idx, _, _ in plan], dtype=torch.long)
+            k_batch = rk[:, :, plan_idx, :].to(device=dev, dtype=dt)
+            v_batch = rv[:, :, plan_idx, :].to(device=dev, dtype=dt)
+            p_batch = torch.tensor([p for _, p, _ in plan], device=dev, dtype=torch.float32)
+
+            for j, (_, p, b) in enumerate(plan):
+                self._apply_row_surgery(b, k_batch[:, :, j, :], v_batch[:, :, j, :], p, sign=-1.0)
+
             if self.unf_k_pre is None:
-                self.unf_k_pre = k_row.unsqueeze(2)
-                self.unf_v = v_row.unsqueeze(2)
-                self.unf_pos = p_t
+                self.unf_k_pre = k_batch
+                self.unf_v = v_batch
+                self.unf_pos = p_batch
             else:
                 assert self.unf_v is not None and self.unf_pos is not None
-                self.unf_k_pre = torch.cat([self.unf_k_pre, k_row.unsqueeze(2)], dim=2)
-                self.unf_v = torch.cat([self.unf_v, v_row.unsqueeze(2)], dim=2)
-                self.unf_pos = torch.cat([self.unf_pos, p_t], dim=0)
-            self.unf_last_used.append(stamp)
-            added += 1
+                self.unf_k_pre = torch.cat([self.unf_k_pre, k_batch], dim=2)
+                self.unf_v = torch.cat([self.unf_v, v_batch], dim=2)
+                self.unf_pos = torch.cat([self.unf_pos, p_batch], dim=0)
+            self.unf_last_used.extend([stamp] * len(plan))
+            added = len(plan)
 
         if strict and added > 0:
             assert self.unf_pos is not None
@@ -567,8 +611,9 @@ class MonoidFoldLayer(CacheLayerMixin):
         n_g = max(1, n_q // n_kv)
         q_ir = q_pre[0, :, -1, :].detach().float().cpu()[:, ir_m]  # [n_q, d_ir]
         q_ir = F.normalize(q_ir, dim=-1, eps=1e-6).view(n_kv, n_g, -1)
-        k_ir = F.normalize(rk[0, :, :, ir_m].float(), dim=-1, eps=1e-6)  # [n_kv, n_ret, d_ir]
-        scores = torch.einsum("hgd,hnd->hgn", q_ir, k_ir).amax(dim=(0, 1))  # [n_ret]
+        if self._ret_ir_norm is None or int(self._ret_ir_norm.shape[1]) != n_ret:
+            self._ret_ir_norm = F.normalize(rk[0, :, :, ir_m].float(), dim=-1, eps=1e-6)  # [n_kv, n_ret, d_ir]
+        scores = torch.einsum("hgd,hnd->hgn", q_ir, self._ret_ir_norm).amax(dim=(0, 1))  # [n_ret]
 
         top_centers = torch.topk(scores, k=min(k_req, n_ret)).indices.tolist()
         span = int(self.config.unfold_span)
@@ -991,14 +1036,10 @@ def _make_monoid_attention_forward(
         d_h = int(getattr(self, "head_dim", pkv.head_dim))
         scaling = float(getattr(self, "scaling", 1.0 / math.sqrt(d_h)))
 
-        q_pre = self.q_proj(hidden_states).view(B_batch, L_q, -1, d_h)
-        k_pre = self.k_proj(hidden_states).view(B_batch, L_q, -1, d_h)
-        v_raw = self.v_proj(hidden_states).view(B_batch, L_q, -1, d_h)
+        q_pre = self.q_proj(hidden_states).view(B_batch, L_q, -1, d_h).transpose(1, 2)
+        k_pre = self.k_proj(hidden_states).view(B_batch, L_q, -1, d_h).transpose(1, 2)
+        v_raw = self.v_proj(hidden_states).view(B_batch, L_q, -1, d_h).transpose(1, 2)
         q_pre, k_pre = _apply_optional_qk_norm(self, q_pre, k_pre)
-
-        q_pre = q_pre.transpose(1, 2)
-        k_pre = k_pre.transpose(1, 2)
-        v_raw = v_raw.transpose(1, 2)
         n_q = int(q_pre.shape[1])
 
         start_pos = layer_cache.total_tokens

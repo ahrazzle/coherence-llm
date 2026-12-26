@@ -1,0 +1,322 @@
+{
+  "benchmark": "honest_ruler_4cat_stress",
+  "model": "Qwen/Qwen2.5-7B",
+  "device": "mps",
+  "dtype": "torch.bfloat16",
+  "hist_len": 4096,
+  "window_size": 256,
+  "block_size": 32,
+  "cold_bits": 3,
+  "envelope_bits": 4,
+  "halo": 8,
+  "n_per_task": 3,
+  "elapsed_s": 3264.29,
+  "meta_bytes_per_head_block": {
+    "quest_fp16_k8": 512.0,
+    "foldkv_v03_centroid_k8": 54.0,
+    "foldkv_v04_adaptive_k8": 73.29,
+    "foldkv_v04_adaptive_k16": 73.29
+  },
+  "tasks": {
+    "niah_single": {
+      "exact_full_kv": {
+        "mean_recall": 1.0,
+        "exact_all_hits": 3,
+        "n_trials": 3,
+        "sample_trial0_output": "2998500.  "
+      },
+      "window_only_k0": {
+        "mean_recall": 0.0,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "100.  Question: What is the significance"
+      },
+      "monoid_lossy_off": {
+        "mean_recall": 0.0,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "100.  Question: What is the name"
+      },
+      "monoid_unfold_on": {
+        "mean_recall": 1.0,
+        "exact_all_hits": 3,
+        "n_trials": 3,
+        "sample_trial0_output": "2998500.  "
+      },
+      "quest_fp16_k8": {
+        "mean_recall": 1.0,
+        "exact_all_hits": 3,
+        "n_trials": 3,
+        "sample_trial0_output": "2998500.  "
+      },
+      "foldkv_v03_centroid_k8": {
+        "mean_recall": 1.0,
+        "exact_all_hits": 3,
+        "n_trials": 3,
+        "sample_trial0_output": "2998500.  "
+      },
+      "foldkv_v04_adaptive_k8": {
+        "mean_recall": 1.0,
+        "exact_all_hits": 3,
+        "n_trials": 3,
+        "sample_trial0_output": "2998500.  "
+      },
+      "foldkv_v04_adaptive_k16": {
+        "mean_recall": 1.0,
+        "exact_all_hits": 3,
+        "n_trials": 3,
+        "sample_trial0_output": "2998500.  "
+      }
+    },
+    "niah_multikey": {
+      "exact_full_kv": {
+        "mean_recall": 1.0,
+        "exact_all_hits": 3,
+        "n_trials": 3,
+        "sample_trial0_output": "5025425.  "
+      },
+      "window_only_k0": {
+        "mean_recall": 0.0,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "100.  Question: What is the name"
+      },
+      "monoid_lossy_off": {
+        "mean_recall": 0.0,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "100.  Question: What is the name"
+      },
+      "monoid_unfold_on": {
+        "mean_recall": 0.6667,
+        "exact_all_hits": 2,
+        "n_trials": 3,
+        "sample_trial0_output": "5025425.  "
+      },
+      "quest_fp16_k8": {
+        "mean_recall": 1.0,
+        "exact_all_hits": 3,
+        "n_trials": 3,
+        "sample_trial0_output": "5025425.  "
+      },
+      "foldkv_v03_centroid_k8": {
+        "mean_recall": 0.6667,
+        "exact_all_hits": 2,
+        "n_trials": 3,
+        "sample_trial0_output": "5025425.  "
+      },
+      "foldkv_v04_adaptive_k8": {
+        "mean_recall": 0.6667,
+        "exact_all_hits": 2,
+        "n_trials": 3,
+        "sample_trial0_output": "5025425.  "
+      },
+      "foldkv_v04_adaptive_k16": {
+        "mean_recall": 1.0,
+        "exact_all_hits": 3,
+        "n_trials": 3,
+        "sample_trial0_output": "5025425.  "
+      }
+    },
+    "niah_multivalue": {
+      "exact_full_kv": {
+        "mean_recall": 1.0,
+        "exact_all_hits": 3,
+        "n_trials": 3,
+        "sample_trial0_output": "7314012, 9616569, 2280435, and 6710873.  "
+      },
+      "window_only_k0": {
+        "mean_recall": 0.0,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 1"
+      },
+      "monoid_lossy_off": {
+        "mean_recall": 0.0,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 1"
+      },
+      "monoid_unfold_on": {
+        "mean_recall": 0.3333,
+        "exact_all_hits": 1,
+        "n_trials": 3,
+        "sample_trial0_output": "7311315, 7311316, 7311317, 7311318, "
+      },
+      "quest_fp16_k8": {
+        "mean_recall": 1.0,
+        "exact_all_hits": 3,
+        "n_trials": 3,
+        "sample_trial0_output": "7314012, 9616569, 2280435, 6710873.  "
+      },
+      "foldkv_v03_centroid_k8": {
+        "mean_recall": 0.5,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "7314012, 2280473, 6710873, 2280473, "
+      },
+      "foldkv_v04_adaptive_k8": {
+        "mean_recall": 0.75,
+        "exact_all_hits": 1,
+        "n_trials": 3,
+        "sample_trial0_output": "7314012, 2280873, 6710873, and 6710873.  "
+      },
+      "foldkv_v04_adaptive_k16": {
+        "mean_recall": 1.0,
+        "exact_all_hits": 3,
+        "n_trials": 3,
+        "sample_trial0_output": "7314012, 2280435, 6710873, and 9616569.  "
+      }
+    },
+    "vt_multihop": {
+      "exact_full_kv": {
+        "mean_recall": 0.3333,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "13242, 13242, 13242, 13242.  "
+      },
+      "window_only_k0": {
+        "mean_recall": 0.0,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "13242, 13242, 13242, 13242. "
+      },
+      "monoid_lossy_off": {
+        "mean_recall": 0.0,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "13242, 13242, 13242, 13242.  "
+      },
+      "monoid_unfold_on": {
+        "mean_recall": 0.0,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "13242, 13242, 13242, 13242.  "
+      },
+      "quest_fp16_k8": {
+        "mean_recall": 0.4167,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "13242, 13242, 13242, 13242.  "
+      },
+      "foldkv_v03_centroid_k8": {
+        "mean_recall": 0.0,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "13242, 13242, 13242, 13242.  "
+      },
+      "foldkv_v04_adaptive_k8": {
+        "mean_recall": 0.0,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "13242, 13242, 13242, 13242.  "
+      },
+      "foldkv_v04_adaptive_k16": {
+        "mean_recall": 0.1667,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "13242, 13242, 13242, 13242.  "
+      }
+    },
+    "cwe_aggregation": {
+      "exact_full_kv": {
+        "mean_recall": 0.5667,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "1. human, 2. cigar, 3. house, 4. halve, 5. handy, 6. frame, 7. guild, "
+      },
+      "window_only_k0": {
+        "mean_recall": 0.0,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10."
+      },
+      "monoid_lossy_off": {
+        "mean_recall": 0.0,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10."
+      },
+      "monoid_unfold_on": {
+        "mean_recall": 0.1333,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "1. human, 2. cigar, 3. human, 4. human, 5. human, 6. human, 7. human, 8"
+      },
+      "quest_fp16_k8": {
+        "mean_recall": 0.5,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "1. human, 2. humus, 3. cigar, 4. frame, 5. handy, 6. house, 7. forum, "
+      },
+      "foldkv_v03_centroid_k8": {
+        "mean_recall": 0.4333,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "1. human, 2. cigar, 3. house, 4. halve, 5. handy, 6. frame, 7. gable,"
+      },
+      "foldkv_v04_adaptive_k8": {
+        "mean_recall": 0.4667,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "1. human, 2. cigar, 3. halve, 4. house, 5. frame, 6. handy, 7. humus,"
+      },
+      "foldkv_v04_adaptive_k16": {
+        "mean_recall": 0.6,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "1. human, 2. cigar, 3. house, 4. halve, 5. frame, 6. handy, 7. guild, "
+      }
+    },
+    "qa_multidoc": {
+      "exact_full_kv": {
+        "mean_recall": 1.0,
+        "exact_all_hits": 3,
+        "n_trials": 3,
+        "sample_trial0_output": " Dr. Helena Vance and is located in Valparaiso.  "
+      },
+      "window_only_k0": {
+        "mean_recall": 0.0,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": " Dr. Charles A. Young and is located in Washington, D.C.  "
+      },
+      "monoid_lossy_off": {
+        "mean_recall": 0.0,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "18th-century astronomer William Herschel and is located in Bath, England.  "
+      },
+      "monoid_unfold_on": {
+        "mean_recall": 0.0,
+        "exact_all_hits": 0,
+        "n_trials": 3,
+        "sample_trial0_output": "1859 by the late Prof. J. Hill and is located in St. Paul.  "
+      },
+      "quest_fp16_k8": {
+        "mean_recall": 0.6667,
+        "exact_all_hits": 2,
+        "n_trials": 3,
+        "sample_trial0_output": " Dr. Claire Beaumont and is located in Besancon.  "
+      },
+      "foldkv_v03_centroid_k8": {
+        "mean_recall": 1.0,
+        "exact_all_hits": 3,
+        "n_trials": 3,
+        "sample_trial0_output": " Dr. Helena Vance and is located in Valparaiso.  "
+      },
+      "foldkv_v04_adaptive_k8": {
+        "mean_recall": 0.8333,
+        "exact_all_hits": 2,
+        "n_trials": 3,
+        "sample_trial0_output": " Dr. John E. B. Hill and is located in the city of Valparaiso.  "
+      },
+      "foldkv_v04_adaptive_k16": {
+        "mean_recall": 1.0,
+        "exact_all_hits": 3,
+        "n_trials": 3,
+        "sample_trial0_output": " Dr. Helena Vance and is located in Valparaiso.  "
+      }
+    }
+  }
+}
