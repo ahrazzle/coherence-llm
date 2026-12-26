@@ -1,0 +1,391 @@
+{
+  "benchmark": "ruler_vt_4hop_wavefront_vs_singlepass",
+  "model": "Qwen/Qwen2.5-7B",
+  "device": "mps",
+  "dtype": "torch.bfloat16",
+  "hist_len": 4096,
+  "window_size": 256,
+  "n_trials": 8,
+  "cold_bits": 3,
+  "band_discovery": {
+    "q2_layers": [
+      2,
+      4,
+      8,
+      15
+    ],
+    "q3_layers": [
+      15,
+      20,
+      21
+    ],
+    "q2_hits": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "discover_sec": 10.73
+  },
+  "arms": {
+    "exact_full_kv": {
+      "mean_recall": 0.4062,
+      "exact_4of4_trials": 1,
+      "n_trials": 8,
+      "per_trial_recall": [
+        0.0,
+        0.5,
+        0.5,
+        0.0,
+        0.5,
+        1.0,
+        0.5,
+        0.25
+      ],
+      "sample_outputs_t0_t2": [
+        "13242, 13242, 13242, 13242.  ",
+        "1. VAR GRANITE = 70319, 2. VAR ALPHA = GRANITE, 3. VAR",
+        "1. VAR ECHO = 46160, 2. VAR LOTUS = ECHO, 3. VAR BRA"
+      ]
+    },
+    "window_only_k0": {
+      "mean_recall": 0.0,
+      "exact_4of4_trials": 0,
+      "n_trials": 8,
+      "per_trial_recall": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sample_outputs_t0_t2": [
+        "13242, 13242, 13242, 13242. ",
+        "111, A, B, C.  ",
+        "1, 2, 3, 4.  "
+      ]
+    },
+    "quest_fp16_k8": {
+      "mean_recall": 0.2188,
+      "exact_4of4_trials": 0,
+      "n_trials": 8,
+      "per_trial_recall": [
+        0.0,
+        0.75,
+        0.5,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.5
+      ],
+      "sample_outputs_t0_t2": [
+        "13242, 13242, 13242, 13242.  ",
+        "1. VAR ALPHA = GRANITE, 2. VAR BETA = IVORY, 3. VAR GAMMA = ALPHA,",
+        "1. VAR BRAVO = LOTUS, 2. VAR BRAVO = LOTUS, 3. VAR BRAVO = LOTUS"
+      ]
+    },
+    "foldkv_v04_adaptive_k16": {
+      "mean_recall": 0.1562,
+      "exact_4of4_trials": 0,
+      "n_trials": 8,
+      "per_trial_recall": [
+        0.0,
+        0.5,
+        0.0,
+        0.0,
+        0.5,
+        0.25,
+        0.0,
+        0.0
+      ],
+      "sample_outputs_t0_t2": [
+        "13242, 13242, 13242, 13242.  ",
+        "1. VAR ALPHA = 70319, 2. VAR IVORY = 70319, 3",
+        "1. VAR A = 46160, 2. VAR B = 46160, 3."
+      ]
+    },
+    "wavefront_clean_desk_b32": {
+      "mean_recall": 0.375,
+      "exact_4of4_trials": 0,
+      "n_trials": 8,
+      "per_trial_recall": [
+        0.0,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.0
+      ],
+      "sample_outputs_t0_t2": [
+        "13242, 13242, 13242, 13242.  ",
+        "1. VAR GRANITE = 70319, 2. VAR ALPHA = GRANITE, 3. VAR",
+        "1. VAR ECHO = 46160, 2. VAR LOTUS = ECHO, 3. VAR BRA"
+      ],
+      "mean_hops_discovered_of_4": 2.88,
+      "all_4_hops_discovered_trials": 4,
+      "mean_retained_doc_tokens": 313.0,
+      "mean_clean_desk_compression": 13.09
+    },
+    "wavefront_clean_desk_b64": {
+      "mean_recall": 0.25,
+      "exact_4of4_trials": 0,
+      "n_trials": 8,
+      "per_trial_recall": [
+        0.0,
+        0.5,
+        0.5,
+        0.0,
+        0.5,
+        0.5,
+        0.0,
+        0.0
+      ],
+      "sample_outputs_t0_t2": [
+        "13242, 13242, 13242, 13242.  ",
+        "1. VAR GRANITE = 70319, 2. VAR ALPHA = GRANITE, 3. VAR",
+        "1. VAR ECHO = 46160, 2. VAR LOTUS = ECHO, 3. VAR BRA"
+      ],
+      "mean_hops_discovered_of_4": 1.88,
+      "all_4_hops_discovered_trials": 1,
+      "mean_retained_doc_tokens": 512.0,
+      "mean_clean_desk_compression": 8.0
+    }
+  },
+  "wavefront_chain_diagnostics": {
+    "wavefront_clean_desk_b32": [
+      {
+        "trial": 0,
+        "targets": [
+          "HARBOR",
+          "CINDER",
+          "JASPER",
+          "ECHO"
+        ],
+        "hops_covered_of_4": 1,
+        "retained_doc_tokens": 316,
+        "compression_ratio": 12.96,
+        "n_selected_blocks": 7,
+        "recall": 0.0
+      },
+      {
+        "trial": 1,
+        "targets": [
+          "GRANITE",
+          "ALPHA",
+          "HARBOR",
+          "IVORY"
+        ],
+        "hops_covered_of_4": 3,
+        "retained_doc_tokens": 308,
+        "compression_ratio": 13.3,
+        "n_selected_blocks": 7,
+        "recall": 0.5
+      },
+      {
+        "trial": 2,
+        "targets": [
+          "ECHO",
+          "LOTUS",
+          "BRAVO",
+          "ALPHA"
+        ],
+        "hops_covered_of_4": 4,
+        "retained_doc_tokens": 308,
+        "compression_ratio": 13.3,
+        "n_selected_blocks": 7,
+        "recall": 0.5
+      },
+      {
+        "trial": 3,
+        "targets": [
+          "HARBOR",
+          "LOTUS",
+          "KELP",
+          "GRANITE"
+        ],
+        "hops_covered_of_4": 4,
+        "retained_doc_tokens": 308,
+        "compression_ratio": 13.3,
+        "n_selected_blocks": 7,
+        "recall": 0.5
+      },
+      {
+        "trial": 4,
+        "targets": [
+          "GRANITE",
+          "FLINT",
+          "ECHO",
+          "HARBOR"
+        ],
+        "hops_covered_of_4": 2,
+        "retained_doc_tokens": 324,
+        "compression_ratio": 12.64,
+        "n_selected_blocks": 7,
+        "recall": 0.5
+      },
+      {
+        "trial": 5,
+        "targets": [
+          "DELTA",
+          "CINDER",
+          "HARBOR",
+          "ALPHA"
+        ],
+        "hops_covered_of_4": 4,
+        "retained_doc_tokens": 308,
+        "compression_ratio": 13.3,
+        "n_selected_blocks": 7,
+        "recall": 0.5
+      },
+      {
+        "trial": 6,
+        "targets": [
+          "GRANITE",
+          "FLINT",
+          "JASPER",
+          "ALPHA"
+        ],
+        "hops_covered_of_4": 4,
+        "retained_doc_tokens": 308,
+        "compression_ratio": 13.3,
+        "n_selected_blocks": 7,
+        "recall": 0.5
+      },
+      {
+        "trial": 7,
+        "targets": [
+          "CINDER",
+          "JASPER",
+          "HARBOR",
+          "LOTUS"
+        ],
+        "hops_covered_of_4": 1,
+        "retained_doc_tokens": 324,
+        "compression_ratio": 12.64,
+        "n_selected_blocks": 7,
+        "recall": 0.0
+      }
+    ],
+    "wavefront_clean_desk_b64": [
+      {
+        "trial": 0,
+        "targets": [
+          "HARBOR",
+          "CINDER",
+          "JASPER",
+          "ECHO"
+        ],
+        "hops_covered_of_4": 2,
+        "retained_doc_tokens": 516,
+        "compression_ratio": 7.94,
+        "n_selected_blocks": 7,
+        "recall": 0.0
+      },
+      {
+        "trial": 1,
+        "targets": [
+          "GRANITE",
+          "ALPHA",
+          "HARBOR",
+          "IVORY"
+        ],
+        "hops_covered_of_4": 2,
+        "retained_doc_tokens": 500,
+        "compression_ratio": 8.19,
+        "n_selected_blocks": 7,
+        "recall": 0.5
+      },
+      {
+        "trial": 2,
+        "targets": [
+          "ECHO",
+          "LOTUS",
+          "BRAVO",
+          "ALPHA"
+        ],
+        "hops_covered_of_4": 4,
+        "retained_doc_tokens": 532,
+        "compression_ratio": 7.7,
+        "n_selected_blocks": 7,
+        "recall": 0.5
+      },
+      {
+        "trial": 3,
+        "targets": [
+          "HARBOR",
+          "LOTUS",
+          "KELP",
+          "GRANITE"
+        ],
+        "hops_covered_of_4": 1,
+        "retained_doc_tokens": 500,
+        "compression_ratio": 8.19,
+        "n_selected_blocks": 7,
+        "recall": 0.0
+      },
+      {
+        "trial": 4,
+        "targets": [
+          "GRANITE",
+          "FLINT",
+          "ECHO",
+          "HARBOR"
+        ],
+        "hops_covered_of_4": 2,
+        "retained_doc_tokens": 532,
+        "compression_ratio": 7.7,
+        "n_selected_blocks": 7,
+        "recall": 0.5
+      },
+      {
+        "trial": 5,
+        "targets": [
+          "DELTA",
+          "CINDER",
+          "HARBOR",
+          "ALPHA"
+        ],
+        "hops_covered_of_4": 2,
+        "retained_doc_tokens": 516,
+        "compression_ratio": 7.94,
+        "n_selected_blocks": 7,
+        "recall": 0.5
+      },
+      {
+        "trial": 6,
+        "targets": [
+          "GRANITE",
+          "FLINT",
+          "JASPER",
+          "ALPHA"
+        ],
+        "hops_covered_of_4": 1,
+        "retained_doc_tokens": 500,
+        "compression_ratio": 8.19,
+        "n_selected_blocks": 7,
+        "recall": 0.0
+      },
+      {
+        "trial": 7,
+        "targets": [
+          "CINDER",
+          "JASPER",
+          "HARBOR",
+          "LOTUS"
+        ],
+        "hops_covered_of_4": 1,
+        "retained_doc_tokens": 500,
+        "compression_ratio": 8.19,
+        "n_selected_blocks": 7,
+        "recall": 0.0
+      }
+    ]
+  },
+  "elapsed_s": 699.33
+}

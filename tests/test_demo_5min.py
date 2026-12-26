@@ -21,6 +21,7 @@ RECEIPT_FAIR_QUEST_PATH = REPO_ROOT / "results" / "fair_fp16_quest_vs_ir_apple_s
 RECEIPT_SEAM_PATH = REPO_ROOT / "results" / "diag_multikey_seam_qwen25_7b.json"
 RECEIPT_ADAPTIVE_PATH = REPO_ROOT / "results" / "diag_adaptive_envelope_apple_silicon.json"
 RECEIPT_RULER_PATH = REPO_ROOT / "results" / "honest_ruler_qwen25_7b_v04_before_after_apple_silicon.json"
+RECEIPT_WAVEFRONT_VT_PATH = REPO_ROOT / "results" / "ruler_vt_wavefront_qwen25_7b_apple_silicon.json"
 RECEIPT_7B_PATH = REPO_ROOT / "results" / "full_stack_7b_apple_silicon.json"
 
 
@@ -117,6 +118,15 @@ def test_llamacpp_1m_and_full_stack_7b_receipts_integrity() -> None:
         assert tdata["monoid_lossy_off"]["mean_recall"] == 0.0, f"Unexpected lossy hit in RULER {tname}"
     for tname in ("niah_single", "niah_multikey", "niah_multivalue", "qa_multidoc"):
         assert dr["tasks"][tname]["foldkv_v04_adaptive_k16"]["mean_recall"] == 1.0
+
+    assert RECEIPT_WAVEFRONT_VT_PATH.exists(), f"Missing Wavefront VT receipt: {RECEIPT_WAVEFRONT_VT_PATH}"
+    dwf = json.loads(RECEIPT_WAVEFRONT_VT_PATH.read_text())
+    wf_arms = dwf["arms"]
+    assert wf_arms["window_only_k0"]["mean_recall"] == 0.0
+    assert wf_arms["wavefront_clean_desk_b32"]["mean_recall"] > wf_arms["quest_fp16_k8"]["mean_recall"]
+    assert wf_arms["wavefront_clean_desk_b32"]["mean_recall"] > wf_arms["foldkv_v04_adaptive_k16"]["mean_recall"]
+    assert wf_arms["wavefront_clean_desk_b32"]["mean_clean_desk_compression"] > 10.0
+    assert len(dwf["band_discovery"]["q2_layers"]) >= 2
 
 
 def test_qk_norm_supports_per_head_and_full_width_olmo2() -> None:
