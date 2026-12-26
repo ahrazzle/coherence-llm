@@ -1,0 +1,372 @@
+{
+  "benchmark": "fair_fp16_quest_vs_ir_centroid",
+  "device": "mps",
+  "dtype": "torch.bfloat16",
+  "models": {
+    "allenai/OLMo-2-1124-7B": {
+      "n_trials": 16,
+      "hist_len": 4096,
+      "k_unfold": 4,
+      "cold_bits": 3,
+      "has_qk_norm": true,
+      "ir_dims": "98/128",
+      "arms": {
+        "exact_full_kv": {
+          "exact_hits": 16,
+          "n": 16,
+          "acc": 1.0,
+          "mean_layer_needle_block_hit_rate": 1.0,
+          "meta_bytes_per_head_block": 0,
+          "per_trial_hits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "window_only_k0": {
+          "exact_hits": 0,
+          "n": 16,
+          "acc": 0.0,
+          "mean_layer_needle_block_hit_rate": 0.0,
+          "meta_bytes_per_head_block": 0,
+          "per_trial_hits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "quest_fp16_per_head": {
+          "exact_hits": 9,
+          "n": 16,
+          "acc": 0.5625,
+          "mean_layer_needle_block_hit_rate": 0.4805,
+          "meta_bytes_per_head_block": 512,
+          "per_trial_hits": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        "quest_4bit_per_vec": {
+          "exact_hits": 8,
+          "n": 16,
+          "acc": 0.5,
+          "mean_layer_needle_block_hit_rate": 0.4551,
+          "meta_bytes_per_head_block": 136,
+          "per_trial_hits": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        "ir_centroid_4bit": {
+          "exact_hits": 12,
+          "n": 16,
+          "acc": 0.75,
+          "mean_layer_needle_block_hit_rate": 0.6113,
+          "meta_bytes_per_head_block": 53,
+          "per_trial_hits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        "ir_centroid_fp16": {
+          "exact_hits": 11,
+          "n": 16,
+          "acc": 0.6875,
+          "mean_layer_needle_block_hit_rate": 0.6133,
+          "meta_bytes_per_head_block": 196,
+          "per_trial_hits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ]
+        }
+      },
+      "paired_mcnemar": {
+        "ir_centroid_4bit_vs_quest_fp16_per_head": {
+          "a_only": 5,
+          "b_only": 2,
+          "p_exact": 0.453125
+        },
+        "ir_centroid_fp16_vs_quest_fp16_per_head": {
+          "a_only": 5,
+          "b_only": 3,
+          "p_exact": 0.726562
+        },
+        "ir_centroid_4bit_vs_quest_4bit_per_vec": {
+          "a_only": 6,
+          "b_only": 2,
+          "p_exact": 0.289062
+        },
+        "quest_fp16_per_head_vs_quest_4bit_per_vec": {
+          "a_only": 1,
+          "b_only": 0,
+          "p_exact": 1.0
+        }
+      }
+    },
+    "Qwen/Qwen2.5-7B": {
+      "n_trials": 16,
+      "hist_len": 4096,
+      "k_unfold": 4,
+      "cold_bits": 3,
+      "has_qk_norm": false,
+      "ir_dims": "100/128",
+      "arms": {
+        "exact_full_kv": {
+          "exact_hits": 16,
+          "n": 16,
+          "acc": 1.0,
+          "mean_layer_needle_block_hit_rate": 1.0,
+          "meta_bytes_per_head_block": 0,
+          "per_trial_hits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "window_only_k0": {
+          "exact_hits": 0,
+          "n": 16,
+          "acc": 0.0,
+          "mean_layer_needle_block_hit_rate": 0.0,
+          "meta_bytes_per_head_block": 0,
+          "per_trial_hits": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "quest_fp16_per_head": {
+          "exact_hits": 16,
+          "n": 16,
+          "acc": 1.0,
+          "mean_layer_needle_block_hit_rate": 0.5915,
+          "meta_bytes_per_head_block": 512,
+          "per_trial_hits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "quest_4bit_per_vec": {
+          "exact_hits": 12,
+          "n": 16,
+          "acc": 0.75,
+          "mean_layer_needle_block_hit_rate": 0.4933,
+          "meta_bytes_per_head_block": 136,
+          "per_trial_hits": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        "ir_centroid_4bit": {
+          "exact_hits": 15,
+          "n": 16,
+          "acc": 0.9375,
+          "mean_layer_needle_block_hit_rate": 0.5625,
+          "meta_bytes_per_head_block": 54,
+          "per_trial_hits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "ir_centroid_fp16": {
+          "exact_hits": 15,
+          "n": 16,
+          "acc": 0.9375,
+          "mean_layer_needle_block_hit_rate": 0.6138,
+          "meta_bytes_per_head_block": 200,
+          "per_trial_hits": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "paired_mcnemar": {
+        "ir_centroid_4bit_vs_quest_fp16_per_head": {
+          "a_only": 0,
+          "b_only": 1,
+          "p_exact": 1.0
+        },
+        "ir_centroid_fp16_vs_quest_fp16_per_head": {
+          "a_only": 0,
+          "b_only": 1,
+          "p_exact": 1.0
+        },
+        "ir_centroid_4bit_vs_quest_4bit_per_vec": {
+          "a_only": 4,
+          "b_only": 1,
+          "p_exact": 0.375
+        },
+        "quest_fp16_per_head_vs_quest_4bit_per_vec": {
+          "a_only": 4,
+          "b_only": 0,
+          "p_exact": 0.125
+        }
+      }
+    }
+  },
+  "total_elapsed_s": 735.98
+}

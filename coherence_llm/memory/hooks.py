@@ -29,15 +29,25 @@ from coherence_llm.model_adapter import (
 )
 
 
+def _apply_norm_tensor(norm: nn.Module, x: torch.Tensor) -> torch.Tensor:
+    """Apply either per-head QK-Norm (Qwen3/Gemma4: dim=d_h) or full-width QK-Norm (OLMo-2: dim=n_h*d_h)."""
+    w = getattr(norm, "weight", None)
+    if w is not None and w.ndim >= 1 and int(w.shape[-1]) != int(x.shape[-1]):
+        B_sz, n_h, L_c, d_h = x.shape
+        if int(w.shape[-1]) == n_h * d_h:
+            return norm(x.transpose(1, 2).reshape(B_sz, L_c, n_h * d_h)).reshape(B_sz, L_c, n_h, d_h).transpose(1, 2)
+    return norm(x)
+
+
 def _apply_optional_qk_norm(attn: nn.Module, q: torch.Tensor, k: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
     if hasattr(attn, "q_norm") and attn.q_norm is not None:
-        q = attn.q_norm(q)
+        q = _apply_norm_tensor(attn.q_norm, q)
     elif hasattr(attn, "q_layernorm") and attn.q_layernorm is not None:
-        q = attn.q_layernorm(q)
+        q = _apply_norm_tensor(attn.q_layernorm, q)
     if hasattr(attn, "k_norm") and attn.k_norm is not None:
-        k = attn.k_norm(k)
+        k = _apply_norm_tensor(attn.k_norm, k)
     elif hasattr(attn, "k_layernorm") and attn.k_layernorm is not None:
-        k = attn.k_layernorm(k)
+        k = _apply_norm_tensor(attn.k_layernorm, k)
     return q, k
 
 

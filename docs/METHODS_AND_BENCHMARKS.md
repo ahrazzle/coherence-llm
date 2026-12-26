@@ -1,0 +1,111 @@
+# Methods, Pruning Methodology & Benchmark Provenance (`coherence-llm`)
+
+> **Plain-ML guide with zero physics jargon required.**
+> This document translates every internal name in `coherence-llm` into standard transformer/ML terms, strictly separates our **four independent tracks** and **two distinct KV memory engines**, explains our exact optional pruning/healing pipeline, and lists the exact model versions, weight quantizations, evaluation harnesses, hyperparameters, and hardware behind every headline number.
+
+---
+
+## 1. Plain-ML Translation Table
+
+| Internal / Paper Name | Plain-ML Meaning | Code Location |
+|---|---|---|
+| **UV / IR RoPE bands** | High-frequency (fast-rotating, local-position) vs. low-frequency (slow-rotating, content-carrying) rotary position embedding (RoPE) coordinate pairs. | `coherence_llm/model_adapter.py` (`compute_rope_ir_mask`) |
+| **Clean Pre-RoPE IR Centroid Radar** | Per-block (`B=32` tokens) mean of **pre-RoPE** keys over slow-frequency dimensions only, quantized to 4-bit with fast-band coordinates zeroed **after** quantization (`~53 B/head/block` vs. `512 B/head/block` for unquantized FP16 Quest min/max bounds). | `coherence_llm/memory/fold_cache.py`, `quant.py` (`quantize_4bit_clean`) |
+| **`FoldKVCache` (Engine A, `M7+M8`)** | Paged virtual-memory KV cache: exact sinks + sliding window in hot accelerator RAM, 3-bit KIVI-packed cold blocks in host RAM, and 4-bit slow-band centroid index to unfold top-$k$ blocks on demand. **No monoid bins and no bin subtraction.** | `coherence_llm/memory/fold_cache.py` |
+| **`MonoidFoldCache` / `llama.cpp-fold` (Engine B)** | Streaming binary-counter (LSM-tree) monoid folding: exact window $W$ + $\le \lfloor \log_2 M \rfloor + 1$ power-of-two summary bins weighted by exact $+\log(\text{mass})$, plus optional FP16 host retention mirror (`--fold-unfold`) with exact moment subtraction & bin suppression (`bin_log_mass = -inf`). **Does not use 3-bit KIVI.** | `coherence_llm/memory/monoid_fold.py`, [`project-89/llama.cpp-fold`](https://github.com/project-89/llama.cpp-fold) |
+| **Lohe Dynamical Anatomy** | Zero-training per-head attention diagnostic measuring relative residual update magnitude $\|w_h\|/\|x\|$ (head output norm divided by local residual stream norm), spectral participation ratio ($\text{PR}$), and per-head key-correlation persistence. | `coherence_llm/anatomy/scanner.py`, `chart_phase.py` |
+| **Mean-Bias Fold + Physical GQA Compaction** | Replacing low-impact attention heads or GQA KV groups with their calibration mean vector folded directly into `o_proj.bias` (Pythagorean minimum-MSE static replacement), then physically slicing the pruned rows/columns out of `k_proj`, `v_proj`, `q_proj`, and `o_proj`. | `coherence_llm/optimize/mean_bias_fold.py`, `compact.py` |
+| **`SplitUV` Q/K Factoring** | Zero-training, zero-calibration low-rank SVD applied **only** to fast-rotating (UV) rows of `q_proj` and `k_proj`, leaving slow-rotating (IR) content rows completely exact. | `coherence_llm/optimize/split_uv.py` |
+| **Tuning Fork** | Zero-backprop, closed-form ridge regression solve $\Delta W = (X^\top X + \lambda I)^{-1} X^\top (Y_{\text{pristine}} - Y_{\text{pruned}})$ on `o_proj` / `down_proj` to absorb pruning error in one linear solve. | `coherence_llm/heal/tuning_fork.py` |
+| **Top-K Chord-KL Micro-TX** | Optional transactional fine-tuning loop matching the pristine model's top-$K$ logit distribution with automatic validation-gated rollback if validation KL worsens. | `coherence_llm/heal/chord_kl.py` |
+| **Platonic Portable Memory (`PortableVault`)** | Cross-model block-index transfer via out-of-sample whitened orthogonal Procrustes alignment ($Q^* \in SO(D)$) or direct latent-KV transport across shared-tokenizer Base$\to$Chat MLA models. | `coherence_llm/portable/` |
+
+---
+
+## 2. Two Distinct KV Memory Engines (Never Conflate Them)
+
+A common source of confusion is mixing up our two separate KV memory implementations. They solve different deployment constraints and use **different storage and unfold math**:
+
+| Property | **Engine A: `FoldKVCache` (`coherence_llm.memory`)** | **Engine B: `MonoidFoldCache` & `llama.cpp-fold`** |
+|---|---|---|
+| **Primary Goal** | High-recall, low-byte paged virtual memory for HuggingFace PyTorch models | Flat $W + O(\log T)$ streaming inference up to `1M+` tokens in compiled C++/Metal/CUDA |
+| **Hot Active KV** | Sinks $S$ + exact sliding window $W$ + top-$k$ unfolded blocks ($S + W + k B$) | Sinks $S$ + exact sliding window $W$ + $\le \lfloor \log_2 M \rfloor + 1$ binary-counter summary bins |
+| **Summary Bins / Moment Subtraction?** | **No.** Pure paged virtual memory — archived blocks are either cold or unfolded. | **Yes.** Evicted tokens merge in power-of-two carry bins with $+\log(\text{mass})$; unfolding subtracts exact FP16 moments and sets `bin_log_mass[b] = -inf` (or uses `_StrictSurgeryJournal` in Python `strict=True`). |
+| **Cold Archive Format** | **3-bit KIVI** group-64 packed blocks (`cold_bits=3`, `~3.5–5×` whole-cache compression) | **FP16** host retention mirror (`--fold-unfold` in C++, `retain_evicted=True` in Python). *Porting 3-bit KIVI + IVF into C++ is on the roadmap.* |
+| **Block Routing Index** | **4-bit clean pre-RoPE IR centroid** (`~53 B/head/blk`) + optional `SphericalIVFIndex` | Cosine scan over retained pre-RoPE keys (`--fold-unfold-tau`, `--fold-unfold-span`) |
+| **Beyond-Native Context (`> n_ctx_train`)** | **Content-frame position re-basing** (`rebase_positions=True`, verified `12/12` at `64K` on `40K`-native Qwen3-8B) | Not yet ported to C++ (currently passes raw positions; see PG-19 `1M` non-collapse audit below) |
+| **Weight Changes Required?** | **None (0 weights modified).** | **None (0 weights modified).** |
+
+---
+
+## 3. Exact Methodology of Track 2: Optional Zero-Training Pruning & Healing
+
+Track 2 (`coherence_llm.anatomy`, `coherence_llm.optimize`, `coherence_llm.heal`) is **completely optional and independent of Track 1 KV caching**. None of the KV cache results (`demo_5min_fold_kv.py`, `llama.cpp-fold`, Gates 15–18) modify a single model weight.
+
+When you explicitly opt in to **structural weight/head compression**, here is the exact step-by-step pipeline (as exercised in [`gates/bench_full_stack_7b_local.py`](../gates/bench_full_stack_7b_local.py)):
+
+1. **Step 1 — Sensitivity Scan (`anatomy.scan`):**
+   - Pass a small calibration batch through the unmodified model and record each attention head's output write $w_{l,h}$ before `o_proj` alongside the incoming residual stream $x_l$.
+   - Score every head by its **relative residual kick** $\|w_{l,h}\| / \|x_l\|$ (and geodesic angle $\Delta\theta_h$). Dividing by $\|x_l\|$ corrects for pre-LN residual-norm growth across depth (`10–100×`), yielding top-10% head-impact `AUC = 0.75–0.90` (replacing our demoted legacy $\tau = 0.96/\sqrt{d}$ screen, which scored `0.44–0.64`).
+2. **Step 2 — Mean-Bias Folding + Physical GQA KV-Group Compaction (`optimize.fold_kv_groups_mean_bias(..., compact=True)`):**
+   - Select the lowest-kick GQA KV group(s) in target layers.
+   - Instead of zeroing them out (naive pruning), replace their output contribution with their calibration mean vector $\bar{w}_{l,h}$ folded directly into `o_proj.bias` — mathematically optimal in $L^2$ error by the Pythagorean theorem (`2.3–18.5×` less ablation damage than zero-ablation in Gate 7).
+   - Physically slice out the dropped KV heads and their tied Q heads from `k_proj`, `v_proj`, `q_proj`, and `o_proj`, shrinking both parameter count and KV cache width.
+3. **Step 3 — Fast-Band-Only Q/K Low-Rank Factoring (`optimize.apply_split_uv_factoring`):**
+   - Split RoPE head dimensions analytically into slow-rotating content pairs (IR: $\theta_m B < \pi/2$) and fast-rotating local pairs (UV: $\theta_m B \ge \pi/2$).
+   - Apply standard truncated SVD **only** to the UV rows of `q_proj` and `k_proj` (replacing each linear layer with `SplitUVFactoredLinear`), leaving every IR content row completely untouched and exact. Zero calibration data and zero training required.
+4. **Step 4 — Zero-Backprop Closed-Form Repair (`heal.heal_closed_form_tuning_fork`):**
+   - Before pruning, capture pristine `o_proj` outputs $Y_{\text{pristine}}$ on the calibration prompts.
+   - After pruning/factoring, solve a closed-form ridge regression $\Delta W_O = (X^\top X + \lambda I)^{-1} X^\top (Y_{\text{pristine}} - Y_{\text{pruned}})$ layer by layer on `o_proj` (zero gradient steps, exact $\Delta W = 0$ on an unpruned model).
+   - Optionally follow with validation-gated `heal_chord_kl_microtx` (rolls back automatically if held-out KL increases).
+5. **What We Explicitly Excluded (Honest Negatives):**
+   - **Calibration-ranked dense MLP channel pruning and MoE expert pruning** were tested in Gates 16B & 17B and **rejected from defaults**: they specialize to the calibration domain at the direct expense of out-of-distribution Code/ARC accuracy, and dropped routing mass does not predict downstream damage ($p \approx 10^{-6}$).
+   - **Calibration-size sensitivity (observed live in [`results/full_stack_7b_apple_silicon.json`](../results/full_stack_7b_apple_silicon.json)):** On `Qwen/Qwen2.5-7B-Instruct`, pristine `FoldKVCache` hit `2/2 (100%)` buried passkeys (`2K` & `4K`). When we then aggressively stacked `-25%` GQA KV heads in layers `12–15` + `-25%` `SplitUV` Q/K across all 28 layers (`128.5M` params removed) and healed with only a tiny `768`-token `Tuning Fork` pass (`o_proj` rel err `0.2482 -> 0.0150`), the pruned model still nailed the `2K` passkey (`518293`) and passed `LivingCache` SHA-256 round-trip, but drifted on the final two digits at `4K` (`847362 -> 847321596`, `4/6` prefix digits). That test deliberately marks the aggressive-pruning/tiny-calibration edge — it is **not** a KV cache failure.
+
+---
+
+## 4. Fair Baseline Audit: Unquantized FP16/BF16 Quest vs. 4-Bit Quest vs. Clean IR Centroid
+
+In our earlier NVIDIA L4 runs (Gates 16A, 16B, 17A), the Quest comparison arm quantized Quest's per-block min/max metadata to **4-bit floor/ceil** (one scale per vector) to roughly match index byte budgets against our 4-bit IR centroid. As independent peer review rightly pointed out, 4-bit floor/ceil quantization severely handicaps Quest on outlier-heavy checkpoints (`3/50` on Gemma 4 26B, `1/30` on DeepSeek-V2-Lite; on `Qwen3-30B-A3B` 4-bit Quest actually tied IR at `28/30` vs. `27/30`).
+
+To isolate **exactly where the gain comes from** (clean pre-RoPE slow-band geometry vs. metadata quantization), we built and ran [`gates/bench_fair_quest_fp16_stress.py`](../gates/bench_fair_quest_fp16_stress.py) comparing **unquantized published FP16/BF16 Quest** (`512 B/head/block`) head-to-head against 4-bit Quest, 4-bit Clean IR Centroid (`~53 B/head/block`), and unquantized FP16 IR Centroid on identical real PG-19 validation book haystacks with zero-leakage `window_only_k0 == 0%` controls:
+
+Measured locally on Apple M1 Max (`64 GB`, BF16, `hist_len=4096`, `S=4`, `W=256`, `B=32`, `k_unfold=4`, `cold_bits=3`, `n=16` trials per model on real PG-19 validation books; raw receipt: [`results/fair_fp16_quest_vs_ir_apple_silicon.json`](../results/fair_fp16_quest_vs_ir_apple_silicon.json)):
+
+| Model (`Architecture`) | Arm | Exact Passkey S1N (`n=16`) | Archived Needle Block Hit Rate | Index Metadata / Head-Block | Notes |
+|---|---|---:|---:|---:|---|
+| **`allenai/OLMo-2-1124-7B`** *(QK-Norm, full MHA)* | `exact_full_kv` | `16/16 (100.0%)` | `100.0%` | `0 B` | Uncompressed ceiling |
+| | `window_only_k0` | `0/16 (0.0%)` | `0.0%` | `0 B` | Zero-leakage floor |
+| | **`quest_fp16_per_head`** *(Published FP16 Quest)* | `9/16 (56.2%)` | `48.0%` | `512 B` | Unquantized min/max |
+| | `quest_4bit_per_vec` *(4-bit Quest)* | `8/16 (50.0%)` | `45.5%` | `136 B` | Near parity on QK-Norm |
+| | **`ir_centroid_4bit`** *(FoldKV 4-bit Clean IR)* | **`12/16 (75.0%)`** | **`61.1%`** | **`53 B`** | **`+18.8 pp` over FP16 Quest at `9.66×` less index RAM** (`McNemar p=0.453`) |
+| | `ir_centroid_fp16` *(Unquantized Clean IR)* | `11/16 (68.8%)` | **`61.3%`** | `196 B` | `2.61×` less index RAM |
+| **`Qwen/Qwen2.5-7B`** *(No QK-Norm, GQA-4)* | `exact_full_kv` | `16/16 (100.0%)` | `100.0%` | `0 B` | Uncompressed ceiling |
+| | `window_only_k0` | `0/16 (0.0%)` | `0.0%` | `0 B` | Zero-leakage floor |
+| | **`quest_fp16_per_head`** *(Published FP16 Quest)* | **`16/16 (100.0%)`** | `59.2%` | `512 B` | **Recovers sharply vs 4-bit Quest (`+25 pp`)!** |
+| | `quest_4bit_per_vec` *(4-bit Quest)* | `12/16 (75.0%)` | `49.3%` | `136 B` | Confirms 4-bit quantization handicaps Quest on non-QK-Norm outlier keys |
+| | **`ir_centroid_4bit`** *(FoldKV 4-bit Clean IR)* | **`15/16 (93.8%)`** | `56.2%` | **`54 B`** | **Statistical tie with FP16 Quest (`p=1.0`) at `9.48×` less index RAM** |
+| | `ir_centroid_fp16` *(Unquantized Clean IR)* | `15/16 (93.8%)` | **`61.4%`** | `200 B` | Highest block hit rate at `2.56×` less index RAM |
+
+**Honest takeaway — where does the gain actually come from?**
+1. **Peer review was right about 4-bit Quest on outlier models:** On `Qwen/Qwen2.5-7B` (no QK-Norm), unquantized FP16 Quest jumped from `12/16 (75.0%)` up to `16/16 (100.0%)`, confirming that 4-bit floor/ceil quantization did hurt Quest on outlier-heavy keys in earlier Gates 16A/16B/17A.
+2. **Where Clean Pre-RoPE IR Centroid actually wins:** Pooled across both models (`n=32`), **4-bit Clean IR Centroid (`27/32 = 84.4%`, mean block hit `58.7%`) matches or beats unquantized FP16 Quest (`25/32 = 78.1%`, mean block hit `53.6%`) while shrinking index metadata by `9.5–9.7×` (`53–54 B` vs. `512 B` per head-block)** — winning `+18.8 pp` (`+13.1 pp` block hit rate) on QK-Norm `OLMo-2-7B` and tying (`15/16` vs. `16/16`, `p=1.0`) on `Qwen2.5-7B`.
+
+---
+
+## 5. Complete Benchmark & Eval Provenance Matrix
+
+Every headline claim in `README.md` maps directly to exact model IDs, weight precisions, eval parameters, hardware, and raw JSON receipts:
+
+| Experiment / Gate | Exact Model ID(s) | Weight Precision / Quant | Eval Harness & Parameters | Hardware | Key Measured Result | Raw Receipt |
+|---|---|---|---|---|---|---|
+| **Local 5-Min Demo** | `Qwen/Qwen2.5-3B-Instruct` | BF16 (`torch.bfloat16`) | Buried 6-digit passkey @ `T=1K, 2K, 4K`; `S=4, W=256, B=32, k=8, cold_bits=3` | Apple M1 Max (`64 GB`, MPS) | Native `3/3`, Monoid lossy `0/3` (`4/5/6` bins), `FoldKV` `3/3` (`3.83–14.14×` hot, `2.33–3.54×` whole incl. 3-bit cold) | [`demo_5min_local_qwen25_3b.json`](../results/demo_5min_local_qwen25_3b.json) |
+| **`llama.cpp-fold` `2K→1M` + Needle** | `ggml-org/gemma-4-26B-A4B-it-GGUF` (`5/30` global + `25/30` SWA) | `Q4_0` (`13.61 GiB`) | Streaming prefill `-b 2048`, `-n 128`, `W=256`; buried passkey `BLUE-7391` @ `16K/64K/128K` (`tau=0.35, span=24`) | Apple M1 Max (`64 GB`, Metal) | Flat `422.0/40.07 t/s`, `14.50 GiB` RSS, `12` bins (`popcount_ok`) at `1,048,576`; `--fold-kv` lossy `0/3`, `--fold-unfold` **`3/3` exact** (`15.6→24.2 GiB` FP16 host mirror) | [`llamacpp_fold_1m_apple_silicon.json`](../results/llamacpp_fold_1m_apple_silicon.json) |
+| **`llama.cpp-fold` PG-19 `2K→1M` Audit** | `ggml-org/gemma-4-26B-A4B-it-GGUF` (`n_ctx_train=262,144`) | `Q4_0` | 22 real PG-19 validation novels; `--tf 256` NLL/PPL + 48-tok greedy preview (`W=256, -b 2048`) | Apple M1 Max (`64 GB`, Metal) | `256/256` finite logits (`0` NaN/Inf) & `14.59 GiB` RSS out to `1M` (`4×` native); `-it` untemplated prose loops even in Stock at `16K` (`NLL 8.70`) — base GGUF + re-basing needed for clean >256K prose PPL | [`llamacpp_fold_pg19_ppl_1m_apple_silicon.json`](../results/llamacpp_fold_pg19_ppl_1m_apple_silicon.json) |
+| **Local 7B Full Stack (Track 1 + Track 2)** | `Qwen/Qwen2.5-7B-Instruct` | BF16 | Pristine `FoldKV` vs. `-25%` GQA (`L12–15`) + `-25%` `SplitUV` (`28L`) + `768`-tok `Tuning Fork`; `T=2K, 4K`, `W=256, B=32, k=8, cold_bits=3` | Apple M1 Max (`64 GB`, MPS) | Pristine `FoldKV` `2/2` (`100%`); pruned+healed cuts `128.5M` params & `o_proj` err `0.248→0.015`, passes `LivingCache` SHA-256, hits `2K` exact, `4/6` digits at `4K` (pruning/calib boundary) | [`full_stack_7b_apple_silicon.json`](../results/full_stack_7b_apple_silicon.json) |
+| **Gate 16A (Dense + Streaming + IVF + SplitUV)** | `Qwen/Qwen3-8B` | BF16 (`sdpa`) | `16K` (`n=50` S1N, `n=30` 10-decoy, WikiText NLL; `S=4, W=256, B=32, cold_bits=3`); `32K` `SphericalIVFIndex` (`n=20`); `SplitUV` `BoolQ-250` | NVIDIA L4 (`24 GB`, CUDA) | `16K` `k=4`: IR `45/50` (`17/30` decoy) vs 4-bit Quest `7/50` (`1/30`); `k=8`: IR `48/50` vs 4-bit Quest `45/50`; true streaming `k=16`: `20/20` S1N, `17/20` decoy, `dNLL +0.034`; `32K` IVF `20/20` (`4.74×` fewer nodes, `p=0.0020`) | [`gate16a_opus_closure_streaming_and_semantic_tree_20261125.json`](../results/gate16a_opus_closure_streaming_and_semantic_tree_20261125.json) |
+| **Gate 16B (26B & 30B MoE)** | `google/gemma-4-26B-A4B`, `Qwen/Qwen3-30B-A3B` | BF16 attention + INT4 group-64 MoE experts (`W4-g64`) | `16K` (`n=50` Gemma4, `n=30` Qwen30B; `n=20` 10-decoy; `S=4, W=256, B=32, cold_bits=3`) | NVIDIA L4 (`24 GB`, CUDA) | Gemma 4 `k=4`: IR `50/50` vs 4-bit Quest `3/50` (`p=1.4e-14`); Qwen3-30B `k=4`: IR `27/30` vs 4-bit Quest `28/30` (tie; `k=8` IR `28/30`, `15/20` decoy). Static MoE pruning rejected (OOD trade-off). | [`gate16b_gemma4_and_qwen30b_opus_closure_20261125.json`](../results/gate16b_gemma4_and_qwen30b_opus_closure_20261125.json) |
+| **Gate 17A + 17D (MLA + 64K Re-Basing)** | `deepseek-ai/DeepSeek-V2-Lite` (MLA), `Qwen/Qwen3-8B` (`40K`-native) | DeepSeek: BF16 attn + W4 experts; Qwen3: BF16 | `17A`: `16K` MLA (`554/576` IR dims, `n=30` S1N, `cold_bits=3`); `17D`: `T=65,540` (`1.6×` native `40,960`), `n=12`, `S=4, W=256, B=32, k=8` | NVIDIA L4 (`24 GB`, CUDA) | MLA `k=4→16`: IR `23/30→28/30` (`dNLL +0.076`) vs 4-bit Quest `1/30→2/30`; `64K` re-basing: `12/12 (100%)` attending to `0.39%` of history (`pos < 2K`) vs `0/12` window-only (`p=4.9e-4`) | [`gate17_frontier_mla_dense_and_spectroscopy_20261125.json`](../results/gate17_frontier_mla_dense_and_spectroscopy_20261125.json) |
+| **Gate 18 (Portable Cross-Model Memory)** | `DeepSeek-V2-Lite` Base→Chat; `Qwen/Qwen3-8B` ↔ `DeepSeek-R1-Distill-Llama-8B` | DeepSeek: BF16 attn + W4 experts; Qwen3/Llama3: BF16 | `18B`: Base→Chat direct MLA transfer (`n=20`); `18A`: cross-tokenizer `D=128` Procrustes (`500` anchor, `200` held-out) | NVIDIA L4 (`24 GB`, CUDA) | Base→Chat MLA transfer `20/20` (incl. 3-bit KIVI, `R²=0.874`); Cross-tokenizer `Qwen3 ↔ Llama3`: `198/200 (99.0%)` Top-1 (`100%` Top-4). *(Test 2 asymmetric Q→Chunk mean-pool null `0/30` disclosed.)* | [`gate18_platonic_portable_memory_20261125.json`](../results/gate18_platonic_portable_memory_20261125.json) |
+| **Knife-Edge Lossy KV Refutation** | `google/gemma-4-26B-A4B-it`, `Qwen/Qwen3-8B` | BF16 / Q4 | `16K` context, `n=26` samples, `7` lossy repair actuators, `5` merge granularities `g∈{4..1024}` | Apple Silicon / CUDA | `0/6` clean decision flips recovered by lossy repair; compressed-side probe `G4` `AUC=0.6167 < 0.75` (motivates exact-shadow reversible unfold) | [`papers/knife_edge/paper.md`](../papers/knife_edge/paper.md) |
+| **Fair FP16 Quest Stress Test** | `allenai/OLMo-2-1124-7B`, `Qwen/Qwen2.5-7B` | BF16 (`torch.bfloat16`) | Real PG-19 books, `T=4096, S=4, W=256, B=32, k=4, cold_bits=3`, `n=16` trials, `6` arms incl. unquantized FP16 Quest | Apple M1 Max (`64 GB`, MPS) | *(See Section 4 above)* | [`fair_fp16_quest_vs_ir_apple_silicon.json`](../results/fair_fp16_quest_vs_ir_apple_silicon.json) |
