@@ -22,6 +22,8 @@ These four tracks are **modular and independent** — using long-context KV cach
 
 - **UV / IR RoPE bands:** High-frequency (fast-rotating, local-position) vs. low-frequency (slow-rotating, content-carrying) RoPE coordinate pairs (`compute_rope_ir_mask`).
 - **Clean Pre-RoPE IR Centroid Radar:** Block mean (`B=32`) of **pre-RoPE** slow-band keys quantized to 4-bit with fast-band coordinates zeroed *after* quantization (`~53 B/head/block` vs. `512 B/head/block` for FP16 Quest).
+- **Depth-Adaptive Pre-RoPE IR Envelope + Zero-Cost Seam Halo (`v0.4`):** Uses a 4-bit Clean Pre-RoPE IR min/max bounding envelope in ONLY the early lexical layers (`l < ceil(L/3)`) to eliminate 32× single-keyword dilution, keeps the `54 B` 4-bit centroid in upper semantic layers (`l >= ceil(L/3)`), and fetches `±8` boundary neighbor tokens at unfold time for `0` extra index bytes (`73.3 B/head/block` average — `6.99×` smaller than FP16 Quest).
+- **Blind Sink-Free Wavefront Relay + Clean-Desk (`coherence_llm.living`):** Pure-geometry multi-hop retrieval over uniform blind fixed blocks (zero oracle spans, zero training): discovers entity-lock layers once via synthetic probes (`discover_living_bands`), walks hop-by-hop using each retrieved block as the next sink-free radar query, then compacts the context to only the selected blocks (`±8` seam halo) before generation.
 - **Mean-Bias Fold:** Replacing pruned heads/KV groups with their calibration mean vector folded into `o_proj.bias` (Pythagorean minimum-MSE static replacement) before physically slicing out dropped rows/columns.
 - **SplitUV Factoring:** Zero-training low-rank SVD applied strictly to fast-rotating Q/K rows, leaving slow-rotating content rows exact.
 - **Tuning Fork:** Zero-backprop closed-form ridge regression solve $\Delta W = (X^\top X + \lambda I)^{-1} X^\top (Y_{\text{pristine}} - Y_{\text{pruned}})$ on `o_proj` / `down_proj`.
@@ -89,9 +91,22 @@ To stress-test beyond single-needle retrieval across all four NVIDIA RULER categ
 | **`qa_multidoc`** *(8 factual docs)* | `100.0%` | `0.0%` / `0.0%` | `0.0%` | `66.7%` | `100.0%` | `83.3%` | **`100.0%`** |
 | **Macro Mean (`6` Tasks)** | **`81.7%`** | **`0.0%` / `0.0%`** | **`35.6%`** | **`76.4%`** | **`60.0%`** | **`62.0%`** | **`79.4%`** (`97.2%` of ceiling) |
 
-- **Diagnostic insight & honest boundaries:** Root-cause ablation ([`diag_multikey_seam_qwen25_7b.json`](results/diag_multikey_seam_qwen25_7b.json), [`diag_adaptive_envelope_apple_silicon.json`](results/diag_adaptive_envelope_apple_silicon.json)) proved that multi-key misses under `v0.3` stemmed from `32×` single-word centroid dilution in early lexical layers (`L02–L08`) while upper layers (`L10–L27`) hit `100%` at ranks `1–2`. Switching only the lower `1/3` layers to a 4-bit Clean Pre-RoPE IR Envelope + `±8` zero-cost seam halo (`radar_mode="depth_adaptive_ir", seam_halo=8`) lifted `n=8` `niah_multikey` `+25 pp` (`4/8 → 6/8` at `k=8`) and RULER `niah_multivalue` `+25 pp` (`50% → 75%` at `k=8`), reaching `79.4%` macro across all 6 RULER tasks at `k=16` (`+3.0 pp` over FP16 Quest at `6.99×` smaller index + 3-bit cold cache).
-- **Closing the Multi-Hop `vt_multihop` Gap with Blind Sink-Free Wavefront Relay ([`gates/bench_ruler_wavefront_vt.py`](gates/bench_ruler_wavefront_vt.py), receipt: [`ruler_vt_wavefront_qwen25_7b_apple_silicon.json`](results/ruler_vt_wavefront_qwen25_7b_apple_silicon.json)):** On `n=8` RULER 4-hop `vt_multihop` trials (`Qwen/Qwen2.5-7B`, `BF16`, `T=4096`, `100%` blind uniform blocks with zero oracle span boundaries, `discover_living_bands` `Q2=[2,4,8,15]`): `window_only_k0 = 0.0%`, single-pass `v0.4` `adaptive_k16 = 15.6%`, published unquantized FP16 Quest (`k=8`) `= 21.9%`, blind `B=64` Wavefront `= 25.0%` (`8.0×` compaction), and **blind `B=32` Wavefront + Clean-Desk (`±8` seam halo) `= 37.5%` (`92.3%` of the `40.6%` uncompressed full-KV ceiling, `+15.6 pp` over FP16 Quest, `+21.9 pp` over single-pass `v0.4`) while compacting the document `13.1×` (`313 / 4,096` tokens, recovering `2.88/4` buried chain links and all `4/4` links on `4/8` trials)**.
-- **Honest limits:** (1) `monoid_lossy_off` collapses to `0.0%` everywhere without unfold; (2) on blind fixed blocks, Wavefront still drops chains to `1/4` hops on `2/8` trials due to seam splits/single-branch probe noise, and base `Qwen2.5-7B` verbose equation output truncates mid-chain at `28` tokens even on uncompressed full KV; (3) `OLMo-2-7B` 32-head MHA 8-decoy multi-key (`0/8` vs FP16 Quest `3/8`) remains an open frontier; (4) `cwe_aggregation` holds at `4K` because `k=16` samples `~22%` of the list, and will degrade at `32K–128K` under fixed `k`.
+- **Diagnostic insight (`v0.3 → v0.4`):** Root-cause ablation ([`diag_multikey_seam_qwen25_7b.json`](results/diag_multikey_seam_qwen25_7b.json), [`diag_adaptive_envelope_apple_silicon.json`](results/diag_adaptive_envelope_apple_silicon.json)) proved that multi-key misses under `v0.3` stemmed from `32×` single-word centroid dilution in early lexical layers (`L02–L08`) while upper layers (`L10–L27`) hit `100%` at ranks `1–2`. Switching only the lower `1/3` layers to a 4-bit Clean Pre-RoPE IR Envelope + `±8` zero-cost seam halo (`radar_mode="depth_adaptive_ir", seam_halo=8`) lifted `n=8` `niah_multikey` `+25 pp` (`4/8 → 6/8` at `k=8`) and RULER `niah_multivalue` `+25 pp` (`50% → 75%` at `k=8`), reaching `79.4%` macro across all 6 RULER tasks at `k=16` (`+3.0 pp` over FP16 Quest at `6.99×` smaller index + 3-bit cold cache).
+
+#### Closing Multi-Hop `vt_multihop`: Blind Sink-Free Wavefront Relay vs. Single-Pass KV
+
+Single-pass top-$k$ retrieval stalls on 4-hop variable chains (`VAR X1 = N; VAR X2 = X1; VAR X3 = X2; VAR X4 = X3`) because downstream variable names are unknown until Hop 1 is opened. Running our standalone `discover_living_bands` (`Q2=[2,4,8,15]`, `10.7 s`, zero domain overlap) + `run_wavefront_clean_desk` on **100% blind uniform fixed blocks** (zero oracle paragraph/span boundaries; [`gates/bench_ruler_wavefront_vt.py`](gates/bench_ruler_wavefront_vt.py), receipt: [`results/ruler_vt_wavefront_qwen25_7b_apple_silicon.json`](results/ruler_vt_wavefront_qwen25_7b_apple_silicon.json), `Qwen/Qwen2.5-7B`, `BF16`, `T=4096`, `n=8`, `seed=2026`):
+
+| Arm | 4-Hop Mean Recall (`n=8`) | Hops Found (`of 4`) | All `4/4` Hops Found | Desk / Index Footprint |
+|---|---:|---:|---:|---|
+| `exact_full_kv` *(Uncompressed Ceiling)* | `40.6%` | — | — | `4,096` doc tokens (`1.0×`) |
+| **`wavefront_clean_desk_b32`** *(100% blind `B=32`, `seam=±8`)* | **`37.5%`** (`92.3%` of ceiling) | **`2.88 / 4`** | **`4/8`** | **`313` tokens (`13.1×` desk compaction)** |
+| `wavefront_clean_desk_b64` *(100% blind `B=64`, `seam=±8`)* | `25.0%` | `1.88 / 4` | `1/8` | `512` tokens (`8.0×` desk compaction) |
+| `quest_fp16_k8` *(Published Unquantized FP16 Quest)* | `21.9%` | — | — | `512 B/head/blk` (single-pass) |
+| `foldkv_v04_adaptive_k16` *(Single-pass `v0.4` Depth-Adaptive IR)* | `15.6%` | — | — | `73.3 B/head/blk` (`6.99×` smaller) |
+| `window_only_k0` *(Zero-Leakage Floor)* | `0.0%` | — | — | Sinks + `W=256` only |
+
+- **Honest limits & disclosures:** (1) `monoid_lossy_off` collapses to `0.0%` everywhere without unfold; (2) on blind fixed blocks, `B=32` Wavefront beats `B=64` by `+12.5 pp` (`+1.0` hop/trial) because tighter blocks avoid diluting the Hop `2..4` probe query with unrelated prose, yet blind cuts still drop chains to `1/4` hops on `2/8` trials, and base `Qwen2.5-7B` verbose equation output truncates mid-word at `28` tokens identically on uncompressed full KV and clean desk; (3) `OLMo-2-7B` 32-head MHA 8-decoy multi-key (`0/8` vs FP16 Quest `3/8`) remains an open frontier; (4) `cwe_aggregation` holds at `4K` because `k=16` samples `~22%` of the list, and will degrade at `32K–128K` under fixed `k`.
 
 ### 3. Companion Compiled C++/Metal/CUDA Runtime ([`project-89/llama.cpp-fold`](https://github.com/project-89/llama.cpp-fold)) — Verified Live to `1,048,576` (`1M`) Tokens
 
@@ -148,16 +163,28 @@ None of the Track 1 KV cache benchmarks above modify model weights. If you expli
 ## Plug-and-Play Quickstart & Verification
 
 ```python
-from coherence_llm import anatomy, attach_monoid_fold, attach_fold_memory, LivingCache, PortableVault, optimize, heal
+from coherence_llm import (
+    anatomy, attach_monoid_fold, attach_fold_memory,
+    discover_living_bands, run_wavefront_clean_desk,
+    LivingCache, PortableVault, optimize, heal,
+)
 
-# Track 1A: Paged Virtual-Memory KV (3-bit KIVI cold + 4-bit clean IR index + optional IVF & position re-basing)
-with attach_fold_memory(model, block_size=32, k_unfold=8, cold_bits=3, index_mode="ivf", rebase_positions=True) as cache:
+# Track 1A: Paged Virtual-Memory KV (v0.4 depth-adaptive Pre-RoPE IR + ±8 seam halo + 3-bit KIVI + IVF/re-basing)
+with attach_fold_memory(
+    model, block_size=32, k_unfold=16, cold_bits=3,
+    radar_mode="depth_adaptive_ir", seam_halo=8, index_mode="ivf", rebase_positions=True,
+) as cache:
     out = model.generate(**inputs, past_key_values=cache, max_new_tokens=64)
     LivingCache.save(cache, "session.lcache")   # fail-closed SHA-256 zero-prefill session resume
 
-# Track 1B: Streaming Binary-Counter Monoid Folding (W + O(log T) + exact +log(mass) + optional FP16 unfold)
+# Track 1B: Streaming Binary-Counter Monoid Folding (W + O(log T) vectorized chunk folding + optional FP16 unfold)
 with attach_monoid_fold(model, exact_window=256, rung="c3l-gated", retain_evicted=True, auto_unfold_k=2) as mcache:
     out = model.generate(**inputs, past_key_values=mcache, max_new_tokens=64)
+
+# Track 1C: Blind Multi-Hop Sink-Free Wavefront Relay + Clean-Desk Compaction (zero oracle spans)
+bands = discover_living_bands(model, tokenizer)
+spans = [(s, min(s + 32, doc_len)) for s in range(4, doc_len, 32)]
+res = run_wavefront_clean_desk(model, tokenizer, full_ids, spans, doc_start=4, pre_cut=doc_len, q2_layers=bands.q2_layers, n_hops=4, seam_overlap=8)
 
 # Track 3: Cross-Model Portable Memory (Gate 18)
 vault = PortableVault.from_cache(cache, source_model="Qwen/Qwen3-8B")

@@ -436,7 +436,7 @@ def evaluate_model(
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--models", default="Qwen/Qwen2.5-7B,allenai/OLMo-2-1124-7B")
-    p.add_argument("--corpus", default="/Volumes/WOVEN/tmp/pg19_val_1m.txt")
+    p.add_argument("--corpus", default="", help="Optional path to real text corpus (e.g. PG-19); falls back to built-in prose if omitted")
     p.add_argument("--n-trials", type=int, default=8)
     p.add_argument("--k-unfold", type=int, default=8)
     p.add_argument("--halo", type=int, default=8)
@@ -445,7 +445,7 @@ def main() -> int:
 
     device = _pick_device("auto")
     dtype = torch.bfloat16 if device.type in ("cuda", "mps") else torch.float32
-    corpus_text = Path(args.corpus).read_text(errors="ignore") if Path(args.corpus).exists() else _fallback_filler_text()
+    corpus_text = Path(args.corpus).read_text(errors="ignore") if (args.corpus and Path(args.corpus).exists()) else _fallback_filler_text()
 
     t0 = time.perf_counter()
     out: dict[str, Any] = {

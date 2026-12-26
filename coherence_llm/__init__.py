@@ -22,7 +22,7 @@ Quick start::
     optimize.fold_heads_mean_bias(model, report, k_total=32)
 """
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 from coherence_llm import anatomy, heal, living, memory, optimize, portable
 from coherence_llm.living import (
