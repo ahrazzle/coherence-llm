@@ -204,7 +204,10 @@ def solve_ridge_projection_update(
     lam = float(ridge_alpha) * float((torch.trace(G) / max(float(G.shape[0]), 1.0)).clamp_min(1e-6).item())
     G.diagonal().add_(lam)
     RHS = X_s.T @ R  # [|S|, d_out]
-    dW_s_T = torch.linalg.solve(G, RHS)  # [|S|, d_out]
+    if dev.type == "mps":
+        dW_s_T = torch.linalg.solve(G.cpu(), RHS.cpu()).to(device=dev)  # [|S|, d_out]
+    else:
+        dW_s_T = torch.linalg.solve(G, RHS)  # [|S|, d_out]
 
     with torch.no_grad():
         W_new = W.clone()

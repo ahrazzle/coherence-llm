@@ -141,7 +141,7 @@ def apply_casimir_asvd(
 
             def _make_hk(k: tuple[int, str]):
                 def _hk(_m: nn.Module, inp: tuple[Any, ...]) -> None:
-                    x = inp[0].detach().float().reshape(-1, inp[0].shape[-1]).to(dtype=torch.float64, device="cpu")
+                    x = inp[0].detach().float().reshape(-1, inp[0].shape[-1]).cpu().to(dtype=torch.float64)
                     grams[k] += x.T @ x
                     counts[k] += int(x.shape[0])
 

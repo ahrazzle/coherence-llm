@@ -337,8 +337,8 @@ def scan(
                 alpha_num = torch.einsum("btnd,btd->n", w_heads, xf)
                 alpha_den = float(xf.pow(2).sum().item()) + 1e-12
 
-                # Accumulate exact calibration mean writes on CPU float64
-                mean_write_sum[l_idx] += w_heads.sum(dim=(0, 1)).to(dtype=torch.float64, device="cpu")
+                # Accumulate exact calibration mean writes on CPU float64 (move to CPU before float64 for Apple Silicon MPS)
+                mean_write_sum[l_idx] += w_heads.sum(dim=(0, 1)).detach().cpu().to(dtype=torch.float64)
 
                 # Layer total attention write tangent vs radial energy
                 w_tot = w_heads.sum(dim=2)

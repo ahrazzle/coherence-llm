@@ -33,18 +33,51 @@ Measured locally on `Qwen/Qwen2.5-3B-Instruct` (BF16, Apple Silicon MPS, `W = 25
 
 *Every doubling of $T$ adds exactly `+1` binary-counter summary bin (`4 → 5 → 6`) while lossy-only folding drops every buried passkey (`0/3` — live Knife-Edge Law) and `FoldKV` reversible unfold recovers `3/3 (100%)` while keeping hot KV virtually flat (`9.49 → 10.21 MiB`, plus a fixed `9.00 MiB` transient decode unfold slice) and reporting every byte of the 3-bit cold shadow.*
 
-### Companion Compiled C++/Metal/CUDA Runtime (`project-89/llama.cpp-fold`)
+### Companion Compiled C++/Metal/CUDA Runtime (`project-89/llama.cpp-fold`) — Verified Live to `1,048,576` (`1M`) Tokens
 
 This repository (`coherence-llm`) is the **pure-PyTorch HuggingFace reference library & multi-family audit suite**. For compiled flat-throughput GGUF inference on Apple Silicon Metal, CUDA, or CPU, use our companion fork **[`project-89/llama.cpp-fold`](https://github.com/project-89/llama.cpp-fold)** ([`FOLD_RUNTIME_README.md`](https://github.com/project-89/llama.cpp-fold/blob/fold-kv/FOLD_RUNTIME_README.md)):
 
 ```bash
-./build/bin/llama-cli -m gemma-4-26b-a4b.gguf \
+./build/bin/llama-cli -m gemma-4-26B-A4B-it-Q4_0.gguf \
   --fold-kv --fold-exact-window 256 \
   --fold-unfold --fold-unfold-tau 0.52 --fold-unfold-span 16
 ```
 
-- **Measured on Gemma 4 26B hybrid (Apple Silicon Metal):** flat **`44.5–46 tok/s`** and flat **`13.2 GB RSS`** across **`2K → 524K`** (`swa_full=false`, lossy `--fold-kv`), byte-identical for $T \le W$, and exact needle ceiling parity with `--fold-unfold` (`6/9` exact, `9/9` first-token; `Ahab@16K_k3` `9/9`).
-- **Explicit architectural disclosure:** Gemma 4 26B is a hybrid model (`5/30` full-attention layers folded by `--fold-kv`, `25/30` native SWA layers), so flat `2K → 524K` scaling combines Fold-KV on global layers with native SWA on local layers; `--fold-unfold` adds an $O(T)$ host-side exact retention mirror + BLAS cosine index. Non-Gemma-4 architectures and YaRN RoPE fail closed cleanly (`tests/test-fold-runtime-hazards.cpp`).
+Measured live on an **Apple M1 Max MacBook (`64 GB` Unified RAM, Metal)** running official `ggml-org/gemma-4-26B-A4B-it-GGUF` (`Q4_0`, `13.61 GiB`, `W = 256`, `-b 2048`, `-n 128`, `swa_full = false`; raw receipt: [`results/llamacpp_fold_1m_apple_silicon.json`](results/llamacpp_fold_1m_apple_silicon.json)):
+
+| Prompt Length $T$ | Stock `llama.cpp` Prefill / Decode | **Fold-KV (`--fold-kv`) Prefill / Decode** | Stock Peak RSS (`KV Cells`) | **Fold-KV Peak RSS (`KV Cells`, `Bins`)** | Buried Passkey (`--fold-kv` vs `--fold-unfold`) |
+|---:|---:|---:|---:|---:|:---:|
+| **2,048** | `1,130.1` / `25.82 t/s` | `553.5` / **`32.73 t/s`** | `14.41 GiB` (`6,144`) | **`14.24 GiB`** (`3,072`, `3` bins) | — |
+| **16,384** | `410.2` / `26.00 t/s` | **`471.9`** / **`41.35 t/s`** | `14.76 GiB` (`20,480`) | **`14.46 GiB`** (`3,072`, `6` bins) | `MISS` / **`EXACT HIT`** (`15.60 GiB` host) |
+| **65,536** | `231.2` / `15.14 t/s` *(capped)* | **`454.2`** / **`41.69 t/s`** | `15.89 GiB` (`69,632`) | **`14.50 GiB`** (`3,072`, `8` bins) | `MISS` / **`EXACT HIT`** (`20.16 GiB` host) |
+| **131,072 (`128K`)** | — | — | — | — | `MISS` / **`EXACT HIT`** (`24.18 GiB` host) |
+| **262,144 (`256K`)** | — | **`445.2`** / **`40.10 t/s`** | — | **`14.47 GiB`** (`3,072`, `10` bins) | — |
+| **524,288 (`512K`)** | — | **`421.3`** / **`45.64 t/s`** | — | **`14.47 GiB`** (`3,072`, `11` bins) | — |
+| **1,048,576 (`1M`)** | — | **`422.0`** / **`40.07 t/s`** | — | **`14.50 GiB`** (`3,072`, `12` bins) | — |
+
+- **Explicit architectural & memory disclosures:** (1) Gemma 4 26B-A4B is a hybrid model (`5/30` full-attention global layers folded by `--fold-kv`, `25/30` native SWA layers), so flat `2K → 1M` scaling combines Fold-KV on all global layers with native SWA on local layers; (2) flat `14.50 GiB` RSS & `422 / 40.07 t/s` at `1M` are for lossy `--fold-kv` (`0/3` buried passkeys without unfold); (3) `--fold-unfold` nails `3/3 (100%)` exact verbatim recovery up to `128K` via an $O(T)$ host-side FP16 mirror + BLAS scan (`15.6 → 24.2 GiB` RSS; porting `coherence-llm`'s 3-bit KIVI cold archive + `SphericalIVFIndex` into C++ is the next speedup); (4) non-Gemma-4 architectures and YaRN RoPE fail closed cleanly (`ctest -R "test-fold"` `2/2 PASS`).
+
+### Try It on Your Own Larger Local Models (7B / 8B / 26B / 30B+)
+
+**We directly invite you to stress-test `coherence-llm` and `llama.cpp-fold` on your own larger local models, GPUs, and Apple Silicon Macs—and open an issue or PR with your receipts (including failures or edge cases!).**
+
+```bash
+# 1. Larger dense 7B/8B local models (Apple Silicon 32-64GB or 24GB+ NVIDIA GPU)
+python examples/demo_5min_fold_kv.py --model Qwen/Qwen2.5-7B-Instruct --lengths 2048,4096,8192
+python examples/demo_5min_fold_kv.py --model Qwen/Qwen3-8B --lengths 2048,8192,16384,32768
+
+# 2. Beyond-trained-context position re-basing (e.g., 8K-native Llama-3-8B pushed to 16K-32K)
+python examples/demo_5min_fold_kv.py --model NousResearch/Meta-Llama-3-8B-Instruct --lengths 4096,16384,32768 --rebase-positions
+
+# 3. Full stacked compression + reversible folding on a 7B+ model
+#    (Lohe Anatomy -> Physical GQA Compaction -> SplitUV 25% Q/K -> Zero-Backprop Tuning Fork -> FoldKV + LivingCache)
+python gates/bench_full_stack_7b_local.py --model Qwen/Qwen2.5-7B-Instruct --lengths 2048,4096
+
+# 4. 30B+ MoE models on 48GB+ GPU / 64GB+ unified RAM
+python examples/demo_5min_fold_kv.py --model Qwen/Qwen3-30B-A3B --lengths 2048,8192,16384
+```
+
+*Local 7B Full-Stack Receipt ([`results/full_stack_7b_apple_silicon.json`](results/full_stack_7b_apple_silicon.json), `Qwen/Qwen2.5-7B-Instruct` on Apple M1 Max MPS): pristine `FoldKV` hits `2/2` buried passkeys (`7.43×` / `14.14×` hot, `3.01×` / `3.54×` whole vs `0/2` lossy `MonoidFold`). Composing all pillars on the same live 7B model (`25%` physical GQA KV compaction on layers `12–15` + `25%` zero-training `SplitUV` Q/K cut across all `28` layers + zero-backprop `Tuning Fork` cutting `o_proj` error `0.2482 → 0.0150`, `128.5M` weights removed) further shrinks active/whole KV (`37.34 → 36.01 MiB` at `2K`, `63.45 → 61.19 MiB` at `4K`) and passes `LivingCache` SHA-256 round-trip, achieving exact recall at `2K` (`518293`) and `4/6` prefix digits (`847362 → 847321`) at `4K` under tiny `768`-token calibration (demonstrating why larger calibration + validation-gated `Chord-KL` rollback is recommended alongside aggressive mid-layer GQA compaction).*
 
 ---
 

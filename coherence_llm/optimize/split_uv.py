@@ -52,9 +52,10 @@ class SplitUVFactoredLinear(nn.Module):
         # Exact dense IR rows
         self.ir_weight = nn.Parameter(weight[self.ir_idx].detach().clone(), requires_grad=False)
 
-        # Physical factored UV rows: W_uv ~= uv_up @ uv_down
+        # Physical factored UV rows: W_uv ~= uv_up @ uv_down (run SVD on CPU for MPS compatibility)
         W_uv = weight[self.uv_idx].detach().float()
-        U, S, Vh = torch.linalg.svd(W_uv, full_matrices=False)
+        svd_in = W_uv.cpu() if device.type == "mps" else W_uv
+        U, S, Vh = torch.linalg.svd(svd_in, full_matrices=False)
         r = max(1, min(int(rank_uv), int(S.numel())))
         self.rank_uv = r
         s_sq = S[:r].sqrt()

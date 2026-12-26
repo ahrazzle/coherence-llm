@@ -1,0 +1,90 @@
+{
+  "benchmark": "full_stack_compression_plus_fold_kv",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "device": "mps",
+  "platform": "arm64",
+  "dtype": "torch.bfloat16",
+  "params_before": 7615616512,
+  "params_after": 7487073536,
+  "param_reduction_pct": 1.69,
+  "val_ce": {
+    "pristine": 4.9011,
+    "after_gqa_compact": 4.877,
+    "after_split_uv": 4.8045,
+    "after_tuning_fork": 4.9178
+  },
+  "structural_stack": {
+    "gqa_compact_layers": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "gqa_kv_head_reduction_frac": 0.25,
+    "split_uv_cut_ratio": 0.25,
+    "split_uv_actual_qk_reduction_frac": 0.2502,
+    "tuning_fork_o_proj_err_before": 0.2482,
+    "tuning_fork_o_proj_err_after": 0.015
+  },
+  "pristine_kv_rows": [
+    {
+      "actual_prompt_tokens": 2048,
+      "passkey": "749281",
+      "native_hit": true,
+      "native_kv_mib": 112.49,
+      "monoid_hit": false,
+      "monoid_live_entries": 265,
+      "monoid_live_bins": 5,
+      "fold_hit": true,
+      "fold_hot_mib": 15.14,
+      "fold_whole_mib": 37.34,
+      "fold_hot_ratio": 7.43,
+      "fold_whole_ratio": 3.01
+    },
+    {
+      "actual_prompt_tokens": 4096,
+      "passkey": "385194",
+      "native_hit": true,
+      "native_kv_mib": 224.49,
+      "monoid_hit": false,
+      "monoid_live_entries": 266,
+      "monoid_live_bins": 6,
+      "fold_hit": true,
+      "fold_hot_mib": 15.88,
+      "fold_whole_mib": 63.45,
+      "fold_hot_ratio": 14.14,
+      "fold_whole_ratio": 3.54
+    }
+  ],
+  "stacked_compressed_plus_fold_rows": [
+    {
+      "actual_prompt_tokens": 2048,
+      "passkey": "518293",
+      "hit": true,
+      "preview": "518293\nPasskey",
+      "hot_total_mib": 14.6,
+      "cold_packed_mib": 21.41,
+      "whole_cache_mib": 36.01,
+      "hot_compression_ratio": 7.43,
+      "whole_cache_compression_ratio": 3.01
+    },
+    {
+      "actual_prompt_tokens": 4096,
+      "passkey": "847362",
+      "hit": false,
+      "preview": "847321596",
+      "hot_total_mib": 15.31,
+      "cold_packed_mib": 45.88,
+      "whole_cache_mib": 61.19,
+      "hot_compression_ratio": 14.14,
+      "whole_cache_compression_ratio": 3.54
+    }
+  ],
+  "living_cache_roundtrip": {
+    "seq_len": 2057,
+    "file_mib": 88.09,
+    "sha256_prefix": "7ba98e659f1183ad",
+    "roundtrip_ok": true
+  },
+  "total_elapsed_s": 1240.01
+}
